@@ -52,6 +52,11 @@ buttons on the navy banner would have got a white haze from the white-button glo
 Box-shadows keep the Tailwind ring variables, so `.focus-ring` still shows. Motion uses the
 `translate`/`scale` properties, so it never fights Tailwind `transform` classes.
 
+**Pushed:** GitHub `origin/master` (`b3d7f70`; auto-deploys Vercel). GitLab: `development` is now
+**protected** (direct push rejected), so the commit was cherry-picked onto `gitlab/development` as
+`eddcc14` and pushed to the feature branch `feat/ui-polish-session55`; it still needs a merge
+request into `development` (see SETUP.md → Git remotes).
+
 **Next steps:** New solid button colours must be added to `SOLID` in `generate-button-css.js`
 (then re-run it). On dev/other environments, upload a 16:7 banner for the demo challenge from the
 admin Challenges tab. Consider a shared `<Button>` component (ROADMAP → Technical debt).

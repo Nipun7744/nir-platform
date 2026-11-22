@@ -340,6 +340,14 @@ in the footer). As a result:
   `gitlab/development` (`git switch -c development --track gitlab/development`), so that
   `git push gitlab development` works directly with no cherry-picking.
 
+**Update (2026-11-22): `development` is now a protected branch.** A direct push is rejected with
+"You are not allowed to push code to protected branches on this project". So the last step above
+becomes: push the cherry-picked commit to a feature branch
+(`git push gitlab tmp-gl:refs/heads/feat/<name>`) and open a merge request into `development`
+(GitLab prints the "create a merge request" link on push). Session 54's MR !14 and session 55's
+`feat/ui-polish-session55` went this way. Don't delete the feature branch on GitLab until its MR is
+merged.
+
 **Auth:** Git Credential Manager prompts in a popup window. Enter your GitLab username, and a
 Personal Access Token with the `write_repository` scope as the password — account passwords are
 rejected with "HTTP Basic: Access denied". From a non-interactive shell, set
