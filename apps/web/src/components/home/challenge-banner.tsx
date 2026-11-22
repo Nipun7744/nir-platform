@@ -37,8 +37,11 @@ export function ChallengeBanner() {
       }}
     >
       <GlowSweep />
-      <div className="container-page grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
+      {/* Layout (2026-11-22): from lg up, text + buttons on the left and a "challenge card" on the
+          right (16:7 image with the key facts in a glass panel below it), so both columns are the
+          same height. Below lg everything stacks in source order: text, card, buttons. */}
+      <div className="container-page grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:grid-rows-[1fr_auto]">
+        <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
           <span className="inline-flex items-center gap-2 rounded-full bg-nirgreen-deep px-3 py-1 text-xs font-semibold uppercase tracking-[0.04em] text-white">
             <span className="relative inline-block h-2 w-2 shrink-0 rounded-full bg-white" aria-hidden="true">
               <span className="absolute -inset-1 animate-live-pulse rounded-full border-[1.5px] border-white" />
@@ -52,55 +55,75 @@ export function ChallengeBanner() {
           <p className="max-w-[56ch] text-[#B9C7DE]" lang={textLang(tx.description(challenge), tx.locale)}>
             {tx.description(challenge)}
           </p>
-
-          <div className="my-[26px] flex flex-wrap gap-9">
-            {challenge.deadline && (
-              <div>
-                <b className="block font-mono text-sm text-white">
-                  {challenge.startDate && `${formatBannerDate(challenge.startDate)} – `}
-                  {formatBannerDate(challenge.deadline)}
-                </b>
-                <span className="text-xs uppercase tracking-[0.08em] text-[#9DB3D6]">
-                  {challenge.startDate ? t('timeline') : t('deadline')}
-                </span>
-              </div>
-            )}
-            {prizeHeadline && (
-              <div>
-                <b className="block font-mono text-sm text-white" lang={textLang(prizeHeadline, tx.locale)}>
-                  {prizeHeadline}
-                </b>
-                <span className="text-xs uppercase tracking-[0.08em] text-[#9DB3D6]">{t('prototypeGrant')}</span>
-              </div>
-            )}
-            <div>
-              <b className="block font-mono text-sm text-white" lang={textLang(organizerHeadline, tx.locale)}>
-                {organizerHeadline}
-              </b>
-              <span className="text-xs uppercase tracking-[0.08em] text-[#9DB3D6]">{t('organizer')}</span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-3.5">
-            {challenge.acceptingSubmissions && (
-              <Link
-                href={`/challenges/${challenge.slug}/submit`}
-                className="focus-ring rounded-full bg-nirgreen-deep px-[26px] py-[13px] text-base font-semibold text-white shadow-glow-sm transition hover:bg-nirgreen-dark"
-              >
-                {tx.submitLabel(challenge, t('applyNow'))}
-              </Link>
-            )}
-            <Link
-              href={`/challenges/${challenge.slug}`}
-              className="focus-ring rounded-full border-[1.5px] border-white/50 px-[26px] py-[13px] text-base font-semibold text-white transition hover:bg-white hover:text-navy"
-            >
-              {t('viewDetails')}
-            </Link>
-          </div>
         </div>
 
-        <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[18px] shadow-[0_2px_6px_rgba(19,36,63,.08),0_24px_60px_-18px_rgba(0,168,107,.35)] ring-1 ring-white/10 lg:block">
-          <Image src={challenge.bannerImageUrl || '/news/water-innovation-challenge-pilot.jpg'} alt="" fill className="object-cover" sizes="480px" />
+        <figure className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          {/* Soft green glow behind the card, matching the section's corner glows. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-6 -z-10 rounded-[32px] opacity-70 blur-2xl"
+            style={{ background: 'radial-gradient(60% 60% at 70% 40%, rgba(0,168,107,.28), transparent 70%)' }}
+          />
+          <div className="overflow-hidden rounded-[18px] bg-white/[0.04] shadow-[0_2px_6px_rgba(19,36,63,.08),0_24px_60px_-18px_rgba(0,168,107,.35)] ring-1 ring-white/10 backdrop-blur-sm">
+            {/* 16:7 at every width; object-cover crops to fill without distorting. */}
+            <div className="relative aspect-[16/7] w-full">
+              <Image
+                src={challenge.bannerImageUrl || '/challenges/demo-challenge-banner.jpg'}
+                alt=""
+                fill
+                className="object-cover object-center"
+                sizes="(min-width: 1200px) 600px, (min-width: 1024px) 50vw, 100vw"
+              />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/55 to-transparent" />
+            </div>
+
+            {/* Timeline gets its own full-width row (the date range is long); prize and organizer
+                sit side by side below it. */}
+            <figcaption className="grid grid-cols-2 border-t border-white/10">
+              {challenge.deadline && (
+                <div className="col-span-2 min-w-0 border-b border-white/10 px-5 py-4">
+                  <b className="block font-mono text-sm text-white">
+                    {challenge.startDate && `${formatBannerDate(challenge.startDate)} – `}
+                    {formatBannerDate(challenge.deadline)}
+                  </b>
+                  <span className="mt-1 block text-xs uppercase tracking-[0.08em] text-[#9DB3D6]">
+                    {challenge.startDate ? t('timeline') : t('deadline')}
+                  </span>
+                </div>
+              )}
+              {prizeHeadline && (
+                <div className="min-w-0 border-r border-white/10 px-5 py-4">
+                  <b className="block font-mono text-sm text-white" lang={textLang(prizeHeadline, tx.locale)}>
+                    {prizeHeadline}
+                  </b>
+                  <span className="mt-1 block text-xs uppercase tracking-[0.08em] text-[#9DB3D6]">{t('prototypeGrant')}</span>
+                </div>
+              )}
+              <div className={`min-w-0 px-5 py-4 ${prizeHeadline ? '' : 'col-span-2'}`}>
+                <b className="block font-mono text-sm text-white" lang={textLang(organizerHeadline, tx.locale)}>
+                  {organizerHeadline}
+                </b>
+                <span className="mt-1 block text-xs uppercase tracking-[0.08em] text-[#9DB3D6]">{t('organizer')}</span>
+              </div>
+            </figcaption>
+          </div>
+        </figure>
+
+        <div className="flex flex-wrap gap-3.5 lg:col-start-1 lg:row-start-2 lg:self-start">
+          {challenge.acceptingSubmissions && (
+            <Link
+              href={`/challenges/${challenge.slug}/submit`}
+              className="focus-ring rounded-full bg-nirgreen-deep px-[26px] py-[13px] text-base font-semibold text-white shadow-glow-sm transition hover:bg-nirgreen-dark"
+            >
+              {tx.submitLabel(challenge, t('applyNow'))}
+            </Link>
+          )}
+          <Link
+            href={`/challenges/${challenge.slug}`}
+            className="focus-ring rounded-full border-[1.5px] border-white/50 px-[26px] py-[13px] text-base font-semibold text-white transition hover:bg-white hover:text-navy"
+          >
+            {t('viewDetails')}
+          </Link>
         </div>
       </div>
     </section>

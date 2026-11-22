@@ -67,6 +67,25 @@ mapped in `tailwind.config.ts`:
 | `font-bangla` | Hind Siliguri (bengali+latin) | 400/600 | body (BN) — applied to `<body>` when `locale === 'bn'` |
 | `font-mono` | IBM Plex Mono | 400/500/600 | code/data display |
 
+### Dimensional typography (2026-11-22)
+
+A subtle 3D treatment from `globals.css` ("Dimensional typography" block); fonts, sizes, colours
+and hierarchy are unchanged. Shadow offsets are in `em`, so depth scales with each font size and
+works at every breakpoint without media queries.
+
+- **`h1`–`h3`, `.font-display`:** faint white top highlight, a crisp edge, a soft depth layer
+  and a wide ambient layer. The dark layers are a tint of the text's **own** colour
+  (`color-mix(in srgb, currentColor …)`, so green headings get a green-tinted shadow), with a
+  navy `rgba` fallback where `color-mix` isn't supported. `h4`–`h6` get a lighter two-layer version.
+- **Body text:** one `0 1px 1px` layer at 5% navy, inherited from `body`.
+- **Light text on dark** (`text-white`, `text-white/*`, `text-ink-50/100`, `text-brand-300`,
+  `text-mist`, and headings inside `bg-navy`/`-2`, `bg-ink-900/950`, `bg-nirgreen-deep/-dark`,
+  `bg-brand-700`): dark shadows only, never a glow.
+- **Off:** inputs, textareas, selects, placeholders, contenteditable, print, `forced-colors`.
+- **Gradient text** (`bg-clip-text text-transparent`) isn't used anywhere today. If you add it,
+  set `text-shadow: none` on it, or the shadow shows through the transparent letters.
+- This block must stay **above** the "Glossy buttons" block in `globals.css`.
+
 ## Layout rules
 
 - `boxShadow.soft`: `0 1px 2px rgba(11,31,51,.04), 0 8px 24px rgba(11,31,51,.06)` — ambient card
@@ -112,6 +131,33 @@ active), written twice.
 
 ## Reusable patterns
 
+- **Glossy buttons (2026-11-22).** Every button gets a glossy look and motion from `globals.css`
+  alone — no per-component change, no colour change. Because there is no shared `<Button>`, the
+  rules match by class word (`[class~="bg-brand-600"]` etc., so `hover:bg-…` doesn't count):
+  - **Solid** — a `<button>`, `a.focus-ring` or `[role=button]` with one of `bg-brand-500/600/700`,
+    `bg-nirgreen(-deep/-dark)`, `bg-navy(-2)`, `bg-ink-900`, `bg-red-500/600/600/90/700`, `bg-amber`:
+    glass-like top half and deeper base (a `background-image` over the button's own
+    `background-color`), bright top edge, and a soft glow in the button's **own** colour
+    (`--btn-glow`, set per colour class).
+  - **White** — a `<button>`, or an `a.focus-ring` with `px-*` padding (so `p-*` cards are left
+    alone), that is `rounded-full`/`-lg`/`-xl`/`-md` with a `border`/`border-[…]` **or** `bg-white`
+    (incl. `/80`, `/90`, `/95`), not a solid colour and not white text: a pearly white-to-mist
+    body, crisp top highlight, inner rim and layered soft shadow. Hover lifts 2px, adds a soft green
+    halo (`0 0 0 3px` `nirgreen` at 10%) and sweeps a green-tinted sheen across. Every layer is
+    translucent, so `hover:bg-*` colour changes still show.
+  - **Ghost on dark** — the same shapes with `text-white`/`/90`/`/80` and no white fill (e.g. the
+    challenge banner's "View details"): a faint glass top and inner highlight; no white wash.
+  - **Motion** — hover lifts 2px, grows the glow and sweeps a light sheen across (800ms); press
+    sinks back, scales to 0.97 and looks pushed in. Lucide arrow/chevron icons
+    (`lucide-arrow-right`, `-chevron-right`, `-move-right`, `-arrow-up-right`) inside any button
+    or link nudge forward on hover. Disabled / `aria-disabled` buttons don't move. Under reduced
+    motion there's no lift, scale or nudge.
+  - The `box-shadow` keeps `--tw-ring-*` and `--tw-shadow` first, so `.focus-ring` and
+    `shadow-glow-sm` still work. Motion uses the `translate`/`scale` properties, not `transform`.
+  - **The block is generated** by `apps/web/scripts/generate-button-css.js` (it replaces
+    everything from the "Glossy buttons" marker to the end of `globals.css`, so keep other CSS
+    above it). **New solid colour on a button?** Add its `bg-*` class and RGB to `SOLID` in the
+    script and run `node apps/web/scripts/generate-button-css.js`, or the button renders flat.
 - **Password fields (2026-11-15):** use `components/auth/password-input.tsx` (`PasswordInput`),
   never a bare `type="password"` input. It adds an eye / eye-off toggle (`type="button"`, so it
   never submits; `aria-label`/`aria-pressed`, translated `auth.showPassword`/`hidePassword`) and
@@ -232,6 +278,20 @@ active), written twice.
   [DATABASE.md](DATABASE.md#component-4--communication--cms)), falling back to the first OPEN
   challenge if none is featured. Reuse this exact fallback chain (`featured ?? first-open`) in any
   new UI that has to pick one challenge to highlight — don't invent a different tie-break.
+- **Homepage challenge banner layout (2026-11-22).** `challenge-banner.tsx` is a 3-item grid:
+  text block (badge, title, description), a **challenge card** (`<figure>`), and the CTA buttons.
+  From `lg` up: `grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]` with 2 rows; text sits in row 1 (bottom
+  aligned), buttons in row 2 (top aligned), and the card spans both rows in column 2, so the two
+  columns are about the same height. Below `lg` it stacks in source order: text → card → buttons.
+  - The card is a 16:7 image (`aspect-[16/7]`, `next/image` `fill` + `object-cover`, never
+    stretched, with a faint navy fade at the bottom) plus a glass `<figcaption>`
+    (`bg-white/[0.04]`, `ring-white/10`): the timeline on its own full-width row (the date range
+    is long), then prize and organizer side by side (organizer spans both columns when there's no
+    prize). A blurred green radial glow sits behind the card.
+  - `sizes="(min-width: 1200px) 600px, (min-width: 1024px) 50vw, 100vw"`.
+  - With no `bannerImageUrl` it falls back to `/challenges/demo-challenge-banner.jpg` (a 1376×602
+    16:7 crop of `public/home/ecosystem-connecting.jpeg`). Admins should upload banners close to
+    16:7 (e.g. 1600×700) so nothing important gets cropped.
 - **Challenge submit-button label (2026-11-16).** Every "submit to this challenge" CTA (popup,
   homepage banner, challenges list, both buttons on the details page) shows the admin's
   `submitButtonLabelEn/Bn` via `tx.submitLabel(challenge, fallback)` (`lib/challenge-i18n.ts`),

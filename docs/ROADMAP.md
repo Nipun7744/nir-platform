@@ -593,6 +593,14 @@ completed work)*
 
 ## Technical debt
 
+- **No shared `<Button>` component (2026-11-22)** — the glossy button styles in `globals.css`
+  find buttons by their Tailwind class words (`bg-brand-600`, `rounded-full` + `border`, …)
+  because 167+ buttons are hand-styled. It works, but a button with a new solid colour or an
+  unusual shape silently gets no gloss until it's added to `apps/web/scripts/generate-button-css.js`.
+  A shared `<Button variant=…>` would make this explicit; migrate gradually.
+- **Demo banner image is local-only (2026-11-22)** — `public/challenges/demo-challenge-banner.jpg`
+  was set as the demo challenge's `bannerImageUrl` only in the local DB. Other environments still
+  show their uploaded banner (the demo one there is a flat green gradient) until an admin changes it.
 - **Kaniko is archived (2026-11-19)** — if the `ci/kaniko-publish` MR is merged, image builds rely
   on `kaniko-project/executor:v1.23.2`, which gets no more updates. Plan to move back to BuildKit
   on a dedicated runner, or to a maintained Kaniko fork. Kaniko builds also have no layer cache yet
