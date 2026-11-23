@@ -39,6 +39,18 @@ block.
 `apps/web/src/components/home/news-section.tsx`, `apps/web/messages/en.json`,
 `apps/web/messages/bn.json`, `docs/UI_GUIDELINES.md`, `docs/ROADMAP.md`, `docs/SESSION_LOG.md`.
 
+**Glow on footer + top bar (after the deploys, not yet pushed):** `site-footer.tsx` and the
+government identity bar in `site-header.tsx` got static radial glows and the shared
+`<GlowSweep />` (now four moving bands on the homepage). tsc clean; not browser-checked (declined).
+
+**GitLab / deploy:** MR !21 (this work) merged → pipeline #1824 → deployed to dev
+(`0.1.0-dev.1824+1b038820`), checked in Chrome: `/bn` all Bangla digits, switching to English
+restores them. MR !20 (session 55) had a `docs/SESSION_LOG.md` conflict after !21; fixed by merging
+`development` into `feat/ui-polish-session55` (normal push, both log entries kept), MR pipeline #1825
+passed, merged as `c924598d` → pipeline #1826 → deployment #50 live as `0.1.0-dev.1826+c924598d`.
+Still open with conflicts and probably superseded by Rony's CI MRs (!16/!17/!19): !13, !14.
+`development` is 27+ commits ahead of `uat`, so promotion is the team's call.
+
 **Next steps:** Check `/bn` in a browser: the stats strip, statistics charts, the footer, and switching
 বাংলা → English (the digits should go back to ASCII). Mark any copyable IDs or codes with
 `data-latin-digits` as they come up. See ROADMAP → Known issues for the brief ASCII digits on page load.

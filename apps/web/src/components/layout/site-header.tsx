@@ -10,6 +10,7 @@ import { useAuthStore } from '@/store/auth-store';
 import clsx from 'clsx';
 import { useGeneralSubmissionOpen } from '@/hooks/use-settings';
 import { useChallenges } from '@/hooks/use-content';
+import { GlowSweep } from '@/components/home/glow-sweep';
 
 /**
  * Sparkle + pulsing dot shown next to "Challenges" while at least one challenge is accepting
@@ -66,8 +67,13 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Government identity bar */}
-      <div className="bg-navy text-[#C7D4E8]">
+      {/* Government identity bar. Glow (user request, 2026-11-23): a static green glow from the top
+          centre plus the same moving <GlowSweep /> as the stats strip and footer. */}
+      <div
+        className="relative isolate overflow-hidden bg-navy text-[#C7D4E8]"
+        style={{ backgroundImage: 'radial-gradient(700px 60px at 50% 0%, rgba(0,168,107,.14), transparent 75%)' }}
+      >
+        <GlowSweep />
         <div className="container-page flex min-h-[36px] items-center justify-between gap-4 py-1.5 text-xs tracking-[0.03em]">
           <div className="flex min-w-0 items-center gap-2">
             <Image

@@ -399,7 +399,11 @@ active), written twice.
         and don't use `blur` on it (blur dilutes the haze to near-invisible, which made v1 hard to
         see).
       Browser-checked at desktop (2,400px) and phone (390px) widths.
-      The same moving glow is also on the **challenge banner**. It's the shared
+      The same moving glow is also on the **challenge banner**, and (2026-11-23, user request)
+      on the **site footer** (static green top-centre 12% + amber bottom-right 6%) and the
+      **government identity bar** at the top of the header (static green top-centre 14%). Both are
+      site-wide, not just on the landing page. Their text (`#B9C7DE`/`#E4EBF5` footer, `#C7D4E8`
+      bar) is lighter than the strip's `#9DB3D6`, so contrast has more headroom. It's the shared
       `components/home/glow-sweep.tsx` (`<GlowSweep />`), placed as the first child of a section
       that is `relative isolate overflow-hidden`. Reuse it for any other navy section rather than
       copying the markup. Banner worst case: `#9DB3D6` labels at about 4.6:1 even if they sat

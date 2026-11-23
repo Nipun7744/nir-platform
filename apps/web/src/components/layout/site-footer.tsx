@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { GeneralSubmitGate } from './general-submit-gate';
+import { GlowSweep } from '@/components/home/glow-sweep';
 
 export function SiteFooter() {
   const t = useTranslations('footer');
@@ -16,7 +17,18 @@ export function SiteFooter() {
     'rounded-sm text-[#E4EBF5] no-underline outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy';
 
   return (
-    <footer className="bg-navy text-[#B9C7DE]">
+    // Glow (user request, 2026-11-23): static green from the top centre + faint amber bottom-right,
+    // plus the same moving <GlowSweep /> as the stats strip and challenge banner (behind content,
+    // hidden under reduced motion). Footer text (#B9C7DE / #E4EBF5) is lighter than the strip's
+    // #9DB3D6 labels, so it keeps more contrast headroom under the same 16% haze.
+    <footer
+      className="relative isolate overflow-hidden bg-navy text-[#B9C7DE]"
+      style={{
+        backgroundImage:
+          'radial-gradient(900px 220px at 50% 0%, rgba(0,168,107,.12), transparent 75%), radial-gradient(600px 260px at 100% 100%, rgba(247,183,51,.06), transparent 70%)',
+      }}
+    >
+      <GlowSweep />
       <div className="container-page grid grid-cols-1 gap-12 py-16 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Image lang={locale === 'en' ? undefined : 'en'} src="/brand/nir-logo.svg" alt="National Innovation Repository" width={180} height={60} className="h-[52px] w-auto rounded-[10px] bg-white px-2.5 py-1.5" />
