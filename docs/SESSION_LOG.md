@@ -6,6 +6,45 @@
 
 ---
 
+## 2026-11-23 (session 56) — Bangla digits site-wide; bilingual footer contact
+
+**What:** Ran the app locally (API via `tsc` + `node dist/main.js`, web via `npm run dev`, logs in
+`.logs/`). Then fixed the homepage stats strip ("জাতীয় সংখ্যা") showing Latin digits (42, 20…) on
+the Bangla site. Extended that to every digit on the Bangla site, and translated the footer contact
+block.
+
+**Done (site-wide digits + footer):**
+- New `lib/digits.ts` (`toBanglaDigits`, `intlLocale`) and `components/layout/bangla-digits.tsx`,
+  mounted in `app/[locale]/layout.tsx`. It converts all visible digits on `bn` and restores them on a
+  switch back to English. Rules and opt-out (`data-latin-digits`) are in UI_GUIDELINES → i18n.
+- News dates (`news/page.tsx`, `news/[slug]/page.tsx`, `home/news-section.tsx`) now format with
+  the site locale, so month names are Bangla too. The news-section date no longer forces `lang="en"`.
+- Footer contact block: new `footer.contactOrg/contactAddress1/contactAddress2/contactPhone` keys in
+  both message files (Bangla digits written directly in `bn.json`). Only the email stays
+  English/ASCII. In `bn.json`, "(a2i)" is now "(এটুআই)" (3 strings).
+- Checked: tsc clean. The footer renders fully English on `/` and fully Bangla on `/bn`.
+  `toBanglaDigits` leaves emails and URLs alone. Not checked in a browser this session.
+
+**Done (stats strip):**
+- `apps/web/src/components/ui/animated-counter.tsx` — formats with `Intl.NumberFormat` from the
+  next-intl locale (`bn` → `bn-BD`, else `en-US`) instead of `toLocaleString()` with the browser's
+  default locale. Applies to both the visible animated digits and the screen-reader value. Also fixes
+  the Statistics page, which uses the same counter.
+- Checked: `/bn` server render shows `০`, `/` shows `0`.
+
+**Files:** `apps/web/src/components/ui/animated-counter.tsx`,
+`apps/web/src/lib/digits.ts` (new), `apps/web/src/components/layout/bangla-digits.tsx` (new),
+`apps/web/src/app/[locale]/layout.tsx`, `apps/web/src/components/layout/site-footer.tsx`,
+`apps/web/src/app/[locale]/news/page.tsx`, `apps/web/src/app/[locale]/news/[slug]/page.tsx`,
+`apps/web/src/components/home/news-section.tsx`, `apps/web/messages/en.json`,
+`apps/web/messages/bn.json`, `docs/UI_GUIDELINES.md`, `docs/ROADMAP.md`, `docs/SESSION_LOG.md`.
+
+**Next steps:** Check `/bn` in a browser: the stats strip, statistics charts, the footer, and switching
+বাংলা → English (the digits should go back to ASCII). Mark any copyable IDs or codes with
+`data-latin-digits` as they come up. See ROADMAP → Known issues for the brief ASCII digits on page load.
+
+---
+
 ## 2026-11-22 (session 55) — Glossy buttons, 3D typography, challenge banner redesign
 
 **What:** Ran the app locally (API via `tsc` + `node dist/main.js`, web via `npm run dev:web`),

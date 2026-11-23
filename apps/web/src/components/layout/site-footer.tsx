@@ -10,7 +10,8 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   // Accessibility (2026-11-17), nothing visible changes: the column titles are h2 (they were h3
   // with no h2 above them), the link columns are named <nav>s, links get a focus ring on the navy
-  // background (white ring + navy offset), and the English-only contact block is marked lang="en".
+  // background (white ring + navy offset), and the contact email is marked lang="en" on the Bangla site (the rest of the contact block
+  // is translated, 2026-11-23).
   const link =
     'rounded-sm text-[#E4EBF5] no-underline outline-none hover:underline focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy';
 
@@ -48,11 +49,12 @@ export function SiteFooter() {
 
         <div>
           <h2 className="mb-4 text-base font-semibold text-white">{t('contact')}</h2>
-          <ul className="grid list-none gap-2.5 p-0 text-sm" lang={locale === 'en' ? undefined : 'en'}>
-            <li>Aspire to Innovate (a2i) Programme</li>
-            <li>E-14/X, ICT Tower, Agargaon,<br />Sher-e-Bangla Nagar, Dhaka-1207</li>
-            <li>Phone: +88 02 55006931-34</li>
-            <li><a href="mailto:info@a2i.gov.bd" className={link}>info@a2i.gov.bd</a></li>
+          {/* Translated per locale (footer.contact* keys); the email stays ASCII and is marked English. */}
+          <ul className="grid list-none gap-2.5 p-0 text-sm">
+            <li>{t('contactOrg')}</li>
+            <li>{t('contactAddress1')}<br />{t('contactAddress2')}</li>
+            <li>{t('contactPhone')}</li>
+            <li><a href="mailto:info@a2i.gov.bd" lang={locale === 'en' ? undefined : 'en'} className={link}>info@a2i.gov.bd</a></li>
           </ul>
         </div>
       </div>

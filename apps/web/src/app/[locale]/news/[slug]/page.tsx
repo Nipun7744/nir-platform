@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
+import { intlLocale } from '@/lib/digits';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useNewsPost } from '@/hooks/use-content';
@@ -21,7 +22,7 @@ export default function NewsDetailPage({ params }: { params: { slug: string } })
       </Link>
 
       <p className="font-mono text-xs uppercase tracking-wide text-ink-400">
-        {post.eventDate && new Date(post.eventDate).toLocaleDateString(undefined, { day: '2-digit', month: 'long', year: 'numeric' })} · {post.category}
+        {post.eventDate && new Date(post.eventDate).toLocaleDateString(intlLocale(locale), { day: '2-digit', month: 'long', year: 'numeric' })} · {post.category}
       </p>
       <h1 className="mt-2 font-display text-3xl font-extrabold text-ink-900">
         {locale === 'bn' && post.titleBn ? post.titleBn : post.titleEn}

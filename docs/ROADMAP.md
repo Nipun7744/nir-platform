@@ -375,6 +375,11 @@ completed work)*
 
 ## Known issues
 
+- **Bangla digits appear a moment after a full page load (2026-11-23)** — `<BanglaDigits />`
+  converts digits in the browser after hydration, so the server HTML (and crawlers) show ASCII
+  digits on `/bn`. A proper server-side fix means formatting every number at render time. Also, the
+  English-only admin screens show English month names with Bangla digits on the Bangla site.
+
 - **GitLab image publishing is down (since 2026-11-18)** — `publish-api` / `publish-web-dev`
   need the `nir-image-builder` runner, which is offline, so `development` pipelines fail at the
   publish stage (#1797, #1800) and no new images have been pushed since #1796. Verify still passes.

@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
+import { useLocale } from 'next-intl';
 
 export function AnimatedCounter({ value, durationMs = 1200 }: { value: number; durationMs?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
+  // Follow the site language, not the browser's: Bangla pages show Bangla digits (৪২).
+  const fmt = new Intl.NumberFormat(useLocale() === 'bn' ? 'bn-BD' : 'en-US'); // en-US keeps 1,234 grouping
   // No negative margin: this often sits near the fold on initial load (right below a tall
   // hero), so shrinking the trigger zone risks it never firing for users who don't scroll.
   const inView = useInView(ref, { once: true });
@@ -32,9 +35,9 @@ export function AnimatedCounter({ value, durationMs = 1200 }: { value: number; d
   return (
     <span className="tabular-nums">
       <span ref={ref} aria-hidden="true">
-        {display.toLocaleString()}
+        {fmt.format(display)}
       </span>
-      <span className="sr-only">{value.toLocaleString()}</span>
+      <span className="sr-only">{fmt.format(value)}</span>
     </span>
   );
 }

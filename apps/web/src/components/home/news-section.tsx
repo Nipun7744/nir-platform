@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
+import { intlLocale } from '@/lib/digits';
 import { Link } from '@/i18n/navigation';
 import { useNews } from '@/hooks/use-content';
 import { textLang } from '@/lib/text-lang';
@@ -50,11 +51,11 @@ export function NewsSection() {
                 </div>
               )}
               <div className="grid gap-2 p-[20px_22px_24px]" style={{ padding: '20px 22px 24px' }}>
-                {/* The date is always formatted in English (en-GB) — say so on the Bangla site. */}
-                <span className="font-mono text-xs text-slate" lang={locale === 'en' ? undefined : 'en'}>
+                {/* Formatted in the site language (Bangla month names and digits on the Bangla site). */}
+                <span className="font-mono text-xs text-slate">
                   {post.eventDate &&
                     new Date(post.eventDate)
-                      .toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
+                      .toLocaleDateString(intlLocale(locale), { day: '2-digit', month: 'long', year: 'numeric' })
                       .toUpperCase()}{' '}
                   · {post.category}
                 </span>

@@ -110,7 +110,7 @@ local `inputCls` constant). Keep this in mind before assuming a `<Button>` exist
 
 | Folder | Contents |
 |---|---|
-| `ui/` | `category-icon.tsx` (name→lucide-react icon map), `stage-pill.tsx` (colored badge for `DevelopmentStage`), `innovation-card.tsx` (repository grid card), `animated-counter.tsx` (count-up via Framer Motion), `file-upload-button.tsx` (wraps `lib/upload.ts`), `confirm-dialog.tsx` (2026-08-17 — blocking confirm modal for critical/destructive actions; first of its kind in this repo, reuse it rather than adding another `window.confirm`/bespoke modal — originally admin-only contexts, extended 2026-08-31 to the Submitter Dashboard's delete-draft/remove-file flows, so treat it as app-wide, not admin-specific), `pagination.tsx` (2026-08-17 — record-count summary + optional page-size selector + Previous/windowed-page-numbers/Next; first reusable pagination component — `repository-browse.tsx`'s inline flat page-number list predates it and wasn't retrofitted, reuse this one for new paginated admin lists instead of copying that older pattern), `mutation-error.tsx` (2026-11-12 — `<MutationError mutation={m} fallback="…" />` shows the API's error message under an action that failed; use it on every mutation button so a failed action never looks like a dead button — used by the preliminary and authenticity review pages) |
+| `ui/` | `category-icon.tsx` (name→lucide-react icon map), `stage-pill.tsx` (colored badge for `DevelopmentStage`), `innovation-card.tsx` (repository grid card), `animated-counter.tsx` (count-up via Framer Motion; formats with the site locale, so Bangla pages show Bangla digits — 2026-11-23), `file-upload-button.tsx` (wraps `lib/upload.ts`), `confirm-dialog.tsx` (2026-08-17 — blocking confirm modal for critical/destructive actions; first of its kind in this repo, reuse it rather than adding another `window.confirm`/bespoke modal — originally admin-only contexts, extended 2026-08-31 to the Submitter Dashboard's delete-draft/remove-file flows, so treat it as app-wide, not admin-specific), `pagination.tsx` (2026-08-17 — record-count summary + optional page-size selector + Previous/windowed-page-numbers/Next; first reusable pagination component — `repository-browse.tsx`'s inline flat page-number list predates it and wasn't retrofitted, reuse this one for new paginated admin lists instead of copying that older pattern), `mutation-error.tsx` (2026-11-12 — `<MutationError mutation={m} fallback="…" />` shows the API's error message under an action that failed; use it on every mutation button so a failed action never looks like a dead button — used by the preliminary and authenticity review pages) |
 | `auth/` | `auth-card.tsx` (shared centered-card shell for sign-in/register; since 2026-11-16 the titles spell out the full name: "Sign in to National Innovation Repository" / "Create your National Innovation Repository account", `auth.signInTitle`/`registerTitle`), `sso-buttons.tsx` (placeholder buttons, hidden since 2026-11-16 via `SSO_BUTTONS_VISIBLE = false`), `captcha-widget.tsx` (2026-11-12 — `CaptchaWidget` with a `reset()` ref: one component for Turnstile/reCAPTCHA v2/hCaptcha, provider + site key from `useSecurityConfig()`; renders nothing for provider `none`; **always call `reset()` after a submit**, because tokens are single-use. The one deliberate `forwardRef` in the codebase, needed for the imperative reset) |
 | `layout/` | `site-header.tsx`, `site-footer.tsx`, `locale-switcher.tsx` (EN/বাংলা pill toggle), `challenge-popup.tsx` (site-wide "running challenge" modal, see below) |
 | `home/` | `hero.tsx`, `confluence-graphic.tsx` (decorative animated SVG), `stats-strip.tsx`, `quick-links.tsx`, `featured-innovations.tsx`, `category-grid.tsx`, `challenge-banner.tsx`, `news-section.tsx`, `partners-strip.tsx` — landing-page-only, each fetches its own data |
@@ -867,6 +867,18 @@ are separate and unchanged. **Since 2026-11-18 the shell (strip, logo, heading, 
   validated); only `optionLabel()` changes. Interface strings for challenge screens live in the
   `challenges.*` namespace (list, submit, form + validation, closed reasons, responses). The API's
   `closedReason` is English; show `challenges.closed.<closedCode>` instead.
+- **Bangla digits everywhere on the Bangla site (2026-11-23).** `components/layout/bangla-digits.tsx`
+  (`<BanglaDigits />`, mounted once in `app/[locale]/layout.tsx`) converts every ASCII digit in
+  visible page text to ০–৯ when the locale is `bn`, including API data, counts, charts and text that
+  changes later. It uses a MutationObserver and starts after hydration, so a full page load shows
+  ASCII digits for a moment first. It **skips** form fields, `code`/`pre`/`kbd`/`samp`,
+  `[contenteditable]`, emails and URLs, plus anything marked **`data-latin-digits`**. Use that
+  attribute for values people must copy or type exactly (IDs, codes, passwords). When switching back
+  to English without a reload it restores the text it changed. Attributes (`placeholder`, `title`,
+  `aria-label`) aren't converted. Format dates with `intlLocale(locale)` from `lib/digits.ts` so month
+  names are Bangla too (done for news dates; the English-only admin screens still use English month
+  names, with Bangla digits). Write digits in `bn.json` as Bangla digits, and write the brand as
+  এটুআই, not "a2i".
 - **No RTL logic exists or is needed** — Bangla is LTR. Bilingual support is a font-family swap
   (`font-bangla` vs `font-sans`, chosen in the root layout by `locale === 'bn'`) plus translated
   strings, nothing structural.

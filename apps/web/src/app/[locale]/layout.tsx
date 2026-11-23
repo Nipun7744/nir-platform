@@ -8,6 +8,7 @@ import { Providers } from './providers';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { ChallengePopup } from '@/components/layout/challenge-popup';
+import { BanglaDigits } from '@/components/layout/bangla-digits';
 import '../globals.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['400', '600', '700', '800'], variable: '--font-display' });
@@ -63,6 +64,7 @@ export default async function LocaleLayout({
               <SiteFooter />
             </div>
             <ChallengePopup />
+            <BanglaDigits />
           </Providers>
         </NextIntlClientProvider>
       </body>
