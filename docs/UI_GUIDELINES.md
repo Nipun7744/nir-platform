@@ -910,7 +910,12 @@ copy, the Bangla site name and `og:locale=bn_BD`.
   through `/share-image.jpg`, which crops it to 1200x630 (attention-based crop) and compresses it
   to well under WhatsApp's ~300 KB preview limit. Items without an image get the section card.
 - **Dashboard** is `noindex, nofollow`. A shared dashboard link still previews with the site card.
-- `<title>` format: `<Page> | <site name>`; the home page is just its own title.
+- Title format: section pages use `<Page> | <site name>` for both `<title>` and og:title, and the
+  home page is just its own title. Detail pages use `<Item> | NIR` (Bangla: `| এনআইআর`) for
+  `<title>`, and og:title / twitter:title are the item title alone, because the site name is
+  already in og:site_name. Long item titles plus the full site name went past the ~60–70
+  characters X, LinkedIn and Google show (an external checker flagged 87 characters on dev).
+  Detail descriptions are cut at ~155 characters, and item titles are whitespace-trimmed.
 
 **Branded share cards** — `public/og/<section>-<locale>.jpg`, 1200x630, about 55–85 KB each, 20 files.
 Design: navy gradient (`#13243F → #1B3B6F`) with a soft green glow at bottom-right and amber at

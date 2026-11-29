@@ -116,6 +116,13 @@ export interface BuildMetadataInput {
   siteName: string;
   /** Show only `title` as <title> (the home page's title already names the site). */
   bareTitle?: boolean;
+  /**
+   * Detail pages (2026-11-29): og:title / twitter:title are the item's own title alone (the site
+   * is already in og:site_name), and <title> gets this short suffix ("NIR" / "এনআইআর") instead of
+   * the full site name, keeping long item titles under the ~60–70 characters X, LinkedIn and
+   * Google show before truncating.
+   */
+  shortSuffix?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
   noIndex?: boolean;
@@ -123,7 +130,10 @@ export interface BuildMetadataInput {
 
 export function buildMetadata(input: BuildMetadataInput): Metadata {
   const { locale, description, path, image, siteName } = input;
-  const fullTitle = input.bareTitle ? input.title : `${input.title} | ${siteName}`;
+  const fullTitle = input.bareTitle
+    ? input.title
+    : `${input.title} | ${input.shortSuffix ?? siteName}`;
+  const socialTitle = input.shortSuffix ? input.title : fullTitle;
   const url = localizedPath(locale, path);
   const languages = Object.fromEntries(routing.locales.map((l) => [l, localizedPath(l, path)]));
 
@@ -137,7 +147,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     openGraph: {
       type: input.type ?? 'website',
       siteName,
-      title: fullTitle,
+      title: socialTitle,
       description,
       url,
       locale: OG_LOCALE[locale] ?? locale,
@@ -147,7 +157,7 @@ export function buildMetadata(input: BuildMetadataInput): Metadata {
     },
     twitter: {
       card: 'summary_large_image',
-      title: fullTitle,
+      title: socialTitle,
       description,
       images: [{ url: image.url, alt: image.alt }],
     },
@@ -181,15 +191,18 @@ export async function detailMetadata(
   path: string,
   item: { title?: string | null; description?: string | null; imageUrl?: string | null; publishedTime?: string | null } | null,
 ): Promise<Metadata> {
-  if (!item?.title) return pageMetadata(locale, section);
+  const title = item?.title?.replace(/\s+/g, ' ').trim();
+  if (!item || !title) return pageMetadata(locale, section);
   const t = await getTranslations({ locale, namespace: 'seo' });
   return buildMetadata({
     locale,
-    title: item.title,
-    description: clip(item.description) || t(`pages.${section}.description`),
+    title,
+    shortSuffix: t('siteShort'),
+    // ~155: what Google, Facebook and LinkedIn show before cutting a description off.
+    description: clip(item.description, 155) || t(`pages.${section}.description`),
     path,
     // The item's own photo/banner when it has one, otherwise the section's branded card.
-    image: item.imageUrl ? shareImage(item.imageUrl, item.title) : cardImage(section, locale, t('imageAlt')),
+    image: item.imageUrl ? shareImage(item.imageUrl, title) : cardImage(section, locale, t('imageAlt')),
     siteName: t('siteName'),
     type: section === 'repository' ? 'website' : 'article',
     publishedTime: item.publishedTime ?? undefined,

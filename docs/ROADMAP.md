@@ -382,11 +382,12 @@ completed work)*
 
 ## Known issues
 
-- **Link previews not yet checked on the real platforms (2026-11-29)** — Facebook, LinkedIn, X
-  and WhatsApp can only crawl a public URL, so this has to happen on a deployed site. Each
-  deployment needs `NEXT_PUBLIC_SITE_URL`: dev gets it from `publish-web-dev` in `.gitlab-ci.yml`
-  (added in session 57, GitLab-only file). UAT and production builds will need the same flag when
-  they're set up. Steps: SETUP.md → "Social link previews".
+- **Link previews: the platforms' own login-only checkers not run yet (2026-11-29)** — dev and
+  Vercel production both pass the crawler-style check and an external crawler (opengraph.xyz:
+  the Facebook, WhatsApp, X and LinkedIn mockups render). The Facebook Sharing Debugger and
+  LinkedIn Post Inspector need a signed-in account. Each deployment needs `NEXT_PUBLIC_SITE_URL`:
+  dev gets it from `publish-web-dev` in `.gitlab-ci.yml` (session 57). UAT and production builds
+  will need the same flag. Steps: SETUP.md → "Social link previews".
 - **No `robots.txt` / `sitemap.xml` (2026-11-29)** — the link-preview work added canonical and
   hreflang tags but no `app/robots.ts` / `app/sitemap.ts`. Search engines still find pages by
   following links. A sitemap would need the published innovation, challenge and news slugs from

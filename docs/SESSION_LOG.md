@@ -62,9 +62,24 @@ cherry-picked onto `development` together with a `.gitlab-ci.yml` change:
 Pushed as `feat/social-link-previews` with an MR into `development` (auto-merge when the pipeline
 passes), which deploys to dev.challenge.gov.bd through `deploy-dev`.
 
+**Tested on dev (pipeline #1847, `0.1.0-dev.1847+55c9e5bf`):** `check-og-tags.mjs` passed on all 14
+section/auth pages and on innovation/challenge/news detail pages (en + bn), with every og:url on
+`https://dev.challenge.gov.bd`. An uploaded challenge banner (`/uploads/...`) came through
+`/share-image.jpg` at 70 KB, which confirms the runtime `API_INTERNAL_URL` works in the
+container. Innovation `viewCount` stayed at 345 through all the crawls. External crawler
+(opengraph.xyz, in the browser): the Facebook, WhatsApp, X and LinkedIn mockups all show the
+card. Production (Vercel) also passed 12/12 checks. The Facebook Sharing Debugger and LinkedIn
+Post Inspector need the user's own login, so they weren't run.
+
+**Follow-up fix (same session), from the dev test:** the checker warned that detail titles were
+87 characters (`<item> | National Innovation Repository`) and descriptions 191. Detail og:title /
+twitter:title are now the item title alone, `<title>` uses `| NIR` / `| এনআইআর`, descriptions are
+cut at 155 characters, and titles are whitespace-trimmed (the dev challenge title had a trailing
+space). Shipped the same way: GitHub `master` plus a GitLab MR into `development`.
+
 **Next steps:**
-1. Once dev is live, run `MSYS_NO_PATHCONV=1 node apps/web/scripts/check-og-tags.mjs https://dev.challenge.gov.bd`
-   and the four platform checks (SETUP.md → "Social link previews").
+1. Optional: check one link on the real platforms while signed in: the Facebook Sharing
+   Debugger, LinkedIn Post Inspector, and a WhatsApp chat (SETUP.md → "Social link previews").
 2. Optional: `app/robots.ts` + `app/sitemap.ts` (ROADMAP → Known issues).
 
 ---
