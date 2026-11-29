@@ -9,6 +9,7 @@ import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { ChallengePopup } from '@/components/layout/challenge-popup';
 import { BanglaDigits } from '@/components/layout/bangla-digits';
+import { SITE_URL, pageMetadata } from '@/lib/seo';
 import '../globals.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['400', '600', '700', '800'], variable: '--font-display' });
@@ -20,11 +21,26 @@ const bangla = Hind_Siliguri({
   variable: '--font-bangla',
 });
 
-export const metadata: Metadata = {
-  title: 'National Innovation Repository | Bangladesh',
-  description:
-    "The National Innovation Repository documents, evaluates, and connects innovations across Bangladesh's government, academia, industry, and citizens.",
-};
+/**
+ * Site-wide defaults (2026-11-29): metadataBase makes every og:image / og:url absolute, and any page
+ * without its own metadata still shares with the branded home card in the right language.
+ * No `alternates` here on purpose — a canonical set in the root would be inherited by every child
+ * page that doesn't set one, pointing them all at the home page. Pages set theirs via lib/seo.ts.
+ */
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'seo' });
+  const home = await pageMetadata(locale, 'home');
+  const siteName = t('siteName');
+  return {
+    metadataBase: new URL(SITE_URL),
+    applicationName: siteName,
+    title: { default: t('pages.home.title'), template: `%s | ${siteName}` },
+    description: t('pages.home.description'),
+    openGraph: home.openGraph,
+    twitter: home.twitter,
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

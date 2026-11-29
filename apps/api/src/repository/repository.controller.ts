@@ -18,6 +18,12 @@ export class RepositoryController {
     return this.repositoryService.featured(limit ? Number(limit) : undefined);
   }
 
+  /** Link-preview (Open Graph) data for a published innovation; never counts as a view. */
+  @Get('preview/:slug')
+  preview(@Param('slug') slug: string) {
+    return this.repositoryService.preview(slug);
+  }
+
   @Get('related/:innovationId')
   related(@Param('innovationId') innovationId: string, @Query('limit') limit?: string) {
     return this.repositoryService.related(innovationId, limit ? Number(limit) : undefined);

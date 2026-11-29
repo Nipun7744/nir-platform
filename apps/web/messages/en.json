@@ -534,5 +534,80 @@
     "err_forbidden": "Only platform and system administrators can do this.",
     "err_network": "Couldn't reach the server. Check your connection and try again.",
     "err_generic": "Something went wrong. Please try again."
+  },
+  "seo": {
+    "siteName": "National Innovation Repository",
+    "siteShort": "NIR",
+    "country": "Bangladesh",
+    "org": "Aspire to Innovate (a2i) · ICT Division",
+    "imageAlt": "National Innovation Repository (NIR), Bangladesh",
+    "pages": {
+      "home": {
+        "title": "National Innovation Repository | Bangladesh",
+        "description": "Discover, evaluate and connect innovations from Bangladesh's government, academia, industry and citizens — the national platform for finding, funding and scaling good ideas.",
+        "card": "Bangladesh's innovations, in one place"
+      },
+      "about": {
+        "title": "About",
+        "description": "The vision, mission and objectives of the National Innovation Repository — Bangladesh's national platform for documenting, evaluating and scaling innovation.",
+        "card": "Connecting Bangladesh's innovation ecosystem"
+      },
+      "repository": {
+        "title": "Innovation Repository",
+        "description": "Search published innovations from across Bangladesh by sector, region, development stage and organisation.",
+        "card": "Explore innovations from across Bangladesh"
+      },
+      "challenges": {
+        "title": "Innovation Challenges",
+        "description": "Open calls for innovation from government and partners — see the problem, the prize and the deadline, then submit your solution.",
+        "card": "Open calls for innovation"
+      },
+      "news": {
+        "title": "News & Events",
+        "description": "The latest news, events and success stories from Bangladesh's innovation ecosystem.",
+        "card": "Stories from the innovation ecosystem"
+      },
+      "resources": {
+        "title": "Resources",
+        "description": "Guidelines, templates and toolkits for innovators, evaluators and institutions.",
+        "card": "Guidelines and toolkits for innovators"
+      },
+      "statistics": {
+        "title": "Innovation Statistics",
+        "description": "Key figures and trends from Bangladesh's national innovation ecosystem, updated continuously.",
+        "card": "Innovation in numbers"
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "description": "Answers about submitting, evaluating and finding innovations on the National Innovation Repository.",
+        "card": "Your questions, answered"
+      },
+      "contact": {
+        "title": "Contact Us",
+        "description": "Get in touch with the National Innovation Repository team.",
+        "card": "Get in touch"
+      },
+      "submit": {
+        "title": "Submit an Innovation",
+        "description": "Submit your innovation to the national repository for evaluation, recognition, mentorship and funding opportunities.",
+        "card": "Share your innovation with the nation"
+      },
+      "signIn": {
+        "title": "Sign in",
+        "description": "Sign in to the National Innovation Repository to submit and track innovations."
+      },
+      "register": {
+        "title": "Create an account",
+        "description": "Create a National Innovation Repository account to submit innovations and join innovation challenges."
+      },
+      "forgotPassword": {
+        "title": "Reset your password",
+        "description": "Reset the password for your National Innovation Repository account."
+      },
+      "dashboard": {
+        "title": "Dashboard",
+        "description": "Your National Innovation Repository workspace."
+      }
+    }
   }
 }

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { pageMetadata } from '@/lib/seo';
 
-/** WCAG 2.4.2 Page Titled: a page-specific, translated <title>. */
+/**
+ * Page title (WCAG 2.4.2) + SEO/social link preview (Open Graph, Twitter Card) for this section,
+ * in the page language — see lib/seo.ts. Detail pages below this one override it with their own.
+ */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'auth' });
-  return { title: `${t('forgotPageTitle')} | National Innovation Repository` };
+  return pageMetadata(locale, 'forgotPassword');
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

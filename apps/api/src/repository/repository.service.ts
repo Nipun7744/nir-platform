@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { SearchInnovationsDto, SortOption } from './dto/search-innovations.dto';
@@ -80,6 +80,32 @@ export class RepositoryService {
       orderBy: { publishedAt: 'desc' },
       take: limit,
     });
+  }
+
+  /**
+   * Link-preview data (2026-11-29) for Open Graph / Twitter Card tags on the public innovation page.
+   * Published only, minimal fields, and deliberately read-only: unlike GET /innovations/:idOrSlug it
+   * does NOT bump viewCount, so the web server's metadata fetch and social-media crawlers
+   * (Facebook, LinkedIn, X, WhatsApp) don't inflate the "popular" ranking.
+   */
+  async preview(slug: string) {
+    const innovation = await this.prisma.innovation.findFirst({
+      where: { reviewStatus: 'PUBLISHED', OR: [{ slug }, { id: slug }] },
+      select: {
+        slug: true,
+        innovationCode: true,
+        titleEn: true,
+        titleBn: true,
+        summaryEn: true,
+        summaryBn: true,
+        category: { select: { nameEn: true, nameBn: true } },
+        organization: { select: { name: true } },
+        attachments: { where: { kind: 'PHOTO' }, orderBy: { createdAt: 'asc' }, take: 1, select: { url: true } },
+      },
+    });
+    if (!innovation) throw new NotFoundException('Innovation not found');
+    const { attachments, ...rest } = innovation;
+    return { ...rest, imageUrl: attachments[0]?.url ?? null };
   }
 
   async related(innovationId: string, limit = 3) {
