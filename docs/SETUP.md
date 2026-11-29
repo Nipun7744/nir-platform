@@ -117,6 +117,25 @@ URL at the PC's LAN IP and allow both origins, then rebuild/restart both servers
 - The LAN IP changes with DHCP — update both files if it does. Using the LAN URL on the PC too
   avoids mixed localhost/LAN auth state.
 
+### Social link previews — share cards and tag check (2026-11-29)
+
+- **Regenerate the branded share cards** (`apps/web/public/og/*.jpg`) after changing the `seo`
+  copy in `messages/{en,bn}.json` or the logo: `cd apps/web && node scripts/generate-og-images.mjs`,
+  then look at a couple of the JPEGs and commit them. It renders with sharp (librsvg + Pango) and
+  needs a **Bangla system font**. On Windows "Nirmala UI" is built in. On Linux, install
+  `fonts-noto-core` (Noto Sans Bengali). Without one, the Bangla cards render as empty boxes. Only
+  this script needs the font; production serves the committed files.
+- **Check the tags like a crawler does**: `node apps/web/scripts/check-og-tags.mjs [baseUrl]
+  [paths…]`. It fetches each page with Facebook's crawler user-agent, prints the title, description,
+  og:*, twitter:*, canonical and hreflang, and loads every og:image to check it's an image under
+  600 KB. It exits 1 on any problem. In Git Bash, prefix it with `MSYS_NO_PATHCONV=1`, or
+  arguments like `/bn` get rewritten into Windows paths.
+- **Real-platform check (needs a public URL; localhost can't be crawled):** Facebook Sharing
+  Debugger (developers.facebook.com/tools/debug → "Scrape Again" to refresh its cache), LinkedIn
+  Post Inspector (linkedin.com/post-inspector), X (paste the link into the post composer; the old
+  Card Validator no longer shows previews), WhatsApp (send the link in a chat). WhatsApp and
+  Facebook cache previews for a long time, so add `?v=2` to see a change.
+
 ## Tests (API)
 
 There's no Jest — the `test` script previously pointed at a `jest` binary that was never installed.
@@ -425,6 +444,10 @@ and fall back to `vercel --prod --yes` if nothing shows up within a minute or tw
 Env vars (Vercel dashboard → Project → Settings → Environment Variables, or `vercel env`):
 - `NEXT_PUBLIC_API_URL=https://api-production-2d78.up.railway.app` (Production + Preview) — the
   code appends `/api/v1` itself, see `apps/web/src/lib/config.ts`.
+- `NEXT_PUBLIC_SITE_URL` (optional on Vercel, 2026-11-29): the public origin used for absolute
+  og:url / og:image links. When it's unset, `lib/seo.ts` falls back to Vercel's own
+  `VERCEL_PROJECT_PRODUCTION_URL`, so production links still come out absolute. Set it if the
+  site gets a custom domain.
 
 `next.config.mjs`'s `images.remotePatterns` includes the Railway API hostname so `next/image` can
 load images served from there directly (uploads are also proxied same-origin via the `/uploads/*`
@@ -524,116 +547,80 @@ and where `next/image` fetches photos from. Both are baked in at `web` build tim
 (`docker compose up --build web`) after changing either. If `API_INTERNAL_URL` is unset the rewrite
 falls back to the public URL — behind Cloudflare that request loops back through the CDN and
 gets a 403 "Error 1000: DNS points to prohibited IP", so every uploaded image breaks (seen on
-dev.challenge.gov.bd, 2026-11-05).
+dev.challenge.gov.bd, 2026-11-05). Since 2026-11-29 `API_INTERNAL_URL` is **also needed at
+runtime**: the server-side link-preview metadata and `/share-image.jpg` call the API directly. The
+Dockerfile now copies the build arg into the runtime stage too, and `docker-compose.yml` sets it
+in the web service's `environment`.
+
+**Site URL for link previews (2026-11-29).** `NEXT_PUBLIC_SITE_URL` (e.g.
+`https://dev.challenge.gov.bd`) is the public origin used in og:url / og:image. Facebook, LinkedIn,
+X and WhatsApp only accept absolute links. It is a build arg (static pages bake it in), so rebuild
+`web` after changing it. Unset, it falls back to `http://localhost:3000`, and every shared link
+would then preview with an unreachable image. Check after a deploy:
+`node apps/web/scripts/check-og-tags.mjs https://<host>`. Every `og:url` must start with
+`https://<host>`.
 
 ## GitLab CI pipeline (`.gitlab-ci.yml`)
 
 History:
 - **2026-11-16:** the pipeline was removed.
 - **2026-11-17:** Shuvashis Das re-added it as a build-and-publish pipeline.
-- **2026-11-19:** branch `ci/auto-deploy-dev` brings back the SSH deploy to dev.challenge.gov.bd.
-  That branch is stacked on `ci/kaniko-publish`, so the Kaniko MR (!13) merges first. The deploy
-  works only once the server secrets below are set (see the next section).
+- **2026-11-19:** Shuvashis Das added automatic deploys to dev (MRs !16, !17), then an automatic
+  version number (!18, !19). The first deploy failed on the SSH key (#1811), and the fix in !17
+  made it work (deployment #46).
+- **2026-11-23:** the competing session 54 proposal was **closed unmerged**. That was MR !14
+  (`ci/auto-deploy-dev`: `deploy/deploy.sh` with `SSH_PRIVATE_KEY`/`DEPLOY_HOST`/`DEPLOY_USER`/
+  `DEPLOY_PATH`) and MR !13 (`ci/kaniko-publish`: Kaniko builds). Both conflicted with the working
+  pipeline on `.gitlab-ci.yml`, and merging either would have replaced it with an unconfigured one.
+  The branches are still on GitLab for reference.
 
 The pipeline exists only on GitLab, so the GitHub `master` checkout has no `.gitlab-ci.yml`. To
 read it: `git show "gitlab/development:.gitlab-ci.yml"`.
 
-**When it runs:** on merge requests, on pushes to `development`, and when started by hand with
-**Build → Pipelines → New pipeline**. A plain push to another branch starts nothing.
+**When it runs:** on merge requests, on pushes to `development` (including merges), and when
+started by hand with **Build → Pipelines → New pipeline**. A plain push to another branch starts
+nothing.
 
 | Stage | Job | What it does | Runner tag |
 |---|---|---|---|
 | verify | `build` | `npm ci`, then builds shared, the Prisma client, the API and the web app | `nir-dev-ci` (default) |
 | verify | `compose-config` | Runs `docker compose config --quiet` against `.env.example` | `nir-dev-ci` |
-| publish | `publish-api` | Builds `apps/api/Dockerfile` → `registry.a2i.gov.bd/a2i-nir/a2i_nir/api:<sha>` | see below |
-| publish | `publish-web-dev` | Builds `apps/web/Dockerfile` with `NEXT_PUBLIC_API_URL=https://dev.challenge.gov.bd`, `API_INTERNAL_URL=http://api:4000` → `…/web:dev-<sha>` | see below |
-| deploy | `deploy` | SSHes to the server and runs `deploy/deploy.sh <path> <sha>` (`ci/auto-deploy-dev`) | `nir-dev-ci` |
-| deploy | `rollback` | Manual. Redeploys `ROLLBACK_SHA`, or the previous deploy if unset | `nir-dev-ci` |
-| smoke | `smoke` | Checks that `/`, `/api/v1/repository/search` and one `/uploads/*` file on the public URL work | `nir-dev-ci` |
+| verify | `calculate-version` | Works out the SemVer (`APP_SEMVER`) for the build | `nir-dev-ci` |
+| publish | `publish-api` | Rootless BuildKit: `apps/api/Dockerfile` → `registry.a2i.gov.bd/a2i-nir/a2i_nir/api:<sha>` | `nir-image-builder` |
+| publish | `publish-web-dev` | Rootless BuildKit: `apps/web/Dockerfile` with `NEXT_PUBLIC_API_URL=https://dev.challenge.gov.bd`, `API_INTERNAL_URL=http://api:4000`, `NEXT_PUBLIC_SITE_URL=https://dev.challenge.gov.bd` (added 2026-11-29, session 57 — without it social link previews point at `http://localhost:3000`, see the Docker section above), `NEXT_PUBLIC_APP_VERSION=<semver>-dev.<pipeline>+<sha8>` → `…/web:dev-<sha>` | `nir-image-builder` |
+| deploy | `deploy-dev` | SSH to the dev server and pass it the commit SHA (see below). Environment `development` | `nir-dev-ci` |
 
-The publish, deploy and smoke jobs run only on `development`, so merge request pipelines run only
-the verify stage. `deploy` needs only the verify jobs, not publish, so a broken publish stage
-doesn't block deploys.
+Merge request pipelines run only `build`, `compose-config` and `calculate-version`. Publish and
+deploy run only on `development`; `deploy-dev` also needs the branch to be protected and waits for
+both publish jobs. A full `development` pipeline takes about 7 minutes.
 
-**Runners (2026-11-19):**
-- `nir-dev-ci` is locked down. **Rootless BuildKit cannot start on it**: pipeline #1801 failed
-  with `rootlesskit: fork/exec /proc/self/exe: operation not permitted`.
-- On `development` the publish jobs still use rootless BuildKit, tagged for the dedicated
-  `nir-image-builder` runner (ID `bNL6qO0ps`, gitlab-runner 19.5.3, Docker executor). That runner
-  is not registered on the project, so its host is probably owned by Shuvashis or a GitLab admin.
-- **The runner went offline after pipeline #1796 (2026-11-18).** Since then the publish jobs sit
-  pending until GitLab fails them with "no matching runners available" (#1797, #1800).
-- **Proposed fix:** branch `ci/kaniko-publish` switches both publish jobs to **Kaniko**
-  (`gcr.io/kaniko-project/executor:v1.23.2-debug`). Kaniko needs no privileged mode and no user
-  namespaces, so the jobs can run on `nir-dev-ci`. Image names and build args are unchanged.
-  - On any branch other than `development`, a pipeline started by hand runs the same builds
-    with `--no-push`, so CI and Dockerfile changes can be tested without touching the registry.
-  - Test pipeline #1803 passed (API image about 3m40s, web image about 5m, with `--no-push`).
-  - The real push to the registry is first exercised by the first `development` pipeline after
-    the merge.
-  - Google archived Kaniko in 2025 and v1.23.2 is its last release, so treat it as a stopgap.
-    The long-term option is the dedicated BuildKit runner.
-
-**Viewing pipelines needs only Developer access, but runner settings need Maintainer.** Without
-it, Settings → CI/CD returns 404.
+**Viewing pipelines needs only Developer access, but runner settings and CI/CD variables need
+Maintainer.** A Developer gets 404 on Settings → CI/CD and 403 on the variables API.
 
 ## Deploying to dev.challenge.gov.bd
 
-### Automatic (branch `ci/auto-deploy-dev`, restored 2026-11-19)
+### Automatic (`deploy-dev`, live since 2026-11-19)
 
-Every push to `development` that passes verify is deployed by the `deploy` job. It pipes
-`deploy/deploy.sh` (restored from `a96bdb4`; the only change is clearer failure messages) over
-SSH. On the server the script:
+Every merge (or push) to `development` whose pipeline passes is deployed by `deploy-dev`. It runs
+on `alpine:3.20` and does the following:
+1. Decodes the key from the CI/CD variable **`NIR_DEV_SSH_KEY_B64`** (base64 ed25519 key).
+2. Installs the file variable **`NIR_DEV_SSH_KNOWN_HOSTS`** as `known_hosts`, with
+   `StrictHostKeyChecking=yes`.
+3. Runs `ssh nirdeploy@10.11.1.114 "$CI_COMMIT_SHA"` (port 22, `BatchMode`).
 
-1. Takes a lock, so only one deploy runs at a time.
-2. Refuses to run if tracked files were edited on the server.
-3. Fetches the commit and backs up the DB to `<path>/.deploy/backups`, keeping the last 10.
-4. Checks out the commit and runs `docker compose -p repo build --pull && up -d`. The API runs
-   `prisma migrate deploy` when it starts.
-5. Health-checks the API, the web app and the `/uploads` proxy for up to 240 s.
-6. If the build or the health check fails, **rolls back automatically** to the previous commit.
-   The log and the job error say which one failed ("build or start failed" or "health check
-   failed"). Database migrations are not reverted; restore from the backup if needed.
+The host and user are written into `.gitlab-ci.yml`. **The rest happens on the server**: the SSH key
+is restricted there and runs a deploy script with the SHA. The deploy directory and steps live on
+10.11.1.114, not in this repo, so ask the server owner (Shuvashis Das) for details. The two
+variables are Maintainer-only.
 
-**Demo validation (2026-11-19):** the script was run locally against a demo git "server", with
-stand-ins for `docker`, `curl` and `flock` and fake demo values (no real host). All 10 scenarios
-passed:
-- normal deploy with a backup;
-- automatic rollback after a health-check failure, and after a build failure;
-- the manual `rollback` job;
-- backup pruning;
-- refusing on server edits, a missing `.env`, a held lock and an unknown commit;
-- every compose call using `-p repo`.
-
-The CI pre-check and SSH options were checked with the same demo values. Not covered: a real
-SSH connection, the real server, the real Docker build and the live smoke test.
-
-The deploy builds from source on the server. It does not use the registry images from the
-publish stage.
-
-**Status: not active yet.** No deploy has ever completed: GitLab deployment #4 (2026-11-15) is
-still "Waiting". Before it can run, someone needs to do the following.
-- **A Maintainer** adds these protected CI/CD variables:
-  - `SSH_PRIVATE_KEY` (File): the deploy user's key, with no passphrase.
-  - `SSH_KNOWN_HOSTS` (File): `ssh-keyscan -p <port> <host>`, checked by hand.
-  - `DEPLOY_HOST`: the origin IP, not the Cloudflare name.
-  - `DEPLOY_USER`.
-  - `DEPLOY_PATH`.
-  - Optionally `DEPLOY_PORT`.
-- **The server owner** makes sure that:
-  - `DEPLOY_PATH` is a git clone whose `origin` fetches without a prompt (deploy token or deploy key).
-  - `.env` exists there, with the variables from § Environment variables (API).
-  - The SSH user is in the `docker` group.
-  - `git`, `curl` and `flock` are installed.
-  - The stack runs as compose project `repo` (`docker compose -p repo …`), because the script
-    hard-codes that name.
-
-Until then, `deploy` fails straight away with "Missing CI/CD variables: …", and the manual
-procedure below still applies.
+**Checking a deploy:** the web image stamps its version into the page, so
+`curl -s https://dev.challenge.gov.bd/ | grep -o '[0-9.]*-dev\.[0-9]*+[0-9a-f]\{8\}'` shows the
+pipeline number and commit that is live (e.g. `0.1.0-dev.1828+54117e24`). GitLab → Operate →
+Environments → `development` lists the deployments.
 
 ### Manual
 
-Use this when auto-deploy isn't set up, or to deploy something other than the `development`
+Use this when `deploy-dev` is broken, or to deploy something other than the `development`
 head. The server builds from source with `docker compose up --build`. Deploy by hand on the
 server, from the repo clone:
 

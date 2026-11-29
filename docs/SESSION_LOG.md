@@ -6,6 +6,69 @@
 
 ---
 
+## 2026-11-29 (session 57) — Social link previews (Open Graph + Twitter Card), en + bn
+
+**What:** Ran the app locally, then made shared NIR links preview properly on Facebook, LinkedIn, X
+and WhatsApp. Before this there was only a static English `<title>` and description, with no
+og:*, twitter:*, `metadataBase` or canonical tags.
+
+**Done:**
+- `apps/web/src/lib/seo.ts` (new): `SITE_URL` (`NEXT_PUBLIC_SITE_URL` →
+  `VERCEL_PROJECT_PRODUCTION_URL` → localhost), `pageMetadata`, `detailMetadata`, `buildMetadata`,
+  `shareImage`, `fetchPublic`. It produces title, description, canonical, hreflang (en/bn/x-default),
+  full og:* (with image size and alt) and `summary_large_image` Twitter tags, in the page's language.
+- Root layout: `generateMetadata` with `metadataBase` and the home preview as the site-wide default.
+  It sets no canonical on purpose (a canonical there would be inherited by every page).
+- New `layout.tsx` with metadata for about, repository, challenges, news, resources, statistics,
+  faq, contact and submit. Sign-in, register and forgot-password layouts switched to the helper, so
+  their Bangla `<title>` now uses the Bangla site name. The dashboard layout is now noindex.
+- Detail pages: `repository/[slug]`, `challenges/[slug]` and `news/[slug]` each got a `layout.tsx`
+  that fetches the item server-side (cached 5 min, 4 s timeout, falls back to the section preview).
+- `app/share-image.jpg/route.ts` (new): an item's photo as a 1200x630 JPEG (sharp, attention crop,
+  EXIF rotate). It accepts same-site paths only; traversal, `//host` and `https://` all redirect to
+  the default card. The original 619 KB innovation photo comes out at 68 KB, and a 223 KB upload at 47 KB.
+- 20 branded cards in `public/og/` from `scripts/generate-og-images.mjs`. The copy is the new `seo`
+  namespace in `messages/{en,bn}.json`. `scripts/check-og-tags.mjs` checks the rendered tags.
+- API: `GET /repository/preview/:slug` (published only, no `viewCount` bump), because
+  `GET /innovations/:slug` counts a view on every read, so crawlers would have inflated "popular".
+- Docker: `NEXT_PUBLIC_SITE_URL` build arg. `API_INTERNAL_URL` is now also set in the runtime stage
+  and in compose `environment`; without it the new server-side fetches would loop through Cloudflare.
+
+**Checked:** web `tsc --noEmit` clean, API build clean, API unit tests 64/64.
+`check-og-tags.mjs` passes on 14 section/auth pages plus the detail pages (en + bn). The missing
+slug fell back to the section preview. The dashboard shows `robots: noindex, nofollow`. Every og:image
+returns `image/jpeg` under 130 KB. Previews don't move `viewCount` (9 → 10 came only from the one real
+view). Looked at the en and bn cards and the cropped item images: Bangla text is shaped correctly.
+**Not checked:** the real Facebook, LinkedIn, X and WhatsApp previews, because localhost can't be crawled.
+
+**Decisions:**
+- Static generated cards instead of `next/og`: Satori can't shape Bangla.
+- og:type `website` for innovations and sections, `article` (with `published_time`) for news
+  and challenges.
+- The share-card footer credits "Aspire to Innovate (a2i) · ICT Division" (en + bn).
+
+**Files:** `apps/web/src/lib/seo.ts` (new), `apps/web/src/app/share-image.jpg/route.ts` (new),
+`apps/web/src/app/[locale]/layout.tsx`, `apps/web/src/app/[locale]/page.tsx`, `layout.tsx` in
+`[locale]/{about,repository,challenges,news,resources,statistics,faq,contact,submit}` (new) and
+`[locale]/{repository,challenges,news}/[slug]` (new), `[locale]/{sign-in,register,forgot-password,dashboard}/layout.tsx`,
+`apps/web/messages/{en,bn}.json`, `apps/web/public/og/*.jpg` (20 new),
+`apps/web/scripts/{generate-og-images,check-og-tags}.mjs` (new), `apps/web/Dockerfile`,
+`docker-compose.yml`, `apps/api/src/repository/repository.{controller,service}.ts`,
+`docs/{API,PROJECT_CONTEXT,UI_GUIDELINES,SETUP,ROADMAP,SESSION_LOG}.md`.
+
+**Shipped:** pushed to GitHub `master` (which auto-deploys Vercel). On GitLab, the commit was
+cherry-picked onto `development` together with a `.gitlab-ci.yml` change:
+`publish-web-dev` now passes `--opt build-arg:NEXT_PUBLIC_SITE_URL=https://dev.challenge.gov.bd`.
+Pushed as `feat/social-link-previews` with an MR into `development` (auto-merge when the pipeline
+passes), which deploys to dev.challenge.gov.bd through `deploy-dev`.
+
+**Next steps:**
+1. Once dev is live, run `MSYS_NO_PATHCONV=1 node apps/web/scripts/check-og-tags.mjs https://dev.challenge.gov.bd`
+   and the four platform checks (SETUP.md → "Social link previews").
+2. Optional: `app/robots.ts` + `app/sitemap.ts` (ROADMAP → Known issues).
+
+---
+
 ## 2026-11-23 (session 56) — Bangla digits site-wide; bilingual footer contact
 
 **What:** Ran the app locally (API via `tsc` + `node dist/main.js`, web via `npm run dev`, logs in
@@ -42,6 +105,17 @@ block.
 **Glow on footer + top bar (after the deploys, not yet pushed):** `site-footer.tsx` and the
 government identity bar in `site-header.tsx` got static radial glows and the shared
 `<GlowSweep />` (now four moving bands on the homepage). tsc clean; not browser-checked (declined).
+
+**Glow deployed:** MR !22 (`feat/footer-topbar-glow`) → pipeline #1827 passed → merged as
+`54117e24` → pipeline #1828 → deployment #51, live as `0.1.0-dev.1828+54117e24`.
+
+**Old CI MRs closed (user request):** !14 (`ci/auto-deploy-dev`, `deploy/deploy.sh` +
+`SSH_PRIVATE_KEY`/`DEPLOY_*` variables) and !13 (`ci/kaniko-publish`). Both conflicted with the
+working pipeline on `.gitlab-ci.yml`, and merging either would have replaced it. !14's auto-merge
+(enabled 10:06) was cancelled first. The CI variables can't be read with the user's Developer role
+(API 403). The working `deploy-dev` uses `NIR_DEV_SSH_KEY_B64` + `NIR_DEV_SSH_KNOWN_HOSTS` →
+`nirdeploy@10.11.1.114`, and the deploy path is set on the server. SETUP.md's CI and deploy sections,
+PROJECT_CONTEXT and ROADMAP were rewritten to match. The Kaniko/publish-down entries were removed.
 
 **GitLab / deploy:** MR !21 (this work) merged → pipeline #1824 → deployed to dev
 (`0.1.0-dev.1824+1b038820`), checked in Chrome: `/bn` all Bangla digits, switching to English

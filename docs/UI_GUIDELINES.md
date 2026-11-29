@@ -887,6 +887,45 @@ are separate and unchanged. **Since 2026-11-18 the shell (strip, logo, heading, 
   (`font-bangla` vs `font-sans`, chosen in the root layout by `locale === 'bn'`) plus translated
   strings, nothing structural.
 
+## Social link previews — Open Graph / Twitter Card (2026-11-29)
+
+What Facebook, LinkedIn, X and WhatsApp show when someone shares an NIR link.
+
+**Every public page gets the full set** through `apps/web/src/lib/seo.ts`: `<title>`, description,
+canonical + `hreflang` (en, bn, x-default), `og:title/description/url/site_name/locale/
+locale:alternate/type/image` (with width, height and alt text) and `twitter:card=summary_large_image`
+with its title, description and image. Everything is in the page's language: `/bn/...` gets Bangla
+copy, the Bangla site name and `og:locale=bn_BD`.
+
+- **Static sections** (home, about, repository, challenges, news, resources, statistics, faq,
+  contact, submit, sign-in, register, forgot-password, dashboard) have a `layout.tsx` with
+  `generateMetadata` → `pageMetadata(locale, '<page>')`. The copy is in the `seo` namespace of
+  `messages/{en,bn}.json` (`seo.pages.<page>.title / description / card`). To add a public page,
+  add its keys there, add it to `SeoPage` / `PATH_FOR_PAGE` in `seo.ts`, and give its folder the
+  same small `layout.tsx`. `'use client'` pages can't export metadata, which is why it lives in the
+  layout.
+- **Detail pages** (`repository/[slug]`, `challenges/[slug]`, `news/[slug]`) use the item's own
+  title, summary (cut to ~200 characters at a word boundary) and image, Bangla when the `*Bn` field
+  is filled. If the item can't be loaded, they fall back to the section's preview. The image goes
+  through `/share-image.jpg`, which crops it to 1200x630 (attention-based crop) and compresses it
+  to well under WhatsApp's ~300 KB preview limit. Items without an image get the section card.
+- **Dashboard** is `noindex, nofollow`. A shared dashboard link still previews with the site card.
+- `<title>` format: `<Page> | <site name>`; the home page is just its own title.
+
+**Branded share cards** — `public/og/<section>-<locale>.jpg`, 1200x630, about 55–85 KB each, 20 files.
+Design: navy gradient (`#13243F → #1B3B6F`) with a soft green glow at bottom-right and amber at
+top-left. The full-colour NIR logo sits on a white rounded plate, so its navy, green and red
+keep their contrast. A faint oversized logo mark bleeds off the right edge. A short green eyebrow
+(the section name; none on home) sits above a white bold headline (`seo.pages.<page>.card`,
+up to 3 balanced lines). The footer line reads "site name · country" on the left and
+"Aspire to Innovate (a2i) · ICT Division" on the right. A green → amber → red band (the logo's
+underline gradient) runs along the bottom edge. Bangla cards use Bangla copy throughout.
+
+The cards are **generated, not hand-drawn**: `node scripts/generate-og-images.mjs` (in `apps/web`),
+from the same `seo` copy and `public/brand/nir-logo.svg`. Re-run it and commit `public/og/` whenever
+that copy or the logo changes. `next/og` (`ImageResponse`) is deliberately not used, because its
+renderer doesn't shape Bangla: conjuncts and vowel signs break. See SETUP.md for the font requirement.
+
 ## Known gaps
 
 - No shared component primitives (buttons/inputs/cards are hand-rolled per page) — a future

@@ -493,7 +493,16 @@ participant. Team members without their own submission are not participants. Cod
 ### Repository (two controllers)
 
 `RepositoryController` (class-level `@Public()`, base `/repository`): `GET /repository/search`,
-`GET /repository/featured` (`limit`), `GET /repository/related/:innovationId` (`limit`).
+`GET /repository/featured` (`limit`), `GET /repository/related/:innovationId` (`limit`),
+`GET /repository/preview/:slug` (2026-11-29).
+
+`GET /repository/preview/:slug` returns link-preview data for one **published** innovation (by slug
+or id): `slug, innovationCode, titleEn, titleBn, summaryEn, summaryBn, category{nameEn,nameBn},
+organization{name}, imageUrl` (first PHOTO attachment or `null`). Anything not published → 404.
+The web server calls it to build Open Graph / Twitter Card tags (`app/[locale]/repository/[slug]/layout.tsx`).
+Unlike `GET /innovations/:idOrSlug`, it **never increments `viewCount`**, so the metadata fetch and
+social-media crawlers don't inflate the "popular" sort. Use it for any other server-side,
+non-human read of an innovation too.
 
 `SavedSearchesController` (base `/saved-searches`, no `@Roles` — just authenticated):
 `GET /saved-searches`, `POST /saved-searches`, `DELETE /saved-searches/:id`.
@@ -531,6 +540,12 @@ email/SMS (currently mocked — see [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md#impo
 ## API changes
 
 Track breaking or notable API changes here as they land (newest first):
+
+- **2026-11-29** — New public `GET /repository/preview/:slug` (link-preview data, no view
+  counting). Additive, nothing else changed. The web app also gained a same-origin image route,
+  `GET /share-image.jpg?src=<site path>` (Next.js, not the API): it returns a 1200x630 JPEG of an
+  item's photo for og:image. It accepts only same-site paths (`/uploads/...` read from the API,
+  anything else from `public/`) and redirects to the default card for anything else.
 
 - **2026-11-18** — Challenge `contactFields` (the Contact box, all admin-defined, same shape as
   `detailFields`). **Breaking:** `contactName`, `contactEmail`, `contactPhone` are no longer accepted
