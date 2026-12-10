@@ -1,4 +1,5 @@
-import { Body, ConflictException, Controller, Get, Param, Patch, Query, UseGuards } from '@nestjs/common';
+import { Body, ConflictException, Controller, Get, Ip, Param, Patch, Query, StreamableFile, UseGuards } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { Prisma, Role } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsersService } from './users.service';
@@ -79,6 +80,27 @@ export class UsersController {
         evaluatorCategoryIds: true,
       },
       orderBy: { fullName: 'asc' },
+    });
+  }
+
+  /** Every user as an .xlsx. Audit-logged on each download (personal data leaving the system). */
+  @Get('export')
+  @Roles(Role.PLATFORM_ADMIN, Role.SYSTEM_ADMIN)
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  async exportAll(@CurrentUser() user: AuthenticatedUser, @Ip() ip: string) {
+    const admin = await this.prisma.user.findUniqueOrThrow({ where: { id: user.id }, select: { fullName: true, email: true } });
+    const file = await this.usersService.exportAllUsersWorkbook(`${admin.fullName} <${admin.email}>`);
+    await this.auditLog.record({
+      actorId: user.id,
+      action: 'USERS_EXPORTED',
+      entityType: 'User',
+      metadata: { users: file.userCount },
+      ipAddress: ip,
+    });
+    return new StreamableFile(file.buffer, {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      disposition: `attachment; filename="${file.filename}"`,
+      length: file.buffer.length,
     });
   }
 

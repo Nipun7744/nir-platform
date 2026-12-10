@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { Inbox, ListChecks, Star } from 'lucide-react';
+import { Download, Inbox, ListChecks, Loader2, Star } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ApiError } from '@/lib/api-client';
 import { ChallengeFormBuilder } from '@/components/admin/challenge-form-builder';
@@ -14,7 +14,7 @@ import {
 } from '@/components/admin/challenge-detail-fields-editor';
 import { Role, ROLE_LABELS, ChallengeStatus } from '@nir/shared';
 import {
-  useAdminUsers, useUpdateUserRoles, useUpdateEvaluatorProfile, useUpdatePreliminaryReviewerProfile, useUpdateAuthenticityReviewerProfile, useToggleUserStatus, useCreateCategory, useToggleCategory,
+  useAdminUsers, useExportUsers, useUpdateUserRoles, useUpdateEvaluatorProfile, useUpdatePreliminaryReviewerProfile, useUpdateAuthenticityReviewerProfile, useToggleUserStatus, useCreateCategory, useToggleCategory,
   useAdminNews, useCreateNews, useUpdateNews, useDeleteNews,
   useAdminChallenges, useCreateChallenge, useUpdateChallenge, useDeleteChallenge,
   useAdminResources, useCreateResource, useDeleteResource,
@@ -206,23 +206,59 @@ function AuthenticityReviewerDetails({ user, categories }: { user: any; categori
   );
 }
 
+/** Without a search the tab lists only the newest registrations; the full list is the Excel download. */
+const RECENT_USERS_LIMIT = 5;
+
 function UsersTab() {
   const [search, setSearch] = useState('');
-  const { data, isLoading } = useAdminUsers(search) as { data: any; isLoading: boolean };
+  const searching = search.trim().length > 0;
+  // Searching still reaches every account (API default page of 20 matches) so roles can be managed for anyone.
+  const { data, isLoading } = useAdminUsers(search.trim() || undefined, searching ? undefined : RECENT_USERS_LIMIT) as {
+    data: any;
+    isLoading: boolean;
+  };
   const { data: categories } = useCategories();
   const updateRoles = useUpdateUserRoles();
   const toggleStatus = useToggleUserStatus();
+  const exportUsers = useExportUsers();
 
   return (
     <div>
-      <input
-        placeholder="Search by name or email…"
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="focus-ring w-full max-w-sm rounded-lg border border-ink-100 px-3 py-2 text-sm"
-      />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <input
+          placeholder="Search by name or email…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="focus-ring w-full max-w-sm rounded-lg border border-ink-100 px-3 py-2 text-sm"
+        />
+        <button
+          type="button"
+          onClick={() => exportUsers.mutate()}
+          disabled={exportUsers.isPending}
+          className="focus-ring inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-4 py-2 text-sm font-semibold text-white hover:bg-ink-800 disabled:opacity-60"
+        >
+          {exportUsers.isPending ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Download className="h-4 w-4" aria-hidden="true" />
+          )}
+          {exportUsers.isPending ? 'Preparing…' : 'Download all users'}
+        </button>
+      </div>
+      {exportUsers.isError && (
+        <p role="alert" className="mt-2 text-sm text-red-600">
+          Download failed: {(exportUsers.error as Error).message}
+        </p>
+      )}
+      {data && (
+        <p className="mt-3 text-xs text-ink-500">
+          {searching
+            ? `${data.total} matching user${data.total === 1 ? '' : 's'}${data.total > data.items.length ? ` · showing first ${data.items.length}` : ''}`
+            : `Showing the ${Math.min(RECENT_USERS_LIMIT, data.total)} most recently registered of ${data.total} users. Search to find anyone else, or download the full list.`}
+        </p>
+      )}
 
-      <div className="mt-4 space-y-3">
+      <div className="mt-3 space-y-3">
         {isLoading && <p className="text-ink-400">Loading…</p>}
         {data?.items.map((u: any) => {
           const isEvaluator = u.roles.includes('EXPERT_EVALUATOR');

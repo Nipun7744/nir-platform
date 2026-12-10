@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { api, apiFetch, toQueryString } from '@/lib/api-client';
+import { api, apiDownload, apiFetch, toQueryString } from '@/lib/api-client';
 
 export function useUploadFile() {
   return useMutation({
@@ -13,11 +13,16 @@ export function useUploadFile() {
   });
 }
 
-export function useAdminUsers(search?: string) {
+export function useAdminUsers(search?: string, pageSize?: number) {
   return useQuery({
-    queryKey: ['admin-users', search],
-    queryFn: () => api.get(`/users${search ? `?search=${encodeURIComponent(search)}` : ''}`),
+    queryKey: ['admin-users', search, pageSize],
+    queryFn: () => api.get(`/users${toQueryString({ search, pageSize })}`),
   });
+}
+
+/** Downloads every user as an .xlsx (GET /users/export). */
+export function useExportUsers() {
+  return useMutation({ mutationFn: () => apiDownload('/users/export', 'nir-users.xlsx') });
 }
 
 export function usePendingUsers(enabled = true) {
