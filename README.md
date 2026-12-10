@@ -98,3 +98,7 @@ integration can be dropped in without touching callers:
   not object storage — fine for a single-instance deployment, not for horizontal scaling.
 - Search is `ILIKE`-based, not full-text (Postgres `tsvector`/GIN) — adequate at seed-data scale,
   worth revisiting at real data volume per the ToR's <2s search NFR.
+
+## Authors
+
+See [AUTHORS.md](AUTHORS.md) for the project author and how AI development assistance was used.
