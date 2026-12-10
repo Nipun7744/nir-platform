@@ -8,7 +8,8 @@
 
 - **PostgreSQL 16**, accessed exclusively through **Prisma ORM**
   (`apps/api/src/prisma`, schema at `apps/api/prisma/schema.prisma`).
-- **51 models**, **29 enums**, organized in the schema file by SRS component (see section
+- **53 models**, **32 enums** (recounted 2026-12-03 — `OtpCode`, `BulkMessage`,
+  `BulkMessageRecipient` and their enums were added after the old 51/29 count), organized in the schema file by SRS component (see section
   headers/comments in `schema.prisma` itself).
 - IDs are `cuid()` strings everywhere. `Innovation` additionally carries a human-readable unique
   `innovationCode` (e.g. `NIR-2026-000123`); `Innovator` carries a unique `irn`

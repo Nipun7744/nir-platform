@@ -39,3 +39,8 @@ coverage/
 
 # Local server logs and generated email previews (docs/SETUP.md)
 .logs/
+
+# Bangla system documentation — kept local only, never pushed to GitHub or GitLab
+docs/NIR_COMPLETE_SYSTEM_DOCUMENTATION_BN.md
+docs/screenshots/
+docs/NIR_COMPLETE_SYSTEM_DOCUMENTATION_BN.docx

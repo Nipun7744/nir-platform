@@ -180,7 +180,8 @@ shares one `@Roles(...)` at the class level with no per-route override.
 | PATCH | `/users/me` | Update own profile | any authenticated |
 | GET | `/users/:id/submitter-profile` | View a submitter's profile | `PRELIMINARY_REVIEWER, AUTHENTICITY_REVIEWER, EXPERT_EVALUATOR, PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/users/evaluators` | List active expert evaluators (`categoryId` filter) | `INSTITUTIONAL_COORDINATOR, PLATFORM_ADMIN` |
-| GET | `/users` | Paginated/searchable user list | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
+| GET | `/users` | Paginated/searchable user list, newest registration first (`page`, `pageSize` ≤ 100, default 20; `search`; `status=pending\|active\|rejected`). The admin Users tab asks for `pageSize=5` when not searching (2026-12-10) | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
+| GET | `/users/export` | **Download all users** (2026-12-10). Streams an **.xlsx** (`Content-Disposition: attachment; filename="nir-users-<YYYY-MM-DD>.xlsx"`). Sheet *Users*, one row per account, newest first: SL, name, email, phone (text), roles (labels), account status (Active / Rejected / Pending-or-Deactivated), language, designation, institution, IRN, organization, email/phone verified, MFA enabled, evaluator / preliminary / authenticity categories, **Registration date & time** (`createdAt`), **Last login date & time** (`lastLoginAt`, "Never" if empty), last updated, user ID. Sheet *Export info*. Dates are real Excel dates in **Bangladesh time**. Never includes `passwordHash`/`mfaSecret`. Audit `USERS_EXPORTED` (`metadata.users`). Throttle 10/min | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | PATCH | `/users/:id/roles` | Overwrite a user's roles | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | PATCH | `/users/:id/status` | Activate/deactivate (approve registration) | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | PATCH | `/users/:id/evaluator-profile` | Set evaluator categories | `PLATFORM_ADMIN, SYSTEM_ADMIN` |

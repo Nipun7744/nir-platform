@@ -208,9 +208,13 @@ since each was an explicit scope call:
   twice, must differ from the current one) within 10 minutes. Success signs the account out on
   every device (all refresh tokens revoked) and the user signs in again. Inactive accounts can't
   reset. Resetting by a channel marks that email/phone as verified.
-- Self-registration always grants `INNOVATION_SUBMITTER`; a registrant may additionally opt into
-  exactly one of `INVESTOR`, `MENTOR`, or `MINISTRY_FOCAL_POINT` at signup, or add one later from
-  their dashboard overview page. The sign-up form shows role-specific optional fields once a role
+- Self-registration always grants `INNOVATION_SUBMITTER`. *(Since 2026-11-16 the extra roles below
+  are switched off at signup — see Important Decisions. Checked 2026-12-03: there is also **no UI**
+  to add one later — `POST /investors/register`, `/mentors/register` and
+  `/ministries/focal-points/register` exist but nothing in `apps/web` calls them (the
+  `useRegisterInvestor` hook is unused), so today only an admin can grant these roles.)* When
+  `SELF_SERVICE_ROLES_AT_SIGNUP` is on, a registrant may additionally opt into exactly one of
+  `INVESTOR`, `MENTOR`, or `MINISTRY_FOCAL_POINT` at signup. The sign-up form shows role-specific optional fields once a role
   is picked — Investor: BIN number, sectors interested in funding; Mentor: short bio,
   availability, areas of expertise; Ministry Focal Point: designation/title (in addition to the
   required ministry select) — all persisted immediately into the matching `Investor`/`Mentor`/
@@ -429,8 +433,8 @@ place these are listed:
 | stakeholder@nir.gov.bd | Stakeholder / Partner |
 | innovator1/2/3@nir.gov.bd | Innovation Submitter |
 
-Any user can additionally opt into the Investor, Mentor, or Ministry Focal Point role from their
-dashboard overview page.
+Investor, Mentor and Ministry Focal Point roles are granted by an admin (Platform admin → Users);
+there is currently no self-service opt-in screen (see Business Rules).
 
 The seed also creates 11 **pending** (`isActive: false`) demo registrations — `pending1`–
 `pending11@nir.gov.bd` — spanning almost every role, so the "User Approvals" admin page

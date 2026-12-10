@@ -664,6 +664,12 @@ active), written twice.
   date strings — see `admin/evaluations/page.tsx`'s `filteredShortlisted` for the pattern
   (constrain each input's `min`/`max` to the other's current value too, so an invalid range can't
   be picked in the first place).
+- **Long admin lists: show the newest few, export the rest (2026-12-10).** The admin Users tab
+  lists only the 5 most recently registered accounts (`RECENT_USERS_LIMIT`) when the search box is
+  empty, with a one-line note ("Showing the 5 most recently registered of N users…"). Typing a
+  search lifts the limit (API default page of 20 matches) so any account can still be found and
+  managed. The full list is the **Download all users** button (dark pill, `Download` icon, spinner +
+  "Preparing…" while busy) top-right of the tab, which saves an .xlsx through `apiDownload`.
 - **Read-only vs. editable ownership of a field can differ by page.** Example: Designation and
   Institution are shown read-only in the admin Users tab (`app/[locale]/dashboard/admin/page.tsx`)
   but are only editable from the user's own `/dashboard/profile` page — admins can see them, not

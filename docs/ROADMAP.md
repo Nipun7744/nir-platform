@@ -79,7 +79,7 @@
   Stakeholder/Partner need none).
 - Bilingual (EN/BN) UI via `next-intl`, font-swap approach (Bricolage Grotesque/Instrument Sans
   for EN, Hind Siliguri for BN).
-- Prisma schema covering all SRS domains (51 models, 29 enums), 23 migrations applied.
+- Prisma schema covering all SRS domains (53 models, 32 enums as of 2026-12-03), 30 migrations applied.
 - Seed script with demo accounts for every role.
 - Preliminary Reviewer / Authenticity Reviewer review stages added and review-comment history
   (`ReviewComment`) added, separate from the SRS's originally simpler single-review flow.
@@ -381,6 +381,28 @@ completed work)*
   picked up).
 
 ## Known issues
+
+- **Gaps found by the 2026-12-03 code audit (session 58, docs only — nothing fixed):**
+  - Backend features with **no web UI**: evaluator → investor referral (`POST /investors/referrals`,
+    `useCreateReferral` unused), mentor matching (`POST /mentors/matches`, `useCreateMentorMatch`
+    unused), self-service Investor/Mentor/Ministry opt-in (`useRegisterInvestor` unused), funding
+    agreements, ministry cycle create/validate/annual report, feedback triage (`GET /feedback`),
+    content items, media library, notification templates, tag/SDG/region/ministry create, category
+    and resource edit.
+  - Submitters never see reviewer remarks (`reviewRemarks` / `ReviewComment` render only on the
+    reviewer pages), so a rejected innovator gets no reason in the app.
+  - Evaluation is not anonymous: `isBlind` exists on `Evaluation`/the DTO but no UI sends it and
+    nothing hides identities; evaluators see the submitter profile card.
+  - The `/submit` form and most dashboard pages are English-only on `/bn`; the form doesn't collect
+    `titleBn`/`summaryBn`/`developmentStage`/tags/SDGs, so general submissions always have
+    `developmentStage: IDEA`. The Terms & Conditions checkbox is not a link and isn't stored.
+  - Admins have no Reject at `SELECTED` (only Approve or Archive), and there is no "return for
+    revision" state.
+  - `GET /reporting/kpis` `avgReviewTimeDays` averages `Evaluation.submittedAt - createdAt`, which
+    are set in the same insert, so it is always ≈ 0.
+  - `/uploads/*` is served without auth to anyone who has the URL (random UUID names only).
+  - `SYSTEM_ADMIN` alone sees the "Platform admin" nav item but the challenge/CMS endpoints behind
+    its tabs are `PLATFORM_ADMIN`-only (403).
 
 - **Link previews: the platforms' own login-only checkers not run yet (2026-11-29)** — dev and
   Vercel production both pass the crawler-style check and an external crawler (opengraph.xyz:

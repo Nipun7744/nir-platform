@@ -6,6 +6,103 @@
 
 ---
 
+## 2026-12-10 (session 59) — Admin Users tab: 5 newest + "Download all users" .xlsx; "Active Users" label
+
+**Done:**
+- **Users tab** (Platform admin → Users) shows only the 5 most recently registered users when the
+  search box is empty, with a "Showing the 5 most recently registered of N users" note. Searching
+  still returns up to 20 matches from all accounts, so roles can be managed for anyone.
+- **Download all users** button → new `GET /users/export` (`PLATFORM_ADMIN, SYSTEM_ADMIN`, throttle
+  10/min, audit `USERS_EXPORTED`). The .xlsx has every non-secret user field plus **Registration date
+  & time** and **Last login date & time** (Bangladesh time; "Never" if the user hasn't logged in),
+  and an *Export info* sheet. Same styling/time-zone approach as the participant export.
+- Homepage National Count: "Innovators" label → **"Active Users"** / **সক্রিয় ব্যবহারকারী**
+  (`home.stats.innovators` in `messages/{en,bn}.json`). The number is unchanged: it is still
+  `totalInnovators` from `/reporting/public-stats`.
+- Local env only (git-ignored): the LAN IP changed from `.241` to `.52`, so the web app's API calls
+  hung (the home page showed zeros and featured innovations stayed on "Loading…"). Updated
+  `NEXT_PUBLIC_API_URL` (`apps/web/.env.local`) and `CORS_ORIGIN` (`apps/api/.env`), as SETUP.md describes.
+
+**Files:** `apps/api/src/users/users.service.ts` (`exportAllUsersWorkbook`),
+`apps/api/src/users/users.controller.ts` (`GET /users/export`), `apps/web/src/hooks/use-admin.ts`
+(`useAdminUsers(search, pageSize)`, `useExportUsers`), `apps/web/src/app/[locale]/dashboard/admin/page.tsx`
+(`UsersTab`), `apps/web/messages/{en,bn}.json`; docs: API.md, ROLES.md, UI_GUIDELINES.md.
+
+**Verified:** API build and web `tsc --noEmit` pass. Built the workbook from the local DB (35 users,
+21 columns, 11 users with "Never"). In the browser the tab showed 5 cards and the button returned a
+valid .xlsx (the file save was intercepted, so nothing was written to disk). The API login needs a
+CAPTCHA, so the endpoint was exercised through the signed-in browser session, not curl.
+
+**Attribution (codebase only):** new root `AUTHORS.md` records the project author, Abdullah Al
+Mansur (Nipun), Assistant Programmer (On Lien) | Individual Consultant, Innovation Lab (iLab), a2i.
+It also records Claude (Anthropic) as an AI development-assistance tool, not a co-author. README
+links to it. Deliberately **not** shown in the web UI, footer or About page; no email address and
+no Git `Co-authored-by` identity added. There were no existing copyright or licence notices to keep.
+
+**Decisions:** a search is not capped at 5 (otherwise admins could not reach older accounts). The
+"Pending / Deactivated" status is merged because the schema can't tell them apart.
+
+**Next steps:** none required. Possible follow-up: a Bangla version of the export headings (`?lang=bn`)
+like the participant export.
+
+---
+
+## 2026-12-03 (session 58) — Complete Bangla system documentation (docs only)
+
+**What:** Audited the code, Prisma schema and `docs/`, then wrote a full, formal Bangla system
+document for officials, admins, evaluators and developers. No source code or config was changed.
+
+**Done:**
+- New `docs/NIR_COMPLETE_SYSTEM_DOCUMENTATION_BN.md` (v1.0, based on commit `c37c472`): 16 chapters
+  (intro, architecture, roles, registration/login, submission, challenges, the 8-stage evaluation
+  workflow mapped to the real `ReviewStatus` flow, admin dashboard, participants & messaging,
+  notifications, database, security, reports, deployment, end-to-end workflow, user manual/FAQ)
+  plus glossary, abbreviations, workflow summary and a limitations/pending-features appendix.
+  10 Mermaid diagrams. Every feature is marked implemented / partial (backend only) / not
+  implemented. **Local only:** at the user's request the file is listed in `.gitignore` and must
+  never be pushed to GitHub or GitLab, so it exists only in this working copy.
+- Screenshots: 36 full-page PNGs of the Bangla site (1440 px wide, cut at 2400 px) in
+  `docs/screenshots/` (also git-ignored, ~16 MB), embedded as numbered figures plus an index
+  (Appendix ঙ). Captured from the local dev DB with a headless Chromium (playwright-core installed
+  in the session scratchpad, not the repo), signed in per role by putting the API's login response
+  into the `nir-auth` localStorage key, popup dismissed, Next.js dev badge removed. Non-demo users'
+  names, emails and phones are masked as "••••••". The API ran with `MAIL_TRANSPORT=console
+  SMS_PROVIDER=console` so nothing could be sent; no data was changed. Not captured: the OTP step,
+  the challenge submission success screen and an empty evaluation form (each needs a real code or a
+  data change); the Turnstile widget doesn't render headless, so the CAPTCHA box is blank.
+- Fixed doc drift found during the audit: `DATABASE.md`/`ROADMAP.md` model/enum counts (53/32, not
+  51/29); `PROJECT_CONTEXT.md` claimed users can opt into Investor/Mentor/Ministry from the
+  dashboard overview (no such UI exists); `ROLES.md` said participant export needs an OTP (only bulk
+  sends do).
+- Added the audit's findings to `ROADMAP.md` Known issues (backend-only features, no reviewer remarks
+  for submitters, non-anonymous evaluation, English-only submit form, ≈0 review-time KPI, public
+  `/uploads`, SYSTEM_ADMIN-only nav mismatch).
+
+- Word version: `docs/NIR_COMPLETE_SYSTEM_DOCUMENTATION_BN.docx` (also git-ignored, ~17.8 MB, 133
+  A4 pages in both Word and LibreOffice). Generated with python-docx from the Markdown (read-only),
+  then opened in Word via COM to fill the TOC, the figure/diagram/table lists and the page fields.
+  Cover (govt / NIR / a2i logos from `apps/web/public/brand`), document control page with colour and
+  workflow-stage legends, 16 chapters, appendices ক–ঙ, 36 screenshots, 10 Mermaid diagrams rendered
+  to PNG (mermaid 11 in headless Chromium; diagrams 3 and 9 switched to a vertical layout so they're
+  legible on A4, content unchanged), 62 numbered table captions. Font Nirmala UI (Noto Sans Bengali
+  isn't installed); the few symbols it lacks use Segoe UI Symbol / Emoji. Checks: all 2,612 text
+  fragments of the Markdown found in the DOCX, no U+FFFD, no external image links, opens in Word and
+  converts in LibreOffice 26.8. Tooling (portable Python 3.12 + python-docx, LibreOffice, mermaid,
+  pdf.js) was installed only in the session scratchpad; the build script is not in the repo.
+  Figure numbers keep the Markdown's file-based numbering, so they are not in page order.
+
+**Files:** `docs/NIR_COMPLETE_SYSTEM_DOCUMENTATION_BN.md` (new), `docs/DATABASE.md`,
+`docs/PROJECT_CONTEXT.md`, `docs/ROLES.md`, `docs/ROADMAP.md`, `docs/SESSION_LOG.md`.
+
+**Not checked:** the UI was not run in a browser; behaviour was read from code. The Mermaid
+diagrams were not rendered. UAT/production servers and the GitLab CI file aren't in this checkout,
+so those sections follow `SETUP.md`.
+
+**Next:** capture the 📷 screenshots (bn site) and add them; have a native-Bangla reviewer and an a2i
+official review the wording; update the Bangla doc whenever a feature in its Appendix ঘ ships.
+
+---
+
 ## 2026-11-29 (session 57) — Social link previews (Open Graph + Twitter Card), en + bn
 
 **What:** Ran the app locally, then made shared NIR links preview properly on Facebook, LinkedIn, X
