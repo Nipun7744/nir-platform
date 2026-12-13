@@ -465,7 +465,8 @@ active), written twice.
   delete), the value input(s) for its type (text types: English + বাংলা side by side from `lg`;
   admin placeholder/help text applied), and red inline issues. **Set up** opens the field's
   settings: Section / level (en, bn), Field label (en *, bn), Input type, Required, Placeholder,
-  Help text, Options (rows of en + bn, add/remove), Validation rules for the type (length, value
+  Help text, Options (rows of en + bn, add/remove; up to 300 per field since 2026-12-13 —
+  `DETAIL_LIMITS.maxOptions`, "Add option" disables at the cap), Validation rules for the type (length, value
   range, number of choices, regex + message en/bn). Changing type keeps the value only between text
   types or dropdown ↔ radio. "Add field" opens a new field's set-up. A new challenge starts with
   an empty list ("No fields yet — use “Add field” to create the first one."). Create/Save are disabled with a "Fix N

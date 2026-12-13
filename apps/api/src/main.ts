@@ -20,6 +20,11 @@ async function bootstrap() {
     app.set('trust proxy', /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy === 'true' ? true : trustProxy);
   }
 
+  // Express's default JSON limit is 100 KB. A challenge save can carry several choice fields with
+  // up to 300 bilingual options each (DETAIL_LIMITS.maxOptions), which passes 100 KB → 413.
+  app.useBodyParser('json', { limit: '2mb' });
+  app.useBodyParser('urlencoded', { limit: '2mb', extended: true });
+
   app.use(helmet());
   app.enableCors({
     // Comma-separated list allowed, e.g. "http://localhost:3000,http://192.168.1.5:3000"

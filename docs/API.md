@@ -377,7 +377,7 @@ and optional `labelBn`/`descriptionBn` (timeline), `questionBn`/`answerBn` (FAQ)
 **Configurable details fields — `detailFields` (2026-11-18)** — accepted by `POST /challenges` and
 `PATCH /challenges/:id`: an ordered array (≤ 50) of the challenge's own details-page fields, each
 `{ key?, sectionEn?, sectionBn?, labelEn, labelBn?, type, placeholderEn?, placeholderBn?, helpTextEn?,
-helpTextBn?, options?: [{en, bn?}], validation?: {required?, minLength?, maxLength?, min?, max?,
+helpTextBn?, options?: [{en, bn?}] (≤ 300, 2026-12-13; was 100 — the API's JSON body limit is 2 MB, raised from Express's 100 KB default the same day), validation?: {required?, minLength?, maxLength?, min?, max?,
 pattern?, patternMessageEn?, patternMessageBn?}, value?, valueBn? }`. `type` ∈ `SHORT_TEXT`,
 `LONG_TEXT`, `NUMBER`, `EMAIL`, `PHONE`, `URL`, `DATE` (`YYYY-MM-DD`), `SELECT`, `RADIO`,
 `CHECKBOX` (value = string[] of English options), `FILE` (value = `http(s)://…` or `/uploads/…`).

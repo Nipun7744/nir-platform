@@ -50,7 +50,7 @@ export const DETAIL_PATTERN_TYPES: readonly DetailFieldType[] = ['SHORT_TEXT', '
 
 export const DETAIL_LIMITS = {
   maxFields: 50,
-  maxOptions: 100,
+  maxOptions: 300, // 2026-12-13: 100 → 300 (dropdown / radio / checkbox options per field)
   key: 60,
   section: 120,
   label: 200,

@@ -6,6 +6,30 @@
 
 ---
 
+## 2026-12-13 (session 60) — Run locally; details-field options limit 100 → 300; API JSON body limit 2 MB
+
+**Done:**
+- Started the project locally (shared + API build, `node dist/main.js`, `npm run dev` for web;
+  no pending migrations).
+- **Challenge details / contact fields: up to 300 options per Dropdown / Radio / Checkbox field**
+  (was 100). Single source: `DETAIL_LIMITS.maxOptions` in `packages/shared/src/challenge-detail-fields.ts`,
+  used by `validateDetailFields` (API 400 + admin inline issue) and the editor's "Add option" button.
+  Verified: 300 options → no issues, 301 → `"<label>": at most 300 options.`
+  (The separate submission form builder keeps its own `MAX_OPTIONS = 200`, unchanged.)
+- **API JSON/urlencoded body limit raised from Express's default 100 KB to 2 MB**
+  (`app.useBodyParser` in `apps/api/src/main.ts`). Without it, three 300-option bilingual dropdowns
+  (~120 KB) made a challenge save fail with 413. Verified: the same 120 KB PATCH now reaches the
+  auth guard (401) instead of 413.
+
+**Files:** `packages/shared/src/challenge-detail-fields.ts`, `apps/api/src/main.ts`; docs: API.md,
+UI_GUIDELINES.md, SESSION_LOG.md.
+
+**Next steps:** a host nginx still on `client_max_body_size 1m` caps a challenge save at 1 MB
+(see ROADMAP) — plenty for normal use. The web dev server must be restarted after rebuilding
+`@nir/shared` (it reads `dist/`).
+
+---
+
 ## 2026-12-10 (session 59) — Admin Users tab: 5 newest + "Download all users" .xlsx; "Active Users" label
 
 **Done:**
