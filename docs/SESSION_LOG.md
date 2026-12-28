@@ -6,6 +6,57 @@
 
 ---
 
+## 2026-12-28 (session 61) — University dropdown: options limit 200 → 500, searchable dropdown for long lists
+
+**Done:**
+- Started the project locally (API build + `node dist/main.js`, web `npm run dev`).
+- **Bug: the "University" dropdown on the applicant submit form didn't show the full list.** The
+  form renders every stored option (`dynamic-form.tsx`, no truncation), but the **submission form
+  builder** capped choice fields at 200 options (`MAX_OPTIONS` in `challenge-rules.ts`, enforced by
+  `@ArrayMaxSize` in `FormFieldDto`; the builder shows "N / 200"). A longer list was rejected on
+  save, so it got cut down to 200. Session 60's 100 → 300 raise only covered the *details/contact*
+  fields (`DETAIL_LIMITS.maxOptions`), not this form. **Fix:** `MAX_OPTIONS` 200 → 500 in the API
+  and in `challenge-form-builder.tsx`. Verified with the DTO: 450 and 500 options pass, 501 is rejected.
+  500 bilingual options is about 80 KB, well inside the 2 MB body limit.
+  **Tested in the running app:** as admin, saved 450 options on the District dropdown of the test
+  challenge `e2e-cycle-mwj0maik` ("450 / 500 options", save went through, DB had all 450). The
+  builder's "Preview form", which uses the same `DynamicForm` as the applicant submit page,
+  listed all 450 (001 → 450). Afterwards the field was put back to Dhaka / Chattogram / Khulna.
+
+**Files:** `apps/api/src/challenges/challenge-rules.ts`, `apps/web/src/components/admin/challenge-form-builder.tsx`;
+docs: API.md, UI_GUIDELINES.md, SESSION_LOG.md.
+
+**Production check (read-only, challenge.gov.bd, `/challenges/uichallenge/submit`):** the
+"University Name" dropdown appears after "University Student" is chosen and lists **179** options,
+all of the saved list. That is under 200, so **the 200 cap is not what's wrong in production.**
+What is wrong there is the data: some universities were never entered (no MIST, IUBAT, Begum Rokeya
+University or Bangladesh Digital University), and the list isn't alphabetical (private universities,
+then public, then international), so e.g. "University of Dhaka" sits near the bottom. The fix is to
+edit the options in the admin form builder (add the missing ones, sort them). A searchable dropdown
+would also help. The 500 cap only leaves room for a longer list.
+
+- **Searchable dropdown for long lists (decided with the user: build it, keep the 500 cap).** New
+  `apps/web/src/components/challenge-form/searchable-select.tsx`. `dynamic-form.tsx` uses it for
+  `SELECT` fields with more than 10 options; shorter ones stay native. New `challenges.form` messages
+  in en + bn: `searchPlaceholder`, `noMatches`, `clearSelection`, `matchCount`. Details are in
+  UI_GUIDELINES.md. `tsc --noEmit` is clean.
+  **Tested in the running app** (builder "Preview form", same `DynamicForm` as the applicant page,
+  179 options: 25 real university names + fillers; not saved). "dhaka univ" → only "University of
+  Dhaka", and Enter picked it without submitting. "mist" → MIST. "zzz nothing" → "No matches".
+  "university" → 178 shown, and the live region said so. ✕ cleared it, and "Test validation" showed
+  "District is required." with a red border and `aria-invalid`. The test challenge's options were
+  still Dhaka / Chattogram / Khulna afterwards.
+
+**Files (searchable dropdown):** `apps/web/src/components/challenge-form/searchable-select.tsx` (new),
+`apps/web/src/components/challenge-form/dynamic-form.tsx`, `apps/web/messages/en.json`, `apps/web/messages/bn.json`;
+docs: UI_GUIDELINES.md, SESSION_LOG.md.
+
+**Next steps:** deploy (GitLab MR into `development`). Then an admin fixes the University options on
+the live challenge: add the missing universities and sort them A–Z. The dropdown is now searchable,
+but a missing name still can't be found. Not checked: the Bangla page and a phone-sized screen.
+
+---
+
 ## 2026-12-13 (session 60) — Run locally; details-field options limit 100 → 300; API JSON body limit 2 MB
 
 **Done:**

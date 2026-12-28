@@ -7,6 +7,7 @@ import { FileText, Loader2, Upload, X } from 'lucide-react';
 import { uploadFile } from '@/lib/upload';
 import { FileName, cleanFileName } from '@/components/ui/attachment-list';
 import { localizeField } from '@/lib/challenge-i18n';
+import { SEARCHABLE_MIN_OPTIONS, SearchableSelect } from './searchable-select';
 import {
   DEFAULT_MAX_FILES,
   UPLOAD_MAX_SIZE_MB,
@@ -219,6 +220,22 @@ function FieldInput({
       return <input {...common} type="date" value={str} onChange={(e) => onChange(e.target.value)} className={cls} />;
     case 'SELECT':
       // Values stay the English option (what's validated and stored); only the visible text changes.
+      // Long lists (e.g. universities) get a type-to-search combobox (2026-12-28); short ones stay native.
+      if (field.options.length > SEARCHABLE_MIN_OPTIONS) {
+        return (
+          <SearchableSelect
+            id={id}
+            value={str}
+            options={field.options}
+            optionLabel={text.optionLabel}
+            onChange={onChange}
+            disabled={disabled}
+            invalid={invalid}
+            describedBy={describedBy}
+            className={cls}
+          />
+        );
+      }
       return (
         <select {...common} value={str} onChange={(e) => onChange(e.target.value)} className={clsx(cls, 'bg-white')}>
           <option value="">{t('select')}</option>

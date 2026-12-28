@@ -332,9 +332,22 @@ active), written twice.
   dependents unconditional (the confirm dialog says so). `DynamicForm` simply doesn't render hidden
   fields (`visibleFieldKeys()` in `challenge-form/types.ts`, mirroring the API); typed values are
   kept in state so switching back restores them, but `visibleValues()` strips them on submit.
-- **Form builder options (2026-11-16):** up to 200 options per choice field (`MAX_OPTIONS`, same
-  value as the API); the options box shows "N / 200 options" (red when over) and grows to 14 rows,
+- **Form builder options (2026-11-16):** up to 500 options per choice field (200 until 2026-12-28) (`MAX_OPTIONS`, same
+  value as the API); the options box shows "N / 500 options" (red when over) and grows to 14 rows,
   then scrolls.
+- **Searchable dropdown on the applicant form (2026-12-28):** a submission-form `SELECT` field
+  with **more than 10 options** (`SEARCHABLE_MIN_OPTIONS`) renders as `SearchableSelect`
+  (`components/challenge-form/searchable-select.tsx`) instead of a native `<select>`. It's a
+  text input with a search icon ("Type to search…" / "খুঁজতে লিখুন…") that opens a listbox of up
+  to 18 rows (`max-h-72`) that scrolls. Every typed word must appear in the option's English or
+  Bangla text, ignoring case, accents and punctuation, so "dhaka univ" finds "University of Dhaka".
+  Keys: ↑/↓, Home/End, Enter picks (never submits), Esc closes. The ✓ marks the current choice and
+  ✕ clears it. "No matches for “…”" shows when nothing matches, and a screen-reader-only live line
+  says "N options shown." It follows the ARIA 1.2 combobox pattern (`role=combobox`, `aria-controls`,
+  `aria-activedescendant`) and keeps the same `id` / `aria-invalid` / `aria-describedby` hooks, so the
+  field label and error text work unchanged. The stored value is still the English option.
+  Dropdowns with 10 or fewer options keep the native `<select>`, which is better on phones for
+  a few choices.
 - **Popup = teaser, details page = full write-up (2026-11-11).** The running-challenge popup
   stays short on purpose (it interrupts the visitor): description clamped to 3 lines
   (`line-clamp-3`) plus an amber live countdown, all of it on one line:

@@ -400,7 +400,11 @@
       "chooseFile": "ফাইল বাছাই করুন",
       "accepted": "গ্রহণযোগ্য: {types}।",
       "maxFilesHint": "সর্বোচ্চ {max}টি ফাইল।",
-      "remove": "{name} সরান"
+      "remove": "{name} সরান",
+      "searchPlaceholder": "খুঁজতে লিখুন…",
+      "noMatches": "“{query}” এর সাথে কিছু মেলেনি।",
+      "clearSelection": "নির্বাচন মুছুন",
+      "matchCount": "{count, plural, =0 {কোনো অপশন নেই} other {#টি অপশন}} দেখানো হচ্ছে।"
     },
     "responses": {
       "heading": "চ্যালেঞ্জে জমা",

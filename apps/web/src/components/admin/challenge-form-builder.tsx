@@ -33,8 +33,8 @@ import {
 } from '@/components/challenge-form/types';
 
 const inputCls = 'focus-ring w-full rounded-lg border border-ink-100 px-3 py-2 text-sm';
-/** Most options per choice field — mirrors MAX_OPTIONS in the API's challenge-rules.ts (2026-11-16: 100 → 200). */
-const MAX_OPTIONS = 200;
+/** Most options per choice field — mirrors MAX_OPTIONS in the API's challenge-rules.ts (2026-11-16: 100 → 200; 2026-12-28: → 500). */
+const MAX_OPTIONS = 500;
 /** Options textareas grow with their content up to this many rows, then scroll. */
 const optionRows = (count: number) => Math.min(14, Math.max(3, count + 1));
 const CHOICE = ['SELECT', 'RADIO', 'CHECKBOX'];

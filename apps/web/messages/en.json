@@ -400,7 +400,11 @@
       "chooseFile": "Choose file",
       "accepted": "Accepted: {types}.",
       "maxFilesHint": "Up to {max} files.",
-      "remove": "Remove {name}"
+      "remove": "Remove {name}",
+      "searchPlaceholder": "Type to search…",
+      "noMatches": "No matches for “{query}”.",
+      "clearSelection": "Clear selection",
+      "matchCount": "{count, plural, =0 {No options} one {# option} other {# options}} shown."
     },
     "responses": {
       "heading": "Challenge submission",
