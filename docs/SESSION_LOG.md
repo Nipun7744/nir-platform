@@ -51,7 +51,14 @@ would also help. The 500 cap only leaves room for a longer list.
 `apps/web/src/components/challenge-form/dynamic-form.tsx`, `apps/web/messages/en.json`, `apps/web/messages/bn.json`;
 docs: UI_GUIDELINES.md, SESSION_LOG.md.
 
-**Next steps:** deploy (GitLab MR into `development`). Then an admin fixes the University options on
+**Shipped:** GitHub `master` `1e14cc7`. GitLab MR !31 (`feat/searchable-dropdown` → `development`)
+was opened with push options, because the browser had no GitLab session at first. It was merged
+via auto-merge as `9c1af592`. Pipeline #1933 (build → publish → deploy-dev) passed, and
+dev.challenge.gov.bd runs `0.1.0-dev.1933+9c1af592`. On dev, `/challenges/uichallenge/submit` →
+"University Student" → the University Name field (166 options on dev, 179 on prod) is the search box.
+"dhaka" gave 5 matches. Nothing was submitted.
+
+**Next steps:** promote `development` → `uat` → `master` via the team's MRs. Then an admin fixes the University options on
 the live challenge: add the missing universities and sort them A–Z. The dropdown is now searchable,
 but a missing name still can't be found. Not checked: the Bangla page and a phone-sized screen.
 
