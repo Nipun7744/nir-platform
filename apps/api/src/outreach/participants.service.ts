@@ -170,7 +170,7 @@ export class ParticipantsService {
     return challenges.map((c) => ({ ...c, participantCount: counts.get(c.id) ?? 0 }));
   }
 
-  /** De-duplicated participants of one challenge, ordered by first submission. */
+  /** De-duplicated participants of one challenge, ordered by latest submission descending. */
   async getParticipants(challengeId: string): Promise<Participant[]> {
     const innovations = await this.prisma.innovation.findMany({
       where: { challengeId, reviewStatus: { not: 'DRAFT' } },
@@ -248,7 +248,12 @@ export class ParticipantsService {
       if (!p.firstSubmittedAt || when < p.firstSubmittedAt) p.firstSubmittedAt = when;
       if (!p.lastSubmittedAt || when > p.lastSubmittedAt) p.lastSubmittedAt = when;
     }
-    return [...byUser.values()];
+    return [...byUser.values()].sort((a, b) => {
+      const aTime = a.lastSubmittedAt?.getTime() ?? Number.NEGATIVE_INFINITY;
+      const bTime = b.lastSubmittedAt?.getTime() ?? Number.NEGATIVE_INFINITY;
+      if (aTime !== bTime) return bTime - aTime;
+      return a.fullName.localeCompare(b.fullName);
+    });
   }
 
   /** Admin table: paged + searchable view of the same list (search: name, email, phone, IRN). */

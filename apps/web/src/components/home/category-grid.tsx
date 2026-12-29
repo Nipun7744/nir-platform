@@ -1,29 +1,12 @@
 'use client';
 
-import type { MouseEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useCategories, usePublicBreakdown } from '@/hooks/use-content';
+import { CategoryIcon } from '@/components/ui/category-icon';
 
-/**
- * Hover float for the category chips (user request, 2026-11-19): the hovered chip drifts a few
- * pixels toward the cursor (±3px horizontally, ±2px vertically) on top of a 3px lift and 3% scale,
- * and eases back to rest when the mouse leaves. The offset lives in per-chip CSS variables, so each
- * chip moves independently; the transform itself is pure CSS (see the chip's className).
- */
-function floatTowardCursor(e: MouseEvent<HTMLElement>) {
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = ((e.clientX - r.left) / r.width - 0.5) * 2; // -1 … 1
-  const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-  el.style.setProperty('--mx', `${(x * 3).toFixed(2)}px`);
-  el.style.setProperty('--my', `${(y * 2).toFixed(2)}px`);
-}
-
-function resetFloat(e: MouseEvent<HTMLElement>) {
-  e.currentTarget.style.setProperty('--mx', '0px');
-  e.currentTarget.style.setProperty('--my', '0px');
-}
+const INITIAL_CATEGORY_COUNT = 8;
 
 export function CategoryGrid() {
   const t = useTranslations('home.categories');
@@ -31,44 +14,65 @@ export function CategoryGrid() {
   const { data: categories } = useCategories();
   const { data: breakdown } = usePublicBreakdown();
 
-  const countFor = (categoryId: string) => breakdown?.byCategory.find((c) => c.categoryId === categoryId)?.count ?? 0;
+  const countFor = (categoryId: string) =>
+    breakdown?.byCategory.find((category) => category.categoryId === categoryId)?.count ?? 0;
+  const visibleCategories = categories?.slice(0, INITIAL_CATEGORY_COUNT) ?? [];
 
   return (
     <section
-      className="bg-white py-[88px]"
+      className="bg-white py-16 sm:py-20"
       style={{ backgroundImage: 'radial-gradient(640px 300px at 100% 0%, rgba(0,168,107,.05), transparent 70%)' }}
+      aria-labelledby="home-categories-title"
     >
       <div className="container-page">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="mb-2.5 font-mono text-xs uppercase tracking-[0.08em] text-nirgreen-deep">{t('eyebrow')}</p>
-            <h2 className="max-w-[560px] font-display text-[2.25rem] font-bold text-navy">{t('title')}</h2>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-5 sm:mb-10">
+          <div className="max-w-2xl">
+            <h2 id="home-categories-title" className="font-display text-3xl font-bold text-navy sm:text-4xl">
+              {t('title')}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate sm:text-base">
+              {t('subtitle')}
+            </p>
           </div>
-          <Link href="/repository" className="focus-ring px-2.5 text-sm font-semibold text-nirgreen-deep hover:underline">
-            {t('cta')}
-          </Link>
+          {(categories?.length ?? 0) > INITIAL_CATEGORY_COUNT && (
+            <Link
+              href="/repository"
+              className="focus-ring inline-flex items-center gap-2 rounded-full border border-greenline px-4 py-2.5 text-sm font-semibold text-nirgreen-deep transition-colors hover:border-nirgreen-deep hover:bg-mist motion-reduce:transition-none"
+            >
+              {t('cta')}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          )}
         </div>
 
-        {/* A list (2026-11-17). The mobile-only hiding moved from the link to its <li> so hidden
-            chips leave no empty flex item behind — same layout as before. The bare count is read
-            as "12 innovations"; visually it is unchanged. */}
-        <ul className="flex flex-wrap gap-3">
-          {categories?.map((category, index) => (
-            <li key={category.id} className={index < 6 ? 'flex' : 'hidden sm:flex'}>
-              <Link
-                href={`/repository?categoryId=${category.id}`}
-                onMouseMove={floatTowardCursor}
-                onMouseLeave={resetFloat}
-                className="focus-ring inline-flex items-center gap-2 rounded-full border border-greenline bg-white px-4 py-[9px] text-sm font-medium text-navy transition-[transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:border-nirgreen-deep hover:bg-mist hover:shadow-glow-sm hover:[transform:translate3d(var(--mx,0px),calc(var(--my,0px)_-_3px),0)_scale(1.03)] motion-reduce:hover:transform-none"
-              >
-                {locale === 'bn' ? category.nameBn : category.nameEn}
-                <span className="font-mono text-xs text-nirgreen-deep" aria-hidden="true">
-                  {countFor(category.id)}
-                </span>
-                <span className="sr-only">({t('countLabel', { count: countFor(category.id) })})</span>
-              </Link>
-            </li>
-          ))}
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+          {visibleCategories.map((category) => {
+            const count = countFor(category.id);
+            return (
+              <li key={category.id} className="min-w-0">
+                <Link
+                  href={`/repository?categoryId=${category.id}`}
+                  className="focus-ring group flex min-h-[200px] h-full flex-col items-center rounded-2xl border border-greenline bg-white p-4 text-center shadow-card transition-all duration-300 ease-out hover:border-nirgreen-deep/40 hover:bg-mist/40 hover:shadow-glow motion-safe:hover:-translate-y-1 motion-reduce:transition-none sm:min-h-[216px] sm:p-5"
+                >
+                  <span className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-greenline bg-mist text-nirgreen-deep transition-colors group-hover:border-nirgreen-deep/30 group-hover:bg-mist-2 motion-reduce:transition-none">
+                    <CategoryIcon name={category.icon} className="h-6 w-6" />
+                  </span>
+                  <span className="font-display text-base font-semibold leading-snug text-navy">
+                    {locale === 'bn' ? category.nameBn : category.nameEn}
+                  </span>
+                  <span className="mt-auto flex items-baseline justify-center gap-2 pt-5">
+                    <span aria-hidden="true" className="font-display text-2xl font-bold tabular-nums text-nirgreen-deep">
+                      {count}
+                    </span>
+                    <span aria-hidden="true" className="text-xs text-slate">
+                      {t('countUnit', { count })}
+                    </span>
+                    <span className="sr-only">{t('countLabel', { count })}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

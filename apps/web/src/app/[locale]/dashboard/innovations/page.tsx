@@ -8,6 +8,7 @@ import { StagePill } from '@/components/ui/stage-pill';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useAuthStore } from '@/store/auth-store';
 import { canEditInnovation } from '@/lib/innovation-permissions';
+import { SubmissionStatusTracker } from '@/components/dashboard/submission-status-tracker';
 
 const STATUS_STYLES: Record<string, string> = {
   DRAFT: 'bg-ink-50 text-ink-500',
@@ -69,6 +70,11 @@ export default function MyInnovationsPage() {
                 {innovation.challenge && (
                   <p className="mt-0.5 truncate text-xs font-medium text-brand-700">Challenge: {innovation.challenge.titleEn}</p>
                 )}
+                <SubmissionStatusTracker
+                  tracker={innovation.statusTracker}
+                  compact
+                  labelForStatus={submitterStatusLabel}
+                />
               </Link>
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS_STYLES[innovation.reviewStatus]}`}>

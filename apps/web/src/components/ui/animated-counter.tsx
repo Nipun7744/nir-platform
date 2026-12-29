@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 import { useLocale } from 'next-intl';
 
 export function AnimatedCounter({ value, durationMs = 1200 }: { value: number; durationMs?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const prefersReducedMotion = useReducedMotion();
   // Follow the site language, not the browser's: Bangla pages show Bangla digits (৪২).
   const fmt = new Intl.NumberFormat(useLocale() === 'bn' ? 'bn-BD' : 'en-US'); // en-US keeps 1,234 grouping
   // No negative margin: this often sits near the fold on initial load (right below a tall
@@ -14,6 +15,10 @@ export function AnimatedCounter({ value, durationMs = 1200 }: { value: number; d
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplay(value);
+      return;
+    }
     if (!inView) return;
     let start: number | null = null;
     let frame: number;
@@ -27,7 +32,7 @@ export function AnimatedCounter({ value, durationMs = 1200 }: { value: number; d
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [inView, value, durationMs]);
+  }, [inView, value, durationMs, prefersReducedMotion]);
 
   // Screen readers get the final value straight away (the animation starts at 0 and only runs once
   // the number scrolls into view, so a screen reader reading ahead would otherwise hear "0").

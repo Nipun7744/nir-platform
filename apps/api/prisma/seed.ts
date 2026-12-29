@@ -17,6 +17,110 @@ const SDG_SEEDS = [
 
 const DIVISIONS = ['Dhaka', 'Chattogram', 'Khulna', 'Rajshahi', 'Barishal', 'Sylhet', 'Rangpur', 'Mymensingh'];
 
+const DIVISION_NAMES_BN: Record<string, string> = {
+  Dhaka: 'ঢাকা',
+  Chattogram: 'চট্টগ্রাম',
+  Khulna: 'খুলনা',
+  Rajshahi: 'রাজশাহী',
+  Barishal: 'বরিশাল',
+  Sylhet: 'সিলেট',
+  Rangpur: 'রংপুর',
+  Mymensingh: 'ময়মনসিংহ',
+};
+
+const DISTRICTS_BY_DIVISION: Record<string, string[]> = {
+  Dhaka: [
+    'Dhaka', 'Faridpur', 'Gazipur', 'Gopalganj', 'Kishoreganj', 'Madaripur', 'Manikganj',
+    'Munshiganj', 'Narayanganj', 'Narsingdi', 'Rajbari', 'Shariatpur', 'Tangail',
+  ],
+  Chattogram: [
+    'Bandarban', 'Brahmanbaria', 'Chandpur', 'Chattogram', 'Cumilla', "Cox's Bazar", 'Feni',
+    'Khagrachhari', 'Lakshmipur', 'Noakhali', 'Rangamati',
+  ],
+  Khulna: [
+    'Bagerhat', 'Chuadanga', 'Jashore', 'Jhenaidah', 'Khulna', 'Kushtia', 'Magura', 'Meherpur',
+    'Narail', 'Satkhira',
+  ],
+  Rajshahi: [
+    'Bogura', 'Chapainawabganj', 'Joypurhat', 'Naogaon', 'Natore', 'Pabna', 'Rajshahi',
+    'Sirajganj',
+  ],
+  Barishal: ['Barguna', 'Barishal', 'Bhola', 'Jhalokati', 'Patuakhali', 'Pirojpur'],
+  Sylhet: ['Habiganj', 'Moulvibazar', 'Sunamganj', 'Sylhet'],
+  Rangpur: [
+    'Dinajpur', 'Gaibandha', 'Kurigram', 'Lalmonirhat', 'Nilphamari', 'Panchagarh', 'Rangpur',
+    'Thakurgaon',
+  ],
+  Mymensingh: ['Jamalpur', 'Mymensingh', 'Netrokona', 'Sherpur'],
+};
+
+const DISTRICT_NAMES_BN: Record<string, string> = {
+  Dhaka: 'ঢাকা',
+  Faridpur: 'ফরিদপুর',
+  Gazipur: 'গাজীপুর',
+  Gopalganj: 'গোপালগঞ্জ',
+  Kishoreganj: 'কিশোরগঞ্জ',
+  Madaripur: 'মাদারীপুর',
+  Manikganj: 'মানিকগঞ্জ',
+  Munshiganj: 'মুন্সিগঞ্জ',
+  Narayanganj: 'নারায়ণগঞ্জ',
+  Narsingdi: 'নরসিংদী',
+  Rajbari: 'রাজবাড়ী',
+  Shariatpur: 'শরীয়তপুর',
+  Tangail: 'টাঙ্গাইল',
+  Bandarban: 'বান্দরবান',
+  Brahmanbaria: 'ব্রাহ্মণবাড়িয়া',
+  Chandpur: 'চাঁদপুর',
+  Chattogram: 'চট্টগ্রাম',
+  Cumilla: 'কুমিল্লা',
+  "Cox's Bazar": 'কক্সবাজার',
+  Feni: 'ফেনী',
+  Khagrachhari: 'খাগড়াছড়ি',
+  Lakshmipur: 'লক্ষ্মীপুর',
+  Noakhali: 'নোয়াখালী',
+  Rangamati: 'রাঙ্গামাটি',
+  Bagerhat: 'বাগেরহাট',
+  Chuadanga: 'চুয়াডাঙ্গা',
+  Jashore: 'যশোর',
+  Jhenaidah: 'ঝিনাইদহ',
+  Khulna: 'খুলনা',
+  Kushtia: 'কুষ্টিয়া',
+  Magura: 'মাগুরা',
+  Meherpur: 'মেহেরপুর',
+  Narail: 'নড়াইল',
+  Satkhira: 'সাতক্ষীরা',
+  Bogura: 'বগুড়া',
+  Chapainawabganj: 'চাঁপাইনবাবগঞ্জ',
+  Joypurhat: 'জয়পুরহাট',
+  Naogaon: 'নওগাঁ',
+  Natore: 'নাটোর',
+  Pabna: 'পাবনা',
+  Rajshahi: 'রাজশাহী',
+  Sirajganj: 'সিরাজগঞ্জ',
+  Barguna: 'বরগুনা',
+  Barishal: 'বরিশাল',
+  Bhola: 'ভোলা',
+  Jhalokati: 'ঝালকাঠি',
+  Patuakhali: 'পটুয়াখালী',
+  Pirojpur: 'পিরোজপুর',
+  Habiganj: 'হবিগঞ্জ',
+  Moulvibazar: 'মৌলভীবাজার',
+  Sunamganj: 'সুনামগঞ্জ',
+  Sylhet: 'সিলেট',
+  Dinajpur: 'দিনাজপুর',
+  Gaibandha: 'গাইবান্ধা',
+  Kurigram: 'কুড়িগ্রাম',
+  Lalmonirhat: 'লালমনিরহাট',
+  Nilphamari: 'নীলফামারি',
+  Panchagarh: 'পঞ্চগড়',
+  Rangpur: 'রংপুর',
+  Thakurgaon: 'ঠাকুরগাঁও',
+  Jamalpur: 'জামালপুর',
+  Mymensingh: 'ময়মনসিংহ',
+  Netrokona: 'নেত্রকোনা',
+  Sherpur: 'শেরপুর',
+};
+
 const MINISTRY_SEEDS = [
   { code: 'ICTD', nameEn: 'ICT Division', nameBn: 'তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ' },
   { code: 'MOA', nameEn: 'Ministry of Agriculture', nameBn: 'কৃষি মন্ত্রণালয়' },
@@ -49,10 +153,32 @@ async function main() {
   for (const name of DIVISIONS) {
     const region = await prisma.region.upsert({
       where: { id: `division-${name.toLowerCase()}` },
-      update: {},
-      create: { id: `division-${name.toLowerCase()}`, type: RegionType.DIVISION, nameEn: name, nameBn: name },
+      update: { nameBn: DIVISION_NAMES_BN[name] ?? name },
+      create: { id: `division-${name.toLowerCase()}`, type: RegionType.DIVISION, nameEn: name, nameBn: DIVISION_NAMES_BN[name] ?? name },
     });
     regionByName[name] = region.id;
+  }
+  for (const [division, districts] of Object.entries(DISTRICTS_BY_DIVISION)) {
+    for (const nameEn of districts) {
+      const id = `district-${nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      await prisma.region.upsert({
+        where: { id },
+        update: {
+          type: RegionType.DISTRICT,
+          nameEn,
+          nameBn: DISTRICT_NAMES_BN[nameEn] ?? nameEn,
+          parentId: regionByName[division],
+          isActive: true,
+        },
+        create: {
+          id,
+          type: RegionType.DISTRICT,
+          nameEn,
+          nameBn: DISTRICT_NAMES_BN[nameEn] ?? nameEn,
+          parentId: regionByName[division],
+        },
+      });
+    }
   }
 
   console.log('Seeding ministries...');

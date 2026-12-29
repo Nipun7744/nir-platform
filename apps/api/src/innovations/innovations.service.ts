@@ -22,28 +22,12 @@ import { ActivityLogFilterDto } from './dto/activity-log-filter.dto';
 import { SettingsService } from '../settings/settings.service';
 import { hasAnyRole, isAdmin, REVIEW_PIPELINE_ROLES } from '../common/utils/roles';
 import { submissionState } from '../challenges/challenge-rules';
-
-// ToR Module 1 workflow: Under Review -> Authenticity Review -> Shortlisted/Rejected -> Selected ->
-// Approved -> Published/Archived. SELECTED -> APPROVED is the Admin's approval decision (Recognition/
-// Mentor/Fund sign-off, via PATCH /innovations/:id/approval with finalize: true — see
-// InnovationsService.updateApproval) and is deliberately NOT the same event as publication:
-// APPROVED -> PUBLISHED remains a separate, later action.
-// PUBLISHED <-> UNPUBLISHED is the Admin Repository Management module's takedown/restore toggle
-// (see PROJECT_CONTEXT.md#business-rules) — driven through this same generic transition, same as
-// every other status change, so it inherits the standard audit-log/actor-role handling below
-// rather than needing its own code path.
-const ALLOWED_TRANSITIONS: Record<ReviewStatus, ReviewStatus[]> = {
-  DRAFT: ['UNDER_REVIEW'],
-  UNDER_REVIEW: ['AUTHENTICITY_REVIEW', 'REJECTED', 'ARCHIVED'],
-  AUTHENTICITY_REVIEW: ['SHORTLISTED', 'REJECTED', 'ARCHIVED'],
-  SHORTLISTED: ['SELECTED', 'REJECTED', 'ARCHIVED'],
-  SELECTED: ['APPROVED', 'ARCHIVED'],
-  APPROVED: ['PUBLISHED', 'ARCHIVED'],
-  REJECTED: ['UNDER_REVIEW', 'ARCHIVED'],
-  PUBLISHED: ['UNPUBLISHED', 'ARCHIVED'],
-  UNPUBLISHED: ['PUBLISHED', 'ARCHIVED'],
-  ARCHIVED: ['UNDER_REVIEW'],
-};
+import {
+  ALLOWED_TRANSITIONS,
+  buildSubmissionStatusTracker,
+  extractStatusTransitions,
+} from './submission-status-tracker';
+import type { StatusAuditEvent } from './submission-status-tracker';
 
 const DETAIL_INCLUDE = {
   category: true,
@@ -277,11 +261,49 @@ export class InnovationsService {
   }
 
   async findMine(userId: string) {
-    return this.prisma.innovation.findMany({
+    const innovations = await this.prisma.innovation.findMany({
       where: { submittedById: userId },
       include: DETAIL_INCLUDE,
       orderBy: { createdAt: 'desc' },
     });
+    if (!innovations.length) return innovations;
+
+    const events = await this.prisma.auditLog.findMany({
+      where: {
+        entityType: 'Innovation',
+        entityId: { in: innovations.map((innovation) => innovation.id) },
+        action: {
+          in: [
+            'INNOVATION_SUBMITTED_FOR_REVIEW',
+            'INNOVATION_STATUS_CHANGED',
+            'INNOVATION_ADMIN_PUBLISHED',
+            'INNOVATION_APPROVAL_UPDATED',
+            'EVALUATION_SUBMITTED',
+          ],
+        },
+      },
+      select: { entityId: true, action: true, createdAt: true, metadata: true },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    });
+    const eventsByInnovation = new Map<string, StatusAuditEvent[]>();
+    for (const event of events) {
+      if (!event.entityId) continue;
+      const list = eventsByInnovation.get(event.entityId) ?? [];
+      list.push(event);
+      eventsByInnovation.set(event.entityId, list);
+    }
+
+    return innovations.map((innovation) => ({
+      ...innovation,
+      statusTracker: buildSubmissionStatusTracker({
+        currentStatus: innovation.reviewStatus,
+        transitions: extractStatusTransitions(eventsByInnovation.get(innovation.id) ?? []),
+        createdAt: innovation.createdAt,
+        submittedAt: innovation.submittedAt,
+        publishedAt: innovation.publishedAt,
+        latestFeedback: innovation.reviewRemarks,
+      }),
+    }));
   }
 
   async findOneForViewer(idOrSlug: string, viewer?: { id: string; roles: Role[] }) {
@@ -333,10 +355,41 @@ export class InnovationsService {
         })
       : null;
 
-    return {
+    const result = {
       ...innovation,
       challengeResponses: canSeeResponses ? innovation.challengeResponses : null,
       submittedByAdmin,
+    };
+    if (!isOwner) return result;
+
+    const events = await this.prisma.auditLog.findMany({
+      where: {
+        entityType: 'Innovation',
+        entityId: innovation.id,
+        action: {
+          in: [
+            'INNOVATION_SUBMITTED_FOR_REVIEW',
+            'INNOVATION_STATUS_CHANGED',
+            'INNOVATION_ADMIN_PUBLISHED',
+            'INNOVATION_APPROVAL_UPDATED',
+            'EVALUATION_SUBMITTED',
+          ],
+        },
+      },
+      select: { action: true, createdAt: true, metadata: true },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    });
+
+    return {
+      ...result,
+      statusTracker: buildSubmissionStatusTracker({
+        currentStatus: innovation.reviewStatus,
+        transitions: extractStatusTransitions(events),
+        createdAt: innovation.createdAt,
+        submittedAt: innovation.submittedAt,
+        publishedAt: innovation.publishedAt,
+        latestFeedback: innovation.reviewRemarks,
+      }),
     };
   }
 
@@ -427,6 +480,7 @@ export class InnovationsService {
       action: 'INNOVATION_SUBMITTED_FOR_REVIEW',
       entityType: 'Innovation',
       entityId: id,
+      metadata: { from: innovation.reviewStatus, to: 'UNDER_REVIEW' },
     });
 
     return updated;

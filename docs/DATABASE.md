@@ -121,6 +121,12 @@ you change one, change both.
 `Category` (icon + bilingual name/description/examples, `slug`), `SdgTag` (UN SDG 1–17),
 `Tag` (`THEMATIC`/`TECHNOLOGY`, unique per `[type, nameEn]`), `Region` (self-referential
 `DIVISION`/`DISTRICT` hierarchy via `parentId`), `Ministry` (`code`, bilingual name).
+The idempotent seed creates eight Bangladesh division records and 64 child district records with
+stable `division-*` / `district-*` IDs. No schema migration is required for district-level mapping:
+`Innovation.regionId` already references `Region`, and the repository search filters by that ID.
+Seed records include English and Bangla names for both divisions and districts; rerunning the seed
+updates those localized names without changing region IDs.
+Existing innovations assigned only to a division (or no region) are not inferred into districts.
 
 ### Component 1 — Innovation Submission & Evaluation
 

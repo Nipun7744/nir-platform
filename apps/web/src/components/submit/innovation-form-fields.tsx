@@ -1,13 +1,150 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { ChevronDown } from 'lucide-react';
+import clsx from 'clsx';
 
 const INNOVATION_TYPES = ['PRODUCT', 'PROCESS', 'SERVICE', 'DIGITAL_SOLUTION', 'TECHNOLOGY', 'POLICY_INNOVATION', 'RESEARCH_OUTPUT'];
 const IP_STATUSES = ['NONE', 'PATENTED', 'PATENT_PENDING', 'UNDER_PROCESSING'];
 const FUNDING_SOURCES = ['A2I_INNOVATION_FUND', 'GOVERNMENT', 'DEVELOPMENT_PARTNER', 'PRIVATE_INVESTMENT', 'SELF_FUNDED'];
 
+type CategoryOption = { id: string; nameEn: string; nameBn: string };
+
 function readableLabel(value: string) {
   return value.toLowerCase().split('_').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+}
+
+function SearchableCategorySelect({
+  value,
+  categories,
+  locale,
+  onChange,
+}: {
+  value: string;
+  categories: CategoryOption[];
+  locale: string;
+  onChange: (value: string) => void;
+}) {
+  const t = useTranslations('submitForm');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const selectedLabel = categories.find((category) => category.id === value);
+  const getLabel = (category: CategoryOption) => locale === 'bn' ? category.nameBn : category.nameEn;
+  const filteredCategories = categories.filter((category) =>
+    getLabel(category).toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  const listboxId = 'innovation-category-options';
+
+  const choose = (category: CategoryOption) => {
+    onChange(category.id);
+    setOpen(false);
+    setQuery('');
+    setActiveIndex(-1);
+    inputRef.current?.setCustomValidity('');
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Escape') {
+      setOpen(false);
+      setQuery('');
+      setActiveIndex(-1);
+      return;
+    }
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (!open) {
+        setOpen(true);
+        setQuery('');
+        setActiveIndex(-1);
+      } else if (filteredCategories.length) {
+        setActiveIndex((index) => (index < 0 ? 0 : Math.min(index + 1, filteredCategories.length - 1)));
+      }
+    } else if (event.key === 'ArrowUp' && open && filteredCategories.length) {
+      event.preventDefault();
+      setActiveIndex((index) => (index < 0 ? filteredCategories.length - 1 : Math.max(index - 1, 0)));
+    } else if (event.key === 'Enter' && open && filteredCategories[activeIndex]) {
+      event.preventDefault();
+      choose(filteredCategories[activeIndex]);
+    }
+  };
+
+  return (
+    <div className="relative">
+      <input
+        ref={inputRef}
+        id="innovation-category"
+        type="text"
+        role="combobox"
+        autoComplete="off"
+        required={!value}
+        aria-required="true"
+        aria-autocomplete="list"
+        aria-expanded={open}
+        aria-controls={open ? listboxId : undefined}
+        aria-activedescendant={
+          open && activeIndex >= 0 && filteredCategories[activeIndex] ? `${listboxId}-${activeIndex}` : undefined
+        }
+        value={open ? query : selectedLabel ? getLabel(selectedLabel) : ''}
+        placeholder={t('searchPlaceholder')}
+        onFocus={() => {
+          setOpen(true);
+          setQuery('');
+          setActiveIndex(-1);
+          inputRef.current?.setCustomValidity('');
+        }}
+        onBlur={() => setOpen(false)}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setActiveIndex(-1);
+          event.currentTarget.setCustomValidity(
+            !value && event.currentTarget.value ? t('categoryRequired') : '',
+          );
+        }}
+        onKeyDown={handleKeyDown}
+        className="focus-ring w-full rounded-lg border border-ink-100 bg-white px-3 py-2.5 pr-9 text-sm"
+      />
+      <ChevronDown
+        aria-hidden="true"
+        className={clsx(
+          'pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400 transition-transform',
+          open && 'rotate-180',
+        )}
+      />
+      {open && (
+        <ul
+          id={listboxId}
+          role="listbox"
+          className="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-ink-100 bg-white py-1 shadow-lg"
+        >
+          {filteredCategories.length ? (
+            filteredCategories.map((category, index) => (
+              <li
+                id={`${listboxId}-${index}`}
+                key={category.id}
+                role="option"
+                aria-selected={value === category.id}
+                onPointerMove={() => setActiveIndex(index)}
+                onPointerDown={(event) => event.preventDefault()}
+                onClick={() => choose(category)}
+                className={`cursor-pointer px-3 py-2.5 text-sm ${
+                  index === activeIndex ? 'bg-brand-50 text-brand-800' : 'text-ink-700 hover:bg-ink-50'
+                }`}
+              >
+                {getLabel(category)}
+              </li>
+            ))
+          ) : (
+            <li role="presentation" className="px-3 py-2.5 text-sm text-ink-500">
+              <span role="status">{t('noMatchingCategories')}</span>
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 export type InnovationFormState = {
@@ -65,14 +202,16 @@ export function InnovationFormFields({
   isMinistryFocalPoint,
   cycles,
   profile,
+  searchableCategory = false,
 }: {
   form: InnovationFormState;
   setForm: (updater: (f: InnovationFormState) => InnovationFormState) => void;
-  categories: { id: string; nameEn: string; nameBn: string }[] | undefined;
+  categories: CategoryOption[] | undefined;
   regions: { id: string; nameEn: string; nameBn: string }[] | undefined;
   isMinistryFocalPoint: boolean;
   cycles: { id: string; year: number }[] | undefined;
   profile: any;
+  searchableCategory?: boolean;
 }) {
   const locale = useLocale();
 
@@ -96,13 +235,22 @@ export function InnovationFormFields({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm font-medium text-ink-700">Category *</label>
-          <select required value={form.categoryId} onChange={set('categoryId')} className="focus-ring w-full rounded-lg border border-ink-100 px-3 py-2.5 text-sm">
-            <option value="">Select a category</option>
-            {categories?.map((c) => (
-              <option key={c.id} value={c.id}>{locale === 'bn' ? c.nameBn : c.nameEn}</option>
-            ))}
-          </select>
+          <label htmlFor="innovation-category" className="mb-1 block text-sm font-medium text-ink-700">Category *</label>
+          {searchableCategory ? (
+            <SearchableCategorySelect
+              value={form.categoryId}
+              categories={categories ?? []}
+              locale={locale}
+              onChange={(categoryId) => setForm((f) => ({ ...f, categoryId }))}
+            />
+          ) : (
+            <select id="innovation-category" required value={form.categoryId} onChange={set('categoryId')} className="focus-ring w-full rounded-lg border border-ink-100 px-3 py-2.5 text-sm">
+              <option value="">Select a category</option>
+              {categories?.map((c) => (
+                <option key={c.id} value={c.id}>{locale === 'bn' ? c.nameBn : c.nameEn}</option>
+              ))}
+            </select>
+          )}
         </div>
         <div>
           <label className="mb-1 block text-sm font-medium text-ink-700">Innovation type *</label>

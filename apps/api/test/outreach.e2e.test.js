@@ -165,11 +165,11 @@ before(async () => {
   // u5: only a DRAFT — not a participant.
   u5 = await makeUser(5, {});
 
-  await makeInnovation(u1, 1);
-  await makeInnovation(u1, 2);
-  await makeInnovation(u2, 3);
-  await makeInnovation(u3, 4);
-  await makeInnovation(u4, 5);
+  await makeInnovation(u1, 1, { submittedAt: new Date(Date.now() - 5 * 60_000) });
+  await makeInnovation(u1, 2, { submittedAt: new Date(Date.now() - 60_000) });
+  await makeInnovation(u2, 3, { submittedAt: new Date(Date.now() - 2 * 60_000) });
+  await makeInnovation(u3, 4, { submittedAt: new Date(Date.now() - 4 * 60_000) });
+  await makeInnovation(u4, 5, { submittedAt: new Date(Date.now() - 3 * 60_000) });
   await makeInnovation(u5, 6, { reviewStatus: 'DRAFT', submittedAt: null });
 
   admin = await login(ADMIN_EMAIL);
@@ -228,9 +228,13 @@ describe('participants', () => {
     assert.equal(r.status, 200);
     assert.equal(r.body.totalParticipants, 4);
     assert.equal(r.body.totalSubmissions, 5);
+    assert.deepEqual(r.body.items.map((p) => p.userId), [u1.id, u2.id, u4.id, u3.id], 'latest submission descending across all participants');
     assert.equal(r.body.items.filter((p) => p.userId === u1.id).length, 1);
     assert.equal(r.body.items.find((p) => p.userId === u1.id).submissionCount, 2);
     assert.ok(!r.body.items.some((p) => p.userId === u5.id), 'draft-only user excluded');
+    const paged = await call('GET', `/admin/outreach/challenges/${created.challengeId}/participants?page=1&pageSize=1`, { token: admin });
+    assert.equal(paged.status, 200);
+    assert.equal(paged.body.items[0].userId, u1.id, 'latest participant remains first across pagination');
     const s = await call('GET', `/admin/outreach/challenges/${created.challengeId}/participants?q=${encodeURIComponent('রহিমা')}`, { token: admin });
     assert.deepEqual(s.body.items.map((p) => p.userId), [u2.id]);
   });

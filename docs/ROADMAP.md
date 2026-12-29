@@ -5,6 +5,28 @@
 
 ## Completed
 
+- **Homepage “National Innovation Map” (2026-12-27)** — interactive Bangladesh district map with
+  64 GeoJSON boundaries, live published counts by assigned region, searchable district selection,
+  keyboard/touch interactions, zoom, selected-district details and direct repository filtering.
+  Added the 64 child regions to the idempotent seed with English and Bangla names; no schema
+  migration or new API endpoint was needed. The map cites its CC BY 3.0 IGO boundary source.
+- **Innovator submission status tracker (2026-12-27)** — the dashboard list and submission detail
+  now show the current backend status, completed/current/pending review stages, available dates,
+  required draft/resubmission actions, and the existing latest reviewer remark. Audit-derived stage
+  data is attached only to the owner's responses; reviewer-comment history permissions are unchanged.
+- **Innovation Repository browse redesign (2026-12-27)** — prominent live search, searchable
+  category/stage/type filters, removable active-filter chips with Clear All, localized result
+  count, grid/list toggle, and repository-specific innovation cards with category tags and a
+  visible View Details action. Existing API, pagination and newest-first default are preserved.
+- **Homepage “Explore by Category” cards (2026-12-27)** — category cards show live published-
+  innovation counts and mapped Lucide icons, link directly to the repository's category filter,
+  and show the first eight categories with a “View All Categories” link.
+- **Homepage “Innovation at a Glance” stats (2026-12-27)** — redesigned the existing live metrics as
+  responsive, linked glass-effect cards with Lucide icons and a centered heading/subtitle; count-up
+  animation honors reduced-motion preferences.
+- **Searchable challenge submission dropdowns (2026-12-27)** — challenge `SELECT` fields now let
+  submitters type to filter long option lists (including university lists), with keyboard
+  navigation and English/Bangla UI copy. The chosen value still uses the original English option.
 - **Social link previews — Open Graph + Twitter Card (2026-11-29, session 57)** — every public
   page, in English and Bangla, has a title, description, canonical, hreflang, og:* and
   `twitter:card=summary_large_image`. There are 20 branded 1200x630 share cards (10 sections × 2
@@ -382,6 +404,15 @@ completed work)*
 
 ## Known issues
 
+- **Partner logos depend on live CMS/API availability (2026-12-28)** — the homepage partners strip
+  now has a static fallback for all seeded partner logos, while CMS records remain authoritative
+  whenever `/partners` is reachable. This prevents the section from disappearing during a temporary
+  API outage.
+- **District map counts depend on explicit location assignments (2026-12-27)** — existing
+  innovations assigned to a division or with no region are not inferred into districts; update
+  their `regionId` where verified district data exists. The public reporting endpoint does not
+  provide a district-by-category breakdown, so the map panel currently shows district totals only.
+  Run the idempotent Prisma seed on existing environments to insert the new district lookup rows.
 - **Gaps found by the 2026-12-03 code audit (session 58, docs only — nothing fixed):**
   - Backend features with **no web UI**: evaluator → investor referral (`POST /investors/referrals`,
     `useCreateReferral` unused), mentor matching (`POST /mentors/matches`, `useCreateMentorMatch`
@@ -389,8 +420,8 @@ completed work)*
     agreements, ministry cycle create/validate/annual report, feedback triage (`GET /feedback`),
     content items, media library, notification templates, tag/SDG/region/ministry create, category
     and resource edit.
-  - Submitters never see reviewer remarks (`reviewRemarks` / `ReviewComment` render only on the
-    reviewer pages), so a rejected innovator gets no reason in the app.
+  - Innovators see only the latest `reviewRemarks` in their own submission tracker. The full
+    `ReviewComment` history remains restricted to reviewer roles and is not shown to submitters.
   - Evaluation is not anonymous: `isBlind` exists on `Evaluation`/the DTO but no UI sends it and
     nothing hides identities; evaluators see the submitter profile card.
   - The `/submit` form and most dashboard pages are English-only on `/bn`; the form doesn't collect

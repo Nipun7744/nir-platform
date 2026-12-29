@@ -194,13 +194,13 @@ shares one `@Roles(...)` at the class level with no per-route override.
 | Method | Path | Purpose | Roles |
 |---|---|---|---|
 | POST | `/innovations` | Create draft. Requires an `Innovator` profile, **except** for `PLATFORM_ADMIN`/`SYSTEM_ADMIN` (2026-11-04), who can create one without a profile; no auto "Lead Innovator" team row is added for them (they add the team by name on the manage page) | authenticated |
-| GET | `/innovations/mine` | Caller's own innovations | authenticated |
+| GET | `/innovations/mine` | Caller's own innovations. Each item includes an owner-facing `statusTracker` built from its current `ReviewStatus` and innovation audit transitions; `latestFeedback` is only the existing latest `reviewRemarks` field, not the reviewer-comment history | authenticated |
 | GET | `/innovations/moderation-queue` | Moderation queue | `INSTITUTIONAL_COORDINATOR, PLATFORM_ADMIN` |
 | GET | `/innovations/preliminary-review-queue` | Preliminary review queue (`?reviewStatus=`: any `ReviewStatus`, defaults `UNDER_REVIEW`; the pseudo-status `REVIEWED` — everything this reviewer has already forwarded past `UNDER_REVIEW`; or `REJECTED`, scoped to `rejectedAtStage: PRELIMINARY_REVIEW` for non-admins — see [DATABASE.md](DATABASE.md#component-1--innovation-submission--evaluation)) | `PRELIMINARY_REVIEWER, PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/innovations/authenticity-review-queue` | Authenticity review queue (`?reviewStatus=`: any `ReviewStatus`, defaults `AUTHENTICITY_REVIEW`; the pseudo-status `REVIEWED` — this specific reviewer's own `authenticityReviewedById` shortlists past `AUTHENTICITY_REVIEW`, not just any in their categories; or `REJECTED`, scoped to `rejectedAtStage: AUTHENTICITY_REVIEW` for non-admins) | `AUTHENTICITY_REVIEWER, PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/innovations/admin/repository` | **Admin Repository Management** listing (2026-08-17) — with no `?status=` filter, innovations with `reviewStatus` in `APPROVED`/`PUBLISHED`/`UNPUBLISHED` (`ARCHIVED` is deliberately excluded from this default "active repository" view but selectable explicitly via `?status=ARCHIVED` — the only way to find archived innovations again outside the Moderation page). `RepositoryFilterDto`: `status` (`APPROVED`\|`PUBLISHED`\|`UNPUBLISHED`\|`ARCHIVED`), `categoryId`, `q` (matches `titleEn`/`titleBn`/`innovationCode`), `fromDate`/`toDate` (against `publishedAt`), `page`, `pageSize`. Ordered by `publishedAt desc` with `nulls: 'last'` (so never-published `APPROVED` rows sort to the bottom, not the top). Backs `/dashboard/admin/repository`'s publish/unpublish/archive/featured + media management UI | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/innovations/admin/activity-log` | All `AuditLog` rows with `entityType: 'Innovation'` (`ActivityLogFilterDto`: optional `entityId`, `page`, `pageSize`), newest first, with `actor` joined. Backs the Repository Management page's "Recent activity" panel | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
-| GET | `/innovations/:idOrSlug` | View one (id or slug). Response also carries `submittedByAdmin` (2026-11-04): `{fullName, avatarUrl, designation, institution}` of the creating admin when `createdByAdmin` is true, otherwise `null` — the public "Submitted by" card uses it instead of the team's lead innovator | `@Public()` + `OptionalJwtAuthGuard` |
+| GET | `/innovations/:idOrSlug` | View one (id or slug). An authenticated owner also receives `statusTracker`; other viewers do not. Response carries `submittedByAdmin` (2026-11-04): `{fullName, avatarUrl, designation, institution}` of the creating admin when `createdByAdmin` is true, otherwise `null` — the public "Submitted by" card uses it instead of the team's lead innovator | `@Public()` + `OptionalJwtAuthGuard` |
 | PATCH | `/innovations/:id` | Update — full `UpdateInnovationDto` (real validation via `PartialType`, not the CMS module's bare-`Partial<>` bypass, see the CMS section's validation note above). The owner can only do this while `reviewStatus` is `DRAFT`/`REJECTED` (400 otherwise). A privileged role (`assertOwnerOrAdmin`) can edit **other people's** innovations at any status; since 2026-11-17 `PLATFORM_ADMIN`/`SYSTEM_ADMIN` can also edit **their own** at any status (e.g. published) — before that an admin-owner hit the owner rule. Status is never changed by an edit | authenticated (ownership checked in service) |
 | DELETE | `/innovations/:id` | **New (2026-08-31, R-002) — delete-draft.** Stricter than `PATCH`: only `reviewStatus === 'DRAFT'` is deletable (not `REJECTED` — a rejected submission already has review history worth keeping), for the owner or a privileged role (same `assertOwnerOrAdmin` check as `PATCH`). Hard-deletes the row; every child relation (team, attachments, tags, sdgTags, funding/mentor links) cascades in the schema. Backs the Submitter Dashboard's Delete Draft button (`/dashboard/innovations` list rows and the manage page), gated behind `ConfirmDialog` client-side | authenticated (ownership checked in service) |
 | POST | `/innovations/:id/submit` | Submit draft for review | authenticated |
@@ -429,7 +429,7 @@ participant. Team members without their own submission are not participants. Cod
 |---|---|---|
 | GET | `/admin/outreach/config` | `{ channels: {EMAIL: true, SMS: <bulk SMS configured>}, placeholders: ['name','challenge','irn'], limits, rate, otp: { channels (where the signed-in admin can receive a code), targets (masked), ttlSeconds, resendSeconds } }` |
 | GET | `/admin/outreach/challenges` | All challenges (newest first) with `participantCount` (unique, non-draft) |
-| GET | `/admin/outreach/challenges/:id/participants` | `?q&page&pageSize(≤100)` — search on name/email/mobile/IRN. `{ challenge, total, totalParticipants, totalSubmissions, page, pageSize, totalPages, items: [{userId, fullName, email, phone, irn, locale, isActive, submissionCount, lastSubmittedAt}] }` |
+| GET | `/admin/outreach/challenges/:id/participants` | `?q&page&pageSize(≤100)` — search on name/email/mobile/IRN. Participants are de-duplicated, then sorted by their latest non-draft submission timestamp (`lastSubmittedAt`) descending before search and pagination; multiple submissions do not create multiple participant rows. `{ challenge, total, totalParticipants, totalSubmissions, page, pageSize, totalPages, items: [{userId, fullName, email, phone, irn, locale, isActive, submissionCount, lastSubmittedAt}] }` |
 | GET | `/admin/outreach/challenges/:id/participants/export` | `?lang=en\|bn` (column headings). Streams an **.xlsx** (`Content-Disposition: attachment; filename="nir-participants-<slug>-<YYYY-MM-DD>.xlsx"`, exposed to the browser via CORS `exposedHeaders`). Sheets: *Participants* (one row per user: SL, name, email, mobile as text, IRN, designation, institution, language, email/mobile verified, account status, registered, submission count, NIR codes, titles, latest status, first/last submitted), *Submissions* (one row per innovation, en + bn titles), *Export info*. Dates are real Excel dates in **Bangladesh time**. Audit `CHALLENGE_PARTICIPANTS_EXPORTED`. Throttle 10/min |
 | POST | `/admin/outreach/messages/preview` | `ComposeMessageDto` `{ challengeId, channel: EMAIL\|SMS, subject (EMAIL, ≤200), body (≤10 000; SMS ≤480) }` → `{ totalParticipants, recipientCount, skippedCount, skipped: [{name, address, reason}], overLimit, maxRecipients, sample: {recipientName, locale, subject, body, sms: {encoding, units, segments}}, duplicateOf }`. 400 on unknown `{{placeholder}}`, missing subject, SMS too long / over 8 parts, or SMS not configured. Throttle 30/min |
 | POST | `/admin/outreach/messages/otp` | `{ otpChannel?: EMAIL\|SMS, locale? }` — sends a 6-digit code (`OtpPurpose.BULK_MESSAGE_CONFIRM`) to the **signed-in admin's own** account email / mobile. Same OTP limits as registration. Audit `BULK_MESSAGE_OTP_SENT`. Throttle 5/min |
@@ -468,7 +468,7 @@ participant. Team members without their own submission are not participants. Cod
 | Method | Path | Purpose | Roles |
 |---|---|---|---|
 | GET | `/reporting/public-stats` | Public headline stats | `@Public()` |
-| GET | `/reporting/public-breakdown` | Public breakdown stats | `@Public()` |
+| GET | `/reporting/public-breakdown` | Public category/stage breakdown and published innovation counts grouped by assigned `regionId` | `@Public()` |
 | GET | `/reporting/kpis` | KPI dashboard | `PLATFORM_ADMIN, POLICY_OBSERVER, SYSTEM_ADMIN` |
 | GET | `/reporting/fund-utilization` | Fund utilization report | `PLATFORM_ADMIN, POLICY_OBSERVER, INNOVATION_MANAGER` |
 | GET | `/reporting/service-analytics` | Service usage analytics | `PLATFORM_ADMIN, POLICY_OBSERVER` |
@@ -491,11 +491,22 @@ participant. Team members without their own submission are not participants. Cod
 | GET | `/ministries` | List ministries lookup | `@Public()` |
 | POST | `/ministries` | Create ministry lookup entry | `PLATFORM_ADMIN` |
 
+`GET /regions` returns active region records with `id`, `type`, bilingual names and nullable
+`parentId`; the seed data includes eight divisions and their 64 district children. The homepage
+National Innovation Map merges these records with `GET /reporting/public-breakdown`'s `byRegion`
+counts. Counts represent published innovations assigned directly to each region; division-level
+assignments are not redistributed to districts. District/category cross-tabulations are not
+currently provided.
+
 ### Repository (two controllers)
 
 `RepositoryController` (class-level `@Public()`, base `/repository`): `GET /repository/search`,
 `GET /repository/featured` (`limit`), `GET /repository/related/:innovationId` (`limit`),
 `GET /repository/preview/:slug` (2026-11-29).
+
+`GET /repository/search` accepts `regionId` as an exact region filter (along with `q`, `categoryId`,
+stage/type/funding/organization filters, `sort`, `page` and `pageSize`). The homepage map links to
+this existing filter; the browse page exposes it as a searchable District filter.
 
 `GET /repository/preview/:slug` returns link-preview data for one **published** innovation (by slug
 or id): `slug, innovationCode, titleEn, titleBn, summaryEn, summaryBn, category{nameEn,nameBn},
@@ -541,6 +552,12 @@ email/SMS (currently mocked — see [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md#impo
 ## API changes
 
 Track breaking or notable API changes here as they land (newest first):
+
+- **2026-12-27** — Innovator status tracking is additive on `GET /innovations/mine` and on
+  `GET /innovations/:idOrSlug` only when the authenticated caller owns the innovation. The tracker
+  uses existing status-transition/audit data and includes only the latest `reviewRemarks` already
+  present on the owner’s innovation response; reviewer-comment history and its role guard are
+  unchanged.
 
 - **2026-11-29** — New public `GET /repository/preview/:slug` (link-preview data, no view
   counting). Additive, nothing else changed. The web app also gained a same-origin image route,

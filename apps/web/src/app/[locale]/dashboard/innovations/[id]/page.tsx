@@ -22,6 +22,7 @@ import { StagePill } from '@/components/ui/stage-pill';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { ChallengeResponses } from '@/components/challenge-form/challenge-responses';
 import { AttachmentList, cleanFileName, toAttachmentItems } from '@/components/ui/attachment-list';
+import { SubmissionStatusTracker } from '@/components/dashboard/submission-status-tracker';
 
 const STATUS_STYLES: Record<string, string> = {
   DRAFT: 'bg-ink-50 text-ink-500',
@@ -147,6 +148,12 @@ export default function ManageInnovationPage({ params }: { params: { id: string 
       </div>
       <h1 className="mt-2 font-display text-2xl font-extrabold text-ink-900">{innovation.titleEn}</h1>
       <p className="mt-2 max-w-2xl text-ink-600">{innovation.summaryEn}</p>
+      <div className="mt-6">
+        <SubmissionStatusTracker
+          tracker={innovation.statusTracker}
+          labelForStatus={submitterStatusLabel}
+        />
+      </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div className="min-w-0 space-y-8">

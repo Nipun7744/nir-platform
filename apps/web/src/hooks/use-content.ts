@@ -214,6 +214,7 @@ export interface RegionDto {
   type: string;
   nameEn: string;
   nameBn: string;
+  parentId?: string | null;
 }
 
 export function useRegions() {

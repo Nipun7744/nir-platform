@@ -110,16 +110,29 @@ local `inputCls` constant). Keep this in mind before assuming a `<Button>` exist
 
 | Folder | Contents |
 |---|---|
-| `ui/` | `category-icon.tsx` (name→lucide-react icon map), `stage-pill.tsx` (colored badge for `DevelopmentStage`), `innovation-card.tsx` (repository grid card), `animated-counter.tsx` (count-up via Framer Motion; formats with the site locale, so Bangla pages show Bangla digits — 2026-11-23), `file-upload-button.tsx` (wraps `lib/upload.ts`), `confirm-dialog.tsx` (2026-08-17 — blocking confirm modal for critical/destructive actions; first of its kind in this repo, reuse it rather than adding another `window.confirm`/bespoke modal — originally admin-only contexts, extended 2026-08-31 to the Submitter Dashboard's delete-draft/remove-file flows, so treat it as app-wide, not admin-specific), `pagination.tsx` (2026-08-17 — record-count summary + optional page-size selector + Previous/windowed-page-numbers/Next; first reusable pagination component — `repository-browse.tsx`'s inline flat page-number list predates it and wasn't retrofitted, reuse this one for new paginated admin lists instead of copying that older pattern), `mutation-error.tsx` (2026-11-12 — `<MutationError mutation={m} fallback="…" />` shows the API's error message under an action that failed; use it on every mutation button so a failed action never looks like a dead button — used by the preliminary and authenticity review pages) |
+| `ui/` | `category-icon.tsx` (name→lucide-react icon map), `stage-pill.tsx` (colored badge for `DevelopmentStage`), `innovation-card.tsx` (shared innovation card; default appearance remains unchanged, with opt-in repository grid/list layout and details action), `animated-counter.tsx` (count-up via Framer Motion; formats with the site locale, so Bangla pages show Bangla digits — 2026-11-23), `file-upload-button.tsx` (wraps `lib/upload.ts`), `confirm-dialog.tsx` (2026-08-17 — blocking confirm modal for critical/destructive actions; first of its kind in this repo, reuse it rather than adding another `window.confirm`/bespoke modal — originally admin-only contexts, extended 2026-08-31 to the Submitter Dashboard's delete-draft/remove-file flows, so treat it as app-wide, not admin-specific), `pagination.tsx` (2026-08-17 — record-count summary + optional page-size selector + Previous/windowed-page-numbers/Next; first reusable pagination component — `repository-browse.tsx`'s inline flat page-number list predates it and wasn't retrofitted, reuse this one for new paginated admin lists instead of copying that older pattern), `mutation-error.tsx` (2026-11-12 — `<MutationError mutation={m} fallback="…"/>` shows the API's error message under an action that failed; use it on every mutation button so a failed action never looks like a dead button — used by the preliminary and authenticity review pages) |
 | `auth/` | `auth-card.tsx` (shared centered-card shell for sign-in/register; since 2026-11-16 the titles spell out the full name: "Sign in to National Innovation Repository" / "Create your National Innovation Repository account", `auth.signInTitle`/`registerTitle`), `sso-buttons.tsx` (placeholder buttons, hidden since 2026-11-16 via `SSO_BUTTONS_VISIBLE = false`), `captcha-widget.tsx` (2026-11-12 — `CaptchaWidget` with a `reset()` ref: one component for Turnstile/reCAPTCHA v2/hCaptcha, provider + site key from `useSecurityConfig()`; renders nothing for provider `none`; **always call `reset()` after a submit**, because tokens are single-use. The one deliberate `forwardRef` in the codebase, needed for the imperative reset) |
 | `layout/` | `site-header.tsx`, `site-footer.tsx`, `locale-switcher.tsx` (EN/বাংলা pill toggle), `challenge-popup.tsx` (site-wide "running challenge" modal, see below) |
-| `home/` | `hero.tsx`, `confluence-graphic.tsx` (decorative animated SVG), `stats-strip.tsx`, `quick-links.tsx`, `featured-innovations.tsx`, `category-grid.tsx`, `challenge-banner.tsx`, `news-section.tsx`, `partners-strip.tsx` — landing-page-only, each fetches its own data |
-| `submit/` | `innovation-form-fields.tsx` (2026-08-31, R-002) — the full innovation submission field set, extracted out of `app/[locale]/submit/page.tsx` so `dashboard/innovations/[id]/edit/page.tsx` can reuse it verbatim instead of forking the form; exports `InnovationFormFields`, `InnovationFormState`, `EMPTY_INNOVATION_FORM` |
-| `repository/` | `repository-browse.tsx` (search/filter UI, syncs query params), `innovation-detail.tsx` |
-| `dashboard/` | `dashboard-shell.tsx` — the shared authenticated chrome (see below) |
+| `home/` | `hero.tsx`, `confluence-graphic.tsx` (decorative animated SVG), `stats-strip.tsx` (2026-12-27 — bilingual “Innovation at a Glance” heading, live public stats in linked glass cards with Lucide icons), `quick-links.tsx`, `featured-innovations.tsx`, `category-grid.tsx`, `national-innovation-map.tsx` (interactive GeoJSON district map), `challenge-banner.tsx`, `news-section.tsx`, `partners-strip.tsx` (CMS-backed with a static 13-logo fallback for API outages) — landing-page-only, each fetches its own data |
+| `submit/` | `innovation-form-fields.tsx` (2026-08-31, R-002) — the full innovation submission field set, extracted out of `app/[locale]/submit/page.tsx` so `dashboard/innovations/[id]/edit/page.tsx` can reuse it without forking the form; exports `InnovationFormFields`, `InnovationFormState`, `EMPTY_INNOVATION_FORM`. The create page opts into a responsive Category combobox with localized, case-insensitive partial matching and no-results copy; selection retains the category ID, while edit keeps the native select. |
+| `repository/` | `repository-browse.tsx` (API-backed search, searchable filters, active chips, sorting, grid/list and pagination), `searchable-filter-dropdown.tsx` (keyboard-accessible type-to-filter control), `innovation-detail.tsx` |
+| `dashboard/` | `dashboard-shell.tsx` — the shared authenticated chrome (see below); `submission-status-tracker.tsx` — owner-facing compact progress indicator and detailed status timeline |
 | `challenge-form/` | (2026-11-10) `dynamic-form.tsx` — `DynamicForm` renders any challenge's configured fields (all 11 `FormFieldType`s, accessible labels/`aria-describedby`, inline errors; `preview` disables file upload) + `validateDynamicForm` (client mirror of the API's `validateResponses` — instant feedback only, the server is authoritative); `challenge-responses.tsx` — read-only `ChallengeResponses` panel (renders nothing when `challengeResponses` is null, i.e. for the public); `types.ts` — shared DTO types, type/mapping labels, and `ALLOWED_FILE_EXTENSIONS` (**must match** `apps/api/src/challenges/challenge-rules.ts`) |
 | `admin/` | (2026-11-10) `challenge-form-builder.tsx` — the admin form builder (local edits, HTML5 drag-and-drop **plus** up/down buttons for keyboard users, inline field editor, "Start from recommended fields" template, Preview with "Test validation", single "Save form" → `PUT /challenges/:id/form`, server errors listed verbatim, delete via `ConfirmDialog`) |
 | `reviews/` | `review-comment-timeline.tsx` — shared read-only comment list, reused across preliminary-review/authenticity-review/evaluation pages |
+
+**Homepage stats (2026-12-27).** `StatsStrip` keeps the public API-backed values and presents them
+in a responsive two/three/five-column grid. Cards link to the repository, challenges or statistics
+page; `AnimatedCounter` respects the reduced-motion preference.
+
+**Public repository browse (2026-12-27).** `RepositoryBrowse` keeps using the existing
+`useRepositorySearch` API and pagination. The prominent search updates live; category, development
+stage and innovation type use keyboard-accessible searchable dropdowns. Search and selected filters
+appear as removable chips with a Clear all filters action. Sorting defaults to newest first
+(`publishedAt desc` on the existing API); the result count and grid/list toggle sit above the cards.
+The shared `InnovationCard` opts into its repository-only grid/list presentation here, including a
+category tag, fixed-ratio image, reduced-motion-aware hover treatment and visible View details
+action. Its default presentation remains unchanged for Featured Innovations and related cards.
 
 Two small chip-multi-select implementations exist independently (not extracted into a shared
 component yet — a consolidation candidate): one inline in
@@ -222,13 +235,21 @@ active), written twice.
   open-redirect tricks) and pass it on with `withNext()`. Pages that call `useSearchParams` must
   render inside `<Suspense>` (sign-in/register now wrap an `…Inner` component for this).
 
-- **Homepage "Browse by category" grid (`components/home/category-grid.tsx`) shows only the
-  first 6 categories on mobile, all of them from `sm:` (640px) up** (2026-08-23) — pure CSS via
-  `index < 6 ? 'inline-flex' : 'hidden sm:inline-flex'` on each pill, not a data-fetch change; all
-  categories are still fetched and rendered, the rest are just hidden below `sm:`. The existing
-  "See every category" link is the way to reach the rest on mobile. Category order is whatever
-  `useCategories()` returns (not re-sorted for this), so "top 6" means first 6 in that order, not
-  the 6 with the highest innovation counts — revisit if that distinction ever matters.
+- **Homepage “Explore by Category” cards (`components/home/category-grid.tsx`, 2026-12-27).**
+  Uses `useCategories()`, `usePublicBreakdown()` and the existing `CategoryIcon` map. Shows the
+  first 8 categories in a two/three/four-column responsive grid, with each card linking to
+  `/repository?categoryId=<id>` and showing the published-innovation count. “View All Categories”
+  links to `/repository`. Category order remains the order returned by `useCategories()`; no
+  count-based reordering is applied.
+- **Homepage “National Innovation Map” (`components/home/national-innovation-map.tsx`).**
+  Loads the 64-district GeoJSON boundary asset, joins it to public `Region` records and
+  published `byRegion` counts, and links a selected district to the repository's existing
+  `regionId` filter. Keyboard-focusable SVG districts, searchable district combobox, touch/click
+  selection, density legend, zoom controls and loading/error/empty states are included. Boundary
+  data is from geoBoundaries Bangladesh ADM2 (source: Bangladesh Bureau of Statistics / OCHA ROAP,
+  CC BY 3.0 IGO); retain the visible attribution when reusing the asset. The API reports direct
+  region assignments only and does not provide district/category cross-tabulations. Division and
+  district labels use seeded `nameEn`/`nameBn` values rather than English text in the Bangla locale.
 - **Dashboard shell** (`components/dashboard/dashboard-shell.tsx`): every `/dashboard/*` route is
   wrapped in this via `dashboard/layout.tsx`. It provides: the auth guard (`useRequireAuth()`,
   redirects to `/sign-in` once hydration confirms no token), a fixed `240px` left sidebar
@@ -433,20 +454,15 @@ active), written twice.
   - **Element glows:** Tailwind tokens `shadow-glow` (cards) and `shadow-glow-sm` (chips and CTAs)
     in `tailwind.config.ts`.
     - `hover:shadow-glow` on Quick Links and News cards;
-    - `hover:shadow-glow-sm` on category chips. The chips also **float toward the cursor** on hover
-      (user request): ±3px horizontally and ±2px vertically, depending on where the cursor is
-      over the chip, on top of a 3px lift and `scale(1.03)`.
-      - `onMouseMove` writes per-chip `--mx` / `--my` CSS variables, so each chip moves on its
-        own; `onMouseLeave` resets them.
-      - The transform is a Tailwind arbitrary `hover:[transform:…]`, with a 300ms
-        `cubic-bezier(.22,1,.36,1)` transition both ways.
-      - `motion-reduce:hover:transform-none` turns it off under reduced motion.
-      - `category-grid.tsx`;
+    - `hover:shadow-glow` on the homepage category cards; each is a keyboard-focusable link with
+      a one-pixel lift and highlighted border on hover. The motion/transition is disabled under
+      reduced-motion preferences (`category-grid.tsx`).
     - a resting `shadow-glow-sm` on the primary green CTAs (hero "Explore", banner "Apply");
     - a 5px green halo on the Quick Links icon tile when its card is hovered;
     - a green-tinted shadow plus `ring-white/10` on the challenge-banner image.
-  - `InnovationCard` is shared with `/repository`, so it wasn't changed. Reuse these tokens rather
-    than inventing new glow shadows.
+  - The shared `InnovationCard` keeps its default presentation for homepage/related cards and has
+    an opt-in grid/list presentation for `/repository`. Reuse these tokens rather than inventing
+    new glow shadows.
 - **Challenge details page (`app/[locale]/challenges/[slug]/page.tsx`, redesigned 2026-11-11)** —
   NIR flat palette; header (status/featured/days-left pills, title, organizer) → banner (16:9 on
   mobile, 21:9 from `lg`) → `lg:grid-cols-[minmax(0,1fr)_320px]` two-column body (both children
@@ -472,6 +488,12 @@ active), written twice.
   the green box under "Back to challenge" is the page's `<h1>` and reads "Submission Form – {challenge
   name}" / "জমাদান ফর্ম – {name}" (`challengeSubmit.formTitle`, trophy icon decorative). No organiser
   line. On the success view the same box is a `<p>` because the success message is the `<h1>`.
+- **Searchable challenge dropdowns (2026-12-27).** Dropdown fields (`SELECT`) in the challenge
+  submission form use a type-to-filter combobox, so long option lists such as universities can be
+  searched by typing instead of scrolling a native `<select>`. Visible options are localized, but
+  the selected answer remains the original English option expected by validation and storage.
+  Keyboard support includes Arrow Up/Down, Enter and Escape; search/no-results copy is localized in
+  `messages/{en,bn}.json`.
 - **Admin challenge form — "Challenge details fields" (2026-11-18).**
   `components/admin/challenge-detail-fields-editor.tsx`, shown in Create and Edit challenge. One
   card per field: header (number, label, type chip, section chip, Bangla label chip; ↑/↓, **Set up**,
@@ -535,6 +557,12 @@ active), written twice.
   decision, not an admin). Every other page that shows `reviewStatus` (moderation,
   preliminary/authenticity review queues, evaluations, admin evaluations) is reviewer/admin-facing
   and must keep showing the real internal stage name — don't apply this relabeling there.
+- **Innovator submission tracker (2026-12-27):** `components/dashboard/submission-status-tracker.tsx`
+  is shared by the "My innovations" list and owner detail page. The list uses its compact accessible
+  progress indicator; the detail page uses the full completed/current/pending timeline with dates,
+  draft/resubmission actions and the latest existing `reviewRemarks`. It renders nothing for
+  non-owners, and must not fetch or expose the reviewer-only `ReviewComment` history. Its stage
+  sequence comes from the API's `ALLOWED_TRANSITIONS`; keep dates optional and honor reduced motion.
 - **Who sees Edit on innovations (2026-11-17):** one helper, `lib/innovation-permissions.ts`
   (`canEditInnovation`, `canSubmitForReview`), drives the list, manage and edit pages. Platform/System
   admins can edit at any status (the edit page says "Edit innovation" and notes that published

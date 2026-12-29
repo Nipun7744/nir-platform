@@ -6,6 +6,21 @@
 
 ---
 
+## 2026-12-29 — Preparing latest platform updates on a merge-ready branch
+
+**Done:**
+- Created `feature/latest-platform-updates-2026-12-29` for the latest staged platform changes.
+- Resolved the overlapping session-log additions by preserving both sets of entries.
+- Fixed the challenge form dropdown merge: large option lists use the shared searchable control;
+  short lists remain native selects.
+
+**Verified:** API build and unit tests pass (69/69); web TypeScript check passes; `git diff --check`
+passes.
+
+**Next steps:** Commit and push this branch for review and later merge.
+
+---
+
 ## 2026-12-28 (session 61) — University dropdown: options limit 200 → 500, searchable dropdown for long lists
 
 **Done:**
@@ -61,7 +76,256 @@ dev.challenge.gov.bd runs `0.1.0-dev.1933+9c1af592`. On dev, `/challenges/uichal
 **Next steps:** promote `development` → `uat` → `master` via the team's MRs. Then an admin fixes the University options on
 the live challenge: add the missing universities and sort them A–Z. The dropdown is now searchable,
 but a missing name still can't be found. Not checked: the Bangla page and a phone-sized screen.
+## 2026-12-28 — Ecosystem partner logos
 
+**Done:**
+- Verified the ecosystem partners API is returning 13 active partner records and every seeded
+  `/partners/*` logo asset is available from the web app.
+- Added a static fallback partner list to the homepage strip so CMS/API outages cannot leave the
+  ecosystem partners section empty. CMS entries and optional partner website links remain preferred.
+
+**Files:** `apps/web/src/components/home/partners-strip.tsx`; docs:
+`docs/UI_GUIDELINES.md`, `docs/ROADMAP.md`, `docs/SESSION_LOG.md`.
+
+**Verified:** Live homepage browser check shows all partner logos after the API was restored.
+API partner endpoint responds with 13 records, and the web assets are served successfully.
+
+**Next steps:** Keep the API running in local/deployed environments; CMS partner records can be
+updated from `/dashboard/admin` Partners tab.
+
+---
+
+## 2026-12-28 local — District localization fix
+
+**Done:**
+- Fixed the National Innovation Map and region seed so re-seeding updates actual Bangla names for
+  all eight divisions and 64 districts instead of copying English names into `nameBn`.
+- Added English/Bangla seed mappings and documented the localized region behavior.
+
+**Files:** `apps/api/prisma/seed.ts`; docs: `docs/DATABASE.md`, `docs/UI_GUIDELINES.md`,
+`docs/ROADMAP.md`, `docs/SESSION_LOG.md`.
+
+**Verified:** API build and unit tests; web TypeScript check; district-name coverage and `git diff --check`.
+
+**Next steps:** Run `npm run prisma:seed` in existing environments to apply the Bangla names.
+
+---
+
+## 2026-12-27 17:02 local (session 69) — National Innovation Map
+
+**Done:**
+- Added an interactive homepage map for all 64 Bangladesh districts using geoBoundaries ADM2
+  GeoJSON (CC BY 3.0 IGO, attribution shown on the map), with data-driven density shading,
+  hover/touch and keyboard selection, a searchable district combobox, zoom controls, and a
+  responsive detail panel.
+- Reused the existing public region list, published `byRegion` counts, and repository `regionId`
+  filter; added the 64 child-district records to the idempotent Prisma seed and exposed the
+  existing repository filter in its searchable UI. No schema migration or new API endpoint.
+- Documented that existing division/no-location innovations are not reallocated to districts and
+  district-by-category statistics are not currently available.
+
+**Files:** `apps/api/prisma/seed.ts`,
+`apps/web/public/maps/bangladesh-districts.geojson` (new),
+`apps/web/src/components/home/national-innovation-map.tsx` (new),
+`apps/web/src/app/[locale]/page.tsx`, `apps/web/src/hooks/use-content.ts`,
+`apps/web/src/components/repository/repository-browse.tsx`,
+`apps/web/messages/{en,bn}.json`; docs: `docs/API.md`, `docs/DATABASE.md`,
+`docs/UI_GUIDELINES.md`, `docs/ROADMAP.md`, `docs/SESSION_LOG.md`.
+
+**Verified:** API build and all 69 API unit tests pass; web TypeScript check passes. All 64 seed IDs
+match GeoJSON districts, including Polygon and MultiPolygon geometry; translation/GeoJSON JSON
+parsing and `git diff --check` pass. Browser checks confirmed 64 focusable district shapes,
+keyboard-search selection, tooltip, zoom, the repository filter URL/chip, Bangla copy, and no mobile
+horizontal overflow. Existing local DB has not been reseeded, so it currently has division records
+only; run the idempotent Prisma seed to show division labels and activate district filter options
+there. Category-wise district data remains unavailable from the current API.
+
+**Next steps:** Run `npm run prisma:seed` against existing environments, then populate verified
+district `Innovation.regionId` values as available.
+
+---
+
+## 2026-12-27 (session 68) — Innovator submission status tracker
+
+**Done:**
+- Added an audit-backed workflow tracker to the innovator's dashboard list and submission detail:
+  completed/current/pending stages, available dates, draft/resubmission actions, and the latest
+  existing reviewer remark.
+- Kept the workflow transition map as a single backend source of truth. `GET /innovations/mine`
+  includes tracker data for the caller's own records; `GET /innovations/:idOrSlug` adds it only
+  for the authenticated owner. Reviewer-comment history and role guards are unchanged.
+- Added bilingual accessible timeline/progress UI and focused tests for normal progress, rejection,
+  evaluator decisions, pending dates, and direct admin publication.
+
+**Files:** `apps/api/src/innovations/innovations.service.ts`,
+`apps/api/src/innovations/submission-status-tracker.ts` (new),
+`apps/api/test/submission-status-tracker.test.js` (new), `apps/api/package.json`,
+`apps/web/src/components/dashboard/submission-status-tracker.tsx` (new),
+`apps/web/src/app/[locale]/dashboard/innovations/page.tsx`,
+`apps/web/src/app/[locale]/dashboard/innovations/[id]/page.tsx`,
+`apps/web/messages/{en,bn}.json`; docs: `docs/API.md`, `docs/UI_GUIDELINES.md`,
+`docs/ROADMAP.md`, `docs/SESSION_LOG.md`.
+
+**Verified:** API TypeScript build and web TypeScript check pass; API unit suite passes (69/69,
+including five status-tracker cases); translation/package JSON parsing and `git diff --check` pass.
+The dashboard route redirected to sign-in in the available browser session, so authenticated
+tracker rendering was not browser-verified.
+
+**Next steps:** none.
+
+---
+
+## 2026-12-27 (session 67) — Innovation Repository browse redesign
+
+**Done:**
+- Improved `/repository` with a prominent live search bar, keyboard-accessible searchable
+  category/development-stage/innovation-type filters, removable active-filter chips and a
+  Clear All Filters action.
+- Added a localized result count and accessible grid/list view toggle. Sorting defaults to
+  newest-first; the existing search endpoint, API parameters and pagination remain in use.
+- Added repository-only grid/list presentation to `InnovationCard`: consistent 16:10 images,
+  category tags, clear text hierarchy, reduced-motion-aware hover treatment and a visible
+  View Details action. Other shared-card uses retain their existing presentation.
+
+**Files:** `apps/web/src/components/repository/repository-browse.tsx` (redesigned),
+`apps/web/src/components/repository/searchable-filter-dropdown.tsx` (new),
+`apps/web/src/components/ui/innovation-card.tsx` (opt-in repository layout),
+`apps/web/messages/{en,bn}.json`; docs: `docs/UI_GUIDELINES.md`, `docs/ROADMAP.md`,
+`docs/SESSION_LOG.md`.
+
+**Verified:** Web TypeScript check, translation JSON parsing and `git diff --check` pass. The
+existing API orders default results by `publishedAt desc`; browser checks confirmed live search,
+case-insensitive partial category matching, no-match copy, active-filter chip creation/removal and
+Clear All, result count, grid/list toggling, detail navigation, and layouts at mobile (390px),
+tablet (768px) and desktop (1440px) widths.
+
+**Next steps:** none.
+
+---
+
+## 2026-12-27 (session 66) — Homepage “Explore by Category” cards
+
+**Done:**
+- Replaced the homepage's category chips with responsive, clickable category cards using the
+  existing category icon map and API-backed published-innovation counts.
+- Limited the initial view to eight categories and added a “View All Categories” repository link.
+  Category cards retain the existing `categoryId` filter deep link.
+
+**Files:** `apps/web/src/components/home/category-grid.tsx`,
+`apps/web/messages/{en,bn}.json`; docs: `docs/UI_GUIDELINES.md`, `docs/ROADMAP.md`,
+`docs/SESSION_LOG.md`.
+
+**Verified:** Web TypeScript check, translation JSON parsing, and `git diff --check` pass. Browser
+checks confirmed eight API-backed cards with icons/counts, 4/3/2-column desktop/tablet/mobile
+layouts, hover elevation/border, the “View All Categories” link, and category-filter navigation.
+
+**Next steps:** none.
+
+---
+
+## 2026-12-27 (session 65) — Homepage “Innovation at a Glance” stats
+
+**Done:**
+- Replaced the compact “National Count” strip heading with a centered title/subtitle and five
+  responsive glass-effect statistic cards, keeping the live API data and calculations intact.
+- Added the requested Lucide icons, linked cards to the repository, challenges or statistics pages,
+  and retained viewport-triggered count-up while displaying final values for reduced-motion users.
+
+**Files:** `apps/web/src/components/home/stats-strip.tsx`,
+`apps/web/src/components/ui/animated-counter.tsx`, `apps/web/messages/{en,bn}.json`;
+docs: `docs/UI_GUIDELINES.md`, `docs/ROADMAP.md`, `docs/SESSION_LOG.md`.
+
+**Verified:** Web TypeScript check, translation JSON parsing, and `git diff --check` pass. Browser
+checks confirmed five cards in one desktop row, three columns at tablet width, two at mobile width,
+valid page links, hover elevation/border treatment, and static final counts under reduced motion.
+
+**Next steps:** none.
+
+---
+
+## 2026-12-27 (session 64) — Searchable category on general submission
+
+**Done:**
+- Added a searchable Category combobox to the "Submit an Innovation" page. Typing filters the
+  localized category labels case-insensitively with partial matches; selecting an option keeps its
+  category ID as the submitted value.
+- Added keyboard navigation and a localized no-match message. Required-category validation still
+  requires choosing an option, and the shared edit form keeps its existing native select.
+
+**Files:** `apps/web/src/components/submit/innovation-form-fields.tsx`,
+`apps/web/src/app/[locale]/submit/page.tsx`, `apps/web/messages/{en,bn}.json`;
+docs: `docs/UI_GUIDELINES.md`, `docs/SESSION_LOG.md`.
+
+**Verified:** Web TypeScript check, translation JSON parsing, and `git diff --check` pass. Browser
+check confirmed case-insensitive partial filtering, the no-match message, required selection, and
+mobile input fit.
+
+**Next steps:** none.
+
+---
+
+## 2026-12-27 (session 63) — Searchable university dropdown on challenge submission
+
+**Done:**
+- Replaced native selects for challenge submission `SELECT` fields with a searchable combobox.
+  Applicants can type to filter the option list, choose with the mouse or keyboard (Arrow keys /
+  Enter), and close it with Escape.
+- Search uses the displayed option text (English or Bangla); the selected response remains the
+  original English option, preserving the existing API validation/storage behavior.
+- Added localized search and no-results copy.
+
+**Files:** `apps/web/src/components/challenge-form/dynamic-form.tsx`,
+`apps/web/messages/{en,bn}.json`; docs: `docs/UI_GUIDELINES.md`, `docs/ROADMAP.md`,
+`docs/SESSION_LOG.md`.
+
+**Next steps:** none.
+
+---
+
+## 2026-12-23 (session 62) — Sort Admin Outreach participants by latest submission
+
+**Done:**
+- Updated the Admin Outreach participant list to sort de-duplicated participants by
+  `lastSubmittedAt` descending, using the latest timestamp across all of a participant's
+  submissions.
+- Sorting is applied before search filtering and pagination in
+  `ParticipantsService`, so it represents the entire challenge participant dataset rather than
+  only the current page.
+- Added an E2E assertion covering the descending order and the de-duplicated latest timestamp.
+- Added four local demo challenge submissions to the National Climate Innovation Challenge:
+  Dr. Salma Akter has two submissions (latest 10 minutes ago), while Chattogram DC Office and
+  Tanvir Rahman each have one submission (5 and 30 minutes ago respectively). The verified
+  participant order is Chattogram DC Office, Dr. Salma Akter, Tanvir Rahman.
+- Replaced the demo timestamps with clearly separated calendar dates: Chattogram DC Office =
+  23 Dec 2026, Dr. Salma Akter = 22 Dec 2026 for her latest of two (the older is 20 Dec), and
+  Tanvir Rahman = 21 Dec 2026.
+
+**Files:** `apps/api/src/outreach/participants.service.ts`,
+`apps/api/test/outreach.e2e.test.js`; docs: `docs/API.md`, `docs/SESSION_LOG.md`.
+
+**Verified:** API build passes. Outreach E2E passes 11/11, including descending latest-submission
+order, deduplication, pagination, search and export behavior.
+
+**Next steps:** none required for this sorting change.
+
+---
+
+## 2026-12-14 (session 61) — Run locally on native Node.js and PostgreSQL
+
+**Done:**
+- Provisioned Node.js 26.12.1 and PostgreSQL 16.16 on this machine.
+- Installed workspace dependencies with `npm ci`.
+- Created local-only API and web environment files (`apps/api/.env`, `apps/web/.env.local`);
+  API OTP/mail/SMS delivery is console-mode and CAPTCHA is disabled for local development.
+- Created the `nir` PostgreSQL database on `localhost:5433`, generated the Prisma client, applied
+  all 30 migrations, seeded demo data, and built `@nir/shared` and the API.
+- Started the API on `http://localhost:4000` and the Next.js web app on `http://localhost:3000`.
+- Verified HTTP 200 responses from the web app and the API base route.
+
+**Files:** local-only env files; docs: `docs/SESSION_LOG.md`.
+
+**Next steps:** use the seeded demo accounts for role testing. Demo password:
+`Password123!`.
 ---
 
 ## 2026-12-13 (session 60) — Run locally; details-field options limit 100 → 300; API JSON body limit 2 MB

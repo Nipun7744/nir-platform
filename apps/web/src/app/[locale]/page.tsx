@@ -6,6 +6,7 @@ import { StatsStrip } from '@/components/home/stats-strip';
 import { QuickLinks } from '@/components/home/quick-links';
 import { FeaturedInnovations } from '@/components/home/featured-innovations';
 import { CategoryGrid } from '@/components/home/category-grid';
+import { NationalInnovationMap } from '@/components/home/national-innovation-map';
 import { ChallengeBanner } from '@/components/home/challenge-banner';
 import { NewsSection } from '@/components/home/news-section';
 import { PartnersStrip } from '@/components/home/partners-strip';
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <QuickLinks />
       <FeaturedInnovations />
       <CategoryGrid />
+      <NationalInnovationMap />
       <ChallengeBanner />
       <NewsSection />
       <PartnersStrip />

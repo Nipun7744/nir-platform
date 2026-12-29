@@ -87,6 +87,7 @@ export default function SubmitInnovationPage() {
           isMinistryFocalPoint={isMinistryFocalPoint}
           cycles={cycles}
           profile={profile}
+          searchableCategory
         />
 
         {createInnovation.isError && (
