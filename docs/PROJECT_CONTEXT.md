@@ -333,6 +333,14 @@ since each was an explicit scope call:
   reversible and non-destructive (matches the pre-existing Challenge featured-toggle's lack of
   confirmation). See [API.md](API.md#innovations-innovations), [DATABASE.md](DATABASE.md), and
   [UI_GUIDELINES.md](UI_GUIDELINES.md).
+- **Innovation submission export (added 2026-12-30)** — Submission monitoring
+  (`/dashboard/admin/submissions`) provides
+  Platform/System Admin `.xlsx` and `.csv` exports for all submitted innovations or the current
+  search/category/status/date filters. Exports run on the backend without pagination and exclude
+  drafts unless an explicit `status=DRAFT` filter is supplied. The workbook includes the complete
+  submission, innovator/team, evaluation, attachment, and workflow fields; private attachment links
+  use an admin-role-gated download route. Formula-like user text is sanitized and downloads are
+  audit-logged as `INNOVATION_SUBMISSIONS_EXPORTED`.
 - **Admin "Submit & publish" (added 2026-11-04)** — a Platform/System Admin can add an
   innovation and publish it directly, skipping the review pipeline entirely. Entry point: "Add
   innovation" on `/dashboard/admin/repository` (or "My innovations", now also in the admin

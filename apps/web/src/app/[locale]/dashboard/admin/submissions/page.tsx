@@ -3,13 +3,14 @@
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import clsx from 'clsx';
-import { AlertCircle, Inbox, Search, Trophy } from 'lucide-react';
+import { AlertCircle, Download, Inbox, LoaderCircle, Search, Trophy } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { ReviewStatus, SubmissionChannel } from '@nir/shared';
 import { useAdminChallenges, useSubmissions, type SubmissionFilters } from '@/hooks/use-admin';
 import { useSubmissionSettings, useUpdateSubmissionSettings } from '@/hooks/use-settings';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Pagination } from '@/components/ui/pagination';
+import { apiDownload, toQueryString } from '@/lib/api-client';
 
 const REVIEW_STATUSES = Object.values(ReviewStatus);
 
@@ -107,13 +108,78 @@ function SubmissionsMonitor() {
     return { ...EMPTY_FILTERS, challengeId, channel: challengeId ? SubmissionChannel.CHALLENGE : '' };
   });
   const [search, setSearch] = useState('');
+  const [exportScope, setExportScope] = useState<'all' | 'filtered'>('filtered');
+  const [exporting, setExporting] = useState<'xlsx' | 'csv' | null>(null);
+  const [exportError, setExportError] = useState('');
   const { data, isLoading, isFetching } = useSubmissions(filters);
   const set = (patch: Partial<SubmissionFilters>) => setFilters((f) => ({ ...f, page: 1, ...patch }));
 
+  const exportSubmissions = async (format: 'xlsx' | 'csv') => {
+    setExporting(format);
+    setExportError('');
+    try {
+      const exportFilters = exportScope === 'filtered'
+        ? {
+            q: filters.q,
+            status: filters.reviewStatus,
+            submissionChannel: filters.channel,
+            challengeId: filters.challengeId,
+            fromDate: filters.fromDate,
+            toDate: filters.toDate,
+          }
+        : {};
+      await apiDownload(
+        `/innovations/admin/submissions/export${toQueryString({ ...exportFilters, format, scope: exportScope })}`,
+        `NIR_Innovation_Submissions_${new Date().toISOString().slice(0, 10)}.${format}`,
+      );
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : 'Export failed');
+    } finally {
+      setExporting(null);
+    }
+  };
+
   return (
     <section className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card">
-      <h2 className="font-display text-base font-bold text-ink-900">Submission monitoring</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-base font-bold text-ink-900">Submission monitoring</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="sr-only" htmlFor="submission-export-scope">Export scope</label>
+          <select
+            id="submission-export-scope"
+            value={exportScope}
+            onChange={(e) => setExportScope(e.target.value as 'all' | 'filtered')}
+            className="focus-ring rounded-full border border-ink-200 px-3 py-2 text-sm font-semibold text-ink-700"
+          >
+            <option value="filtered">Filtered submissions</option>
+            <option value="all">All submissions</option>
+          </select>
+          <button
+            type="button"
+            disabled={Boolean(exporting)}
+            onClick={() => exportSubmissions('xlsx')}
+            className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-brand-600 px-3.5 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-60"
+          >
+            {exporting === 'xlsx' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+            Export XLSX
+          </button>
+          <button
+            type="button"
+            disabled={Boolean(exporting)}
+            onClick={() => exportSubmissions('csv')}
+            className="focus-ring inline-flex items-center gap-1.5 rounded-full border border-ink-200 px-3.5 py-2 text-sm font-semibold text-ink-700 hover:border-brand-300 disabled:opacity-60"
+          >
+            {exporting === 'csv' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+            Export CSV
+          </button>
+        </div>
+      </div>
       <p className="mt-1 text-sm text-ink-600">All submitted innovations across both channels. Open one to follow it through the review workflow.</p>
+      {exportError && (
+        <p className="mt-3 flex items-center gap-1.5 text-sm font-medium text-red-600">
+          <AlertCircle className="h-4 w-4" /> {exportError}
+        </p>
+      )}
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <form

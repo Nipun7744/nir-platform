@@ -6,6 +6,54 @@
 
 ---
 
+## 2026-12-30 — Recovered local web server from stale Next.js cache
+
+**Issue:**
+- The browser showed `Server Error: Cannot find module './4522.js'` after a production web build
+  overwrote the dev server's `.next` cache.
+
+**Fixed:**
+- Stopped the dev web process, removed the targeted `apps/web/.next` cache directory, and restarted
+  `npm run dev:web`.
+- Verified `http://localhost:3000/submit` returns `200 OK`; the submit form renders normally.
+- Verified `http://localhost:4000/api/v1/settings/submission` returns `200 OK`.
+
+**Local processes:**
+- Web: Next.js dev server on port `3000`
+- API: NestJS server on port `4000`
+
+---
+
+## 2026-12-30 — Innovation submission Excel/CSV export
+
+**Done:**
+- Added Platform/System Admin `.xlsx` and `.csv` exports for innovation submissions in Repository
+  Management, with all-submission and filtered scopes and backend-applied filters.
+- Added the complete submission, innovator/team, attachments, evaluation, approval, publication,
+  challenge, and workflow columns, Excel formatting, Bangladesh-time dates, text-preserved phones,
+  CSV formula-injection sanitization, and role-gated attachment download URLs.
+- Added `INNOVATION_SUBMISSIONS_EXPORTED` audit logging and a 10/minute export throttle.
+
+**Files touched:**
+- `apps/api/src/innovations/submission-export.service.ts`
+- `apps/api/src/innovations/dto/export-submissions.dto.ts`
+- `apps/api/src/innovations/innovations.controller.ts`
+- `apps/api/src/innovations/innovations.module.ts`
+- `apps/api/test/submission-export.test.js`
+- `apps/api/package.json`
+- `apps/web/src/app/[locale]/dashboard/admin/repository/page.tsx`
+- `docs/API.md`, `docs/PROJECT_CONTEXT.md`, `docs/ROADMAP.md`, `docs/ROLES.md`, `docs/SESSION_LOG.md`
+
+**Verified:** API and web builds pass. Next step: run the API unit suite and test both downloads
+while logged in as Platform/System Admin.
+
+**Follow-up correction:** Moved both export controls from Repository Management into the
+Submission monitoring section of `/dashboard/admin/submissions`, matching the requested feature
+location. Filtered export now carries submission page search, channel, challenge, review status,
+and submitted date filters.
+
+---
+
 ## 2026-12-29 — Preparing latest platform updates on a merge-ready branch
 
 **Done:**

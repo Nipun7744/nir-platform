@@ -7,8 +7,12 @@ import {
   Patch,
   Post,
   Query,
+  StreamableFile,
   UseGuards,
+  NotFoundException,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
+import { Ip } from '@nestjs/common';
 import { Role } from '@prisma/client';
 import { InnovationsService } from './innovations.service';
 import { CreateInnovationDto } from './dto/create-innovation.dto';
@@ -27,10 +31,19 @@ import { Public } from '../common/decorators/public.decorator';
 import { OptionalJwtAuthGuard } from '../common/guards/optional-jwt-auth.guard';
 import { Roles } from '../common/decorators/roles.decorator';
 import { RolesGuard } from '../common/guards/roles.guard';
+import { ExportSubmissionsDto } from './dto/export-submissions.dto';
+import { SubmissionExportService } from './submission-export.service';
+import { AuditLogService } from '../common/services/audit-log.service';
+import { PrismaService } from '../prisma/prisma.service';
 
 @Controller('innovations')
 export class InnovationsController {
-  constructor(private readonly innovationsService: InnovationsService) {}
+  constructor(
+    private readonly innovationsService: InnovationsService,
+    private readonly submissionExport: SubmissionExportService,
+    private readonly auditLog: AuditLogService,
+    private readonly prisma: PrismaService,
+  ) {}
 
   @Post()
   create(@Body() dto: CreateInnovationDto, @CurrentUser() user: AuthenticatedUser) {
@@ -83,6 +96,55 @@ export class InnovationsController {
   @Roles(Role.PLATFORM_ADMIN, Role.SYSTEM_ADMIN)
   listActivityLogAll(@Query() filters: ActivityLogFilterDto) {
     return this.innovationsService.listActivityLog(filters);
+  }
+
+  /** Download every matching submitted innovation, with no pagination applied. */
+  @Get('admin/submissions/export')
+  @UseGuards(RolesGuard)
+  @Roles(Role.PLATFORM_ADMIN, Role.SYSTEM_ADMIN)
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  async exportSubmissions(
+    @Query() filters: ExportSubmissionsDto,
+    @CurrentUser() user: AuthenticatedUser,
+    @Ip() ip: string,
+  ) {
+    const admin = await this.prisma.user.findUniqueOrThrow({
+      where: { id: user.id },
+      select: { fullName: true, email: true },
+    });
+    const file = await this.submissionExport.export(
+      filters,
+      `${admin.fullName} <${admin.email}>`,
+    );
+    await this.auditLog.record({
+      actorId: user.id,
+      action: 'INNOVATION_SUBMISSIONS_EXPORTED',
+      entityType: 'Innovation',
+      metadata: {
+        submissions: file.submissionCount,
+        format: filters.format ?? 'xlsx',
+        scope: filters.scope ?? 'filtered',
+        filters,
+      },
+      ipAddress: ip,
+    });
+    return new StreamableFile(file.buffer, {
+      type: (filters.format ?? 'xlsx') === 'csv'
+        ? 'text/csv; charset=utf-8'
+        : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      disposition: `attachment; filename="${file.filename}"`,
+      length: file.buffer.length,
+    });
+  }
+
+  /** Authenticated, role-gated download for private supporting documents. */
+  @Get('admin/attachments/:attachmentId/download')
+  @UseGuards(RolesGuard)
+  @Roles(Role.PLATFORM_ADMIN, Role.SYSTEM_ADMIN)
+  async downloadAttachment(@Param('attachmentId') attachmentId: string) {
+    const file = await this.submissionExport.getDownloadStream(attachmentId);
+    if (!file) throw new NotFoundException('Attachment not found');
+    return file;
   }
 
   @Public()

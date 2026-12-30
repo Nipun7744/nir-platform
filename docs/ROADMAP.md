@@ -45,6 +45,11 @@
   inline validation shared with the API. The five fixed sections
   became fields (content migrated). Public page groups fields by section. Tests:
   `challenge-detail-fields.test.js` (8 unit), `challenge-detail-fields.e2e.test.js` (6).
+- **Admin innovation submission export (2026-12-30)** — `/dashboard/admin/submissions` provides
+  Platform/System Admin `.xlsx` and `.csv` downloads for all or filtered/non-draft submissions.
+  The backend export includes submission, innovator/team, attachments, evaluation, and workflow
+  fields; Excel formatting includes frozen/filterable headers and text/phone safeguards; private
+  attachments use role-gated downloads and exports are audit-logged.
 - **Admin participant export + bulk email/SMS (2026-11-18, session 52)** — `/dashboard/admin/outreach`:
   per-challenge participant list (de-duplicated), .xlsx export (en/bn headings, Bangla data,
   Bangladesh-time dates), bulk email/SMS with placeholders, recipient review, admin OTP
