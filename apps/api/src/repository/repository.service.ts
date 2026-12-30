@@ -17,6 +17,7 @@ const CARD_SELECT = {
   viewCount: true,
   publishedAt: true,
   category: { select: { id: true, slug: true, nameEn: true, nameBn: true, icon: true } },
+  university: { select: { id: true, nameEn: true, type: true } },
   region: { select: { id: true, nameEn: true, nameBn: true } },
   organization: { select: { id: true, name: true, type: true, logoUrl: true } },
   attachments: { where: { kind: 'PHOTO' as const }, take: 1 },
@@ -37,6 +38,7 @@ export class RepositoryService {
       ...(dto.innovationType ? { innovationType: dto.innovationType } : {}),
       ...(dto.fundingSource ? { fundingSource: dto.fundingSource } : {}),
       ...(dto.regionId ? { regionId: dto.regionId } : {}),
+      ...(dto.universityId ? { universityId: dto.universityId } : {}),
       ...(dto.organizationType ? { organization: { type: dto.organizationType } } : {}),
       ...(dto.sdgTagId ? { sdgTags: { some: { sdgTagId: dto.sdgTagId } } } : {}),
       ...(dto.tagId ? { tags: { some: { tagId: dto.tagId } } } : {}),
@@ -47,6 +49,7 @@ export class RepositoryService {
               { titleBn: { contains: dto.q, mode: 'insensitive' } },
               { summaryEn: { contains: dto.q, mode: 'insensitive' } },
               { problemStatement: { contains: dto.q, mode: 'insensitive' } },
+              { university: { nameEn: { contains: dto.q, mode: 'insensitive' } } },
             ],
           }
         : {}),

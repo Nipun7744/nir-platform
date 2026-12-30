@@ -193,17 +193,17 @@ shares one `@Roles(...)` at the class level with no per-route override.
 
 | Method | Path | Purpose | Roles |
 |---|---|---|---|
-| POST | `/innovations` | Create draft. Requires an `Innovator` profile, **except** for `PLATFORM_ADMIN`/`SYSTEM_ADMIN` (2026-11-04), who can create one without a profile; no auto "Lead Innovator" team row is added for them (they add the team by name on the manage page) | authenticated |
+| POST | `/innovations` | Create draft. Requires an `Innovator` profile, **except** for `PLATFORM_ADMIN`/`SYSTEM_ADMIN` (2026-11-04), who can create one without a profile; no auto "Lead Innovator" team row is added for them (they add the team by name on the manage page). Optional `universityId` selects a UGC master-list record; `universityNotApplicable` stores an explicit no-affiliation choice (the two cannot be selected together) | authenticated |
 | GET | `/innovations/mine` | Caller's own innovations. Each item includes an owner-facing `statusTracker` built from its current `ReviewStatus` and innovation audit transitions; `latestFeedback` is only the existing latest `reviewRemarks` field, not the reviewer-comment history | authenticated |
 | GET | `/innovations/moderation-queue` | Moderation queue | `INSTITUTIONAL_COORDINATOR, PLATFORM_ADMIN` |
 | GET | `/innovations/preliminary-review-queue` | Preliminary review queue (`?reviewStatus=`: any `ReviewStatus`, defaults `UNDER_REVIEW`; the pseudo-status `REVIEWED` — everything this reviewer has already forwarded past `UNDER_REVIEW`; or `REJECTED`, scoped to `rejectedAtStage: PRELIMINARY_REVIEW` for non-admins — see [DATABASE.md](DATABASE.md#component-1--innovation-submission--evaluation)) | `PRELIMINARY_REVIEWER, PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/innovations/authenticity-review-queue` | Authenticity review queue (`?reviewStatus=`: any `ReviewStatus`, defaults `AUTHENTICITY_REVIEW`; the pseudo-status `REVIEWED` — this specific reviewer's own `authenticityReviewedById` shortlists past `AUTHENTICITY_REVIEW`, not just any in their categories; or `REJECTED`, scoped to `rejectedAtStage: AUTHENTICITY_REVIEW` for non-admins) | `AUTHENTICITY_REVIEWER, PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/innovations/admin/repository` | **Admin Repository Management** listing (2026-08-17) — with no `?status=` filter, innovations with `reviewStatus` in `APPROVED`/`PUBLISHED`/`UNPUBLISHED` (`ARCHIVED` is deliberately excluded from this default "active repository" view but selectable explicitly via `?status=ARCHIVED` — the only way to find archived innovations again outside the Moderation page). `RepositoryFilterDto`: `status` (`APPROVED`\|`PUBLISHED`\|`UNPUBLISHED`\|`ARCHIVED`), `categoryId`, `q` (matches `titleEn`/`titleBn`/`innovationCode`), `fromDate`/`toDate` (against `publishedAt`), `page`, `pageSize`. Ordered by `publishedAt desc` with `nulls: 'last'` (so never-published `APPROVED` rows sort to the bottom, not the top). Backs `/dashboard/admin/repository`'s publish/unpublish/archive/featured + media management UI | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/innovations/admin/activity-log` | All `AuditLog` rows with `entityType: 'Innovation'` (`ActivityLogFilterDto`: optional `entityId`, `page`, `pageSize`), newest first, with `actor` joined. Backs the Repository Management page's "Recent activity" panel | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
-| GET | `/innovations/admin/submissions/export` | **Innovation submission export** (2026-12-30), launched from `/dashboard/admin/submissions`'s Submission monitoring section. Downloads matching non-draft submissions as `.xlsx` or `.csv`; `format=xlsx\|csv`, `scope=all\|filtered`, and filters `status`, `submissionChannel`, `challengeId`, `categoryId`, `regionId`, `ipStatus`, `innovationType`, `trl`, `evaluationStatus`, `fromDate`, `toDate`, `recognitionNeeded`, `mentorshipNeeded`, `fundingNeeded`, `q`. Backend applies filters with no pagination. Excel has one data row per submission, formatted headers, frozen/filterable first row, wrapped text, Bangladesh-time dates, text-preserved phones, human-readable enums/booleans, and role-gated attachment download links. CSV preserves Bangla/English and sanitizes formula-like content. Every download is audit-logged as `INNOVATION_SUBMISSIONS_EXPORTED` with count, format, scope, and filters; throttle 10/min | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
+| GET | `/innovations/admin/submissions/export` | **Innovation submission export** (2026-12-30), launched from `/dashboard/admin/submissions`'s Submission monitoring section. Downloads matching non-draft submissions as `.xlsx` or `.csv`; `format=xlsx\|csv`, `scope=all\|filtered`, and filters `status`, `submissionChannel`, `challengeId`, `categoryId`, `regionId`, `ipStatus`, `innovationType`, `trl`, `evaluationStatus`, `fromDate`, `toDate`, `recognitionNeeded`, `mentorshipNeeded`, `fundingNeeded`, `q`. Backend applies filters with no pagination. Excel has one data row per submission, formatted headers, frozen/filterable first row, wrapped text, Bangladesh-time dates, text-preserved phones, human-readable enums/booleans, and role-gated attachment download links. CSV preserves Bangla/English and sanitizes formula-like content. Includes the selected university name and public/private type when available. Every download is audit-logged as `INNOVATION_SUBMISSIONS_EXPORTED` with count, format, scope, and filters; throttle 10/min | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/innovations/admin/attachments/:attachmentId/download` | Authenticated role-gated download of an uploaded innovation attachment. Used by export links instead of exposing direct unrestricted `/uploads/...` URLs | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
 | GET | `/innovations/:idOrSlug` | View one (id or slug). An authenticated owner also receives `statusTracker`; other viewers do not. Response carries `submittedByAdmin` (2026-11-04): `{fullName, avatarUrl, designation, institution}` of the creating admin when `createdByAdmin` is true, otherwise `null` — the public "Submitted by" card uses it instead of the team's lead innovator | `@Public()` + `OptionalJwtAuthGuard` |
-| PATCH | `/innovations/:id` | Update — full `UpdateInnovationDto` (real validation via `PartialType`, not the CMS module's bare-`Partial<>` bypass, see the CMS section's validation note above). The owner can only do this while `reviewStatus` is `DRAFT`/`REJECTED` (400 otherwise). A privileged role (`assertOwnerOrAdmin`) can edit **other people's** innovations at any status; since 2026-11-17 `PLATFORM_ADMIN`/`SYSTEM_ADMIN` can also edit **their own** at any status (e.g. published) — before that an admin-owner hit the owner rule. Status is never changed by an edit | authenticated (ownership checked in service) |
+| PATCH | `/innovations/:id` | Update — full `UpdateInnovationDto` (real validation via `PartialType`, not the CMS module's bare-`Partial<>` bypass, see the CMS section's validation note above). The owner can only do this while `reviewStatus` is `DRAFT`/`REJECTED` (400 otherwise). A privileged role (`assertOwnerOrAdmin`) can edit **other people's** innovations at any status; since 2026-11-17 `PLATFORM_ADMIN`/`SYSTEM_ADMIN` can also edit **their own** at any status (e.g. published) — before that an admin-owner hit the owner rule. Optional `universityId` and `universityNotApplicable` retain the selected affiliation when a draft is edited; status is never changed by an edit | authenticated (ownership checked in service) |
 | DELETE | `/innovations/:id` | **New (2026-08-31, R-002) — delete-draft.** Stricter than `PATCH`: only `reviewStatus === 'DRAFT'` is deletable (not `REJECTED` — a rejected submission already has review history worth keeping), for the owner or a privileged role (same `assertOwnerOrAdmin` check as `PATCH`). Hard-deletes the row; every child relation (team, attachments, tags, sdgTags, funding/mentor links) cascades in the schema. Backs the Submitter Dashboard's Delete Draft button (`/dashboard/innovations` list rows and the manage page), gated behind `ConfirmDialog` client-side | authenticated (ownership checked in service) |
 | POST | `/innovations/:id/submit` | Submit draft for review | authenticated |
 | POST | `/innovations/:id/publish` | **New (2026-11-04) — Admin "Submit & publish".** Moves the caller's **own** `DRAFT` straight to `PUBLISHED` (sets `submittedAt` + `publishedAt`), bypassing the review pipeline and `ALLOWED_TRANSITIONS` (which still has no `DRAFT -> PUBLISHED` edge). 403 if the caller didn't create it (an admin can never publish an innovator's unsubmitted draft), 400 if not `DRAFT`. Writes `INNOVATION_ADMIN_PUBLISHED` with `{from: 'DRAFT', to: 'PUBLISHED'}` | `PLATFORM_ADMIN, SYSTEM_ADMIN` |
@@ -474,6 +474,7 @@ participant. Team members without their own submission are not participants. Cod
 | GET | `/reporting/kpis` | KPI dashboard | `PLATFORM_ADMIN, POLICY_OBSERVER, SYSTEM_ADMIN` |
 | GET | `/reporting/fund-utilization` | Fund utilization report | `PLATFORM_ADMIN, POLICY_OBSERVER, INNOVATION_MANAGER` |
 | GET | `/reporting/service-analytics` | Service usage analytics | `PLATFORM_ADMIN, POLICY_OBSERVER` |
+| GET | `/reporting/university-statistics` | Counts non-draft innovations grouped by the selected UGC university, plus explicit no-affiliation and unspecified counts | `PLATFORM_ADMIN, POLICY_OBSERVER, SYSTEM_ADMIN` |
 | GET | `/reporting/export/innovations.csv` | CSV export (streamed via `Response`, `ministryId`/`categoryId` filters) | `PLATFORM_ADMIN, POLICY_OBSERVER, INNOVATION_MANAGER` |
 
 ### Reference Data (two controllers)
@@ -490,6 +491,7 @@ participant. Team members without their own submission are not participants. Cod
 | POST | `/sdg-tags` | Create SDG tag | `PLATFORM_ADMIN` |
 | GET | `/regions` | List regions | `@Public()` |
 | POST | `/regions` | Create region | `PLATFORM_ADMIN` |
+| GET | `/universities` | List active public/private UGC master records in alphabetical type groups, including aliases and published UGC notice metadata | `@Public()` |
 | GET | `/ministries` | List ministries lookup | `@Public()` |
 | POST | `/ministries` | Create ministry lookup entry | `PLATFORM_ADMIN` |
 
@@ -500,14 +502,21 @@ counts. Counts represent published innovations assigned directly to each region;
 assignments are not redistributed to districts. District/category cross-tabulations are not
 currently provided.
 
+`GET /universities` returns the active, alphabetized UGC master list with internal `id`, source
+`ugcId`, type, English/Bangla names, search aliases, official marker, and source notice metadata.
+The checked-in snapshot was refreshed from UGC on 2026-12-30 (61 public and 116 private entries);
+all entries on both UGC lists are retained, including institutions with notices.
+
 ### Repository (two controllers)
 
 `RepositoryController` (class-level `@Public()`, base `/repository`): `GET /repository/search`,
 `GET /repository/featured` (`limit`), `GET /repository/related/:innovationId` (`limit`),
 `GET /repository/preview/:slug` (2026-11-29).
 
-`GET /repository/search` accepts `regionId` as an exact region filter (along with `q`, `categoryId`,
-stage/type/funding/organization filters, `sort`, `page` and `pageSize`). The homepage map links to
+`GET /repository/search` accepts `regionId` and `universityId` as exact filters (along with `q`,
+`categoryId`, stage/type/funding/organization filters, `sort`, `page` and `pageSize`). The university
+filter and university-name keyword search apply to `PUBLISHED` records only; drafts and private
+submissions remain excluded by the existing repository status guard. The homepage map links to
 this existing filter; the browse page exposes it as a searchable District filter.
 
 `GET /repository/preview/:slug` returns link-preview data for one **published** innovation (by slug

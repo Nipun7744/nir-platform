@@ -82,6 +82,11 @@ enum OrganizationType {
   INDIVIDUAL
 }
 
+enum UniversityType {
+  PUBLIC
+  PRIVATE
+}
+
 enum FundingSource {
   A2I_INNOVATION_FUND
   GOVERNMENT
@@ -478,6 +483,25 @@ model Region {
   @@index([parentId])
 }
 
+model University {
+  id              String         @id @default(cuid())
+  ugcId           Int            @unique
+  slug            String         @unique
+  nameEn          String
+  nameBn          String?
+  type            UniversityType
+  aliases         String[]       @default([])
+  website         String?
+  marker          String?
+  notices         Json           @default("[]")
+  sourceUpdatedAt DateTime?
+  isActive        Boolean        @default(true)
+
+  innovations Innovation[]
+
+  @@index([type, nameEn])
+}
+
 model Ministry {
   id       String  @id @default(cuid())
   code     String  @unique
@@ -561,21 +585,24 @@ model Innovation {
   fundApprovalComment        String?
   approvalLetterUrl          String?
 
-  categoryId     String
-  category       Category      @relation(fields: [categoryId], references: [id])
-  regionId       String?
-  region         Region?       @relation(fields: [regionId], references: [id])
-  organizationId String?
-  organization   Organization? @relation(fields: [organizationId], references: [id])
-  submittedById  String
+  categoryId              String
+  category                Category      @relation(fields: [categoryId], references: [id])
+  universityId            String?
+  university              University?   @relation(fields: [universityId], references: [id])
+  universityNotApplicable Boolean       @default(false)
+  regionId                String?
+  region                  Region?       @relation(fields: [regionId], references: [id])
+  organizationId          String?
+  organization            Organization? @relation(fields: [organizationId], references: [id])
+  submittedById           String
   // True only for innovations a Platform/System Admin created through the admin "Submit & publish"
   // flow (InnovationsService.create) — the public "Submitted by" card then credits the admin
   // instead of the team's lead innovator. Deliberately a flag rather than "submitter has an admin
   // role": bulk-imported innovations also have the admin as submittedById but must keep crediting
   // their real innovator.
-  createdByAdmin Boolean       @default(false)
-  latitude       Float?
-  longitude      Float?
+  createdByAdmin          Boolean       @default(false)
+  latitude                Float?
+  longitude               Float?
 
   ministryId      String?
   ministry        Ministry?                @relation(fields: [ministryId], references: [id])
@@ -636,6 +663,7 @@ model Innovation {
   @@index([reviewStatus])
   @@index([developmentStage])
   @@index([regionId])
+  @@index([universityId])
   @@index([ministryId])
   @@index([slug])
   @@index([challengeId])

@@ -1,9 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
-import { MapPin, Users, Award as AwardIcon, ArrowLeft, User as UserIcon, ShieldCheck } from 'lucide-react';
+import { MapPin, Users, Award as AwardIcon, ArrowLeft, User as UserIcon, ShieldCheck, GraduationCap } from 'lucide-react';
 import { useInnovation, useRelatedInnovations } from '@/hooks/use-repository-search';
 import { useReviewComments } from '@/hooks/use-innovations';
 import { useEvaluationsForInnovation } from '@/hooks/use-evaluations';
@@ -101,6 +101,7 @@ function AdminFeedbackPanel({ innovationId }: { innovationId: string }) {
 
 export function InnovationDetail({ slug }: { slug: string }) {
   const locale = useLocale();
+  const t = useTranslations('repositoryBrowse');
   const router = useRouter();
   const currentUser = useAuthStore((s) => s.user);
   const { data: innovation, isLoading } = useInnovation(slug) as { data: any; isLoading: boolean };
@@ -161,6 +162,18 @@ export function InnovationDetail({ slug }: { slug: string }) {
             {innovation.organization && (
               <span className="flex items-center gap-1.5">
                 <Users className="h-4 w-4 text-brand-600" /> {innovation.organization.name}
+              </span>
+            )}
+            {innovation.university && (
+              <span className="flex items-center gap-1.5">
+                <GraduationCap className="h-4 w-4 text-brand-600" />
+                {locale === 'bn' && innovation.university.nameBn ? innovation.university.nameBn : innovation.university.nameEn}
+                {' '}({t(innovation.university.type === 'PUBLIC' ? 'publicUniversity' : 'privateUniversity')})
+              </span>
+            )}
+            {innovation.universityNotApplicable && (
+              <span className="flex items-center gap-1.5">
+                <GraduationCap className="h-4 w-4 text-brand-600" /> {t('noUniversityAffiliation')}
               </span>
             )}
             {innovation.region && (

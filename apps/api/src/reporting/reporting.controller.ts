@@ -41,6 +41,12 @@ export class ReportingController {
     return this.reportingService.serviceAnalytics();
   }
 
+  @Get('university-statistics')
+  @Roles(Role.PLATFORM_ADMIN, Role.POLICY_OBSERVER, Role.SYSTEM_ADMIN)
+  universityStatistics() {
+    return this.reportingService.universityStatistics();
+  }
+
   @Get('export/innovations.csv')
   @Roles(Role.PLATFORM_ADMIN, Role.POLICY_OBSERVER, Role.INNOVATION_MANAGER)
   async exportCsv(

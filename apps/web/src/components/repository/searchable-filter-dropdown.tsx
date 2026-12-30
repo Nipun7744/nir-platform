@@ -7,6 +7,7 @@ import clsx from 'clsx';
 export interface SearchableFilterOption {
   value: string;
   label: string;
+  searchText?: string;
 }
 
 interface SearchableFilterDropdownProps {
@@ -36,7 +37,7 @@ export function SearchableFilterDropdown({
   const selectedLabel = options.find((option) => option.value === value)?.label ?? '';
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const filteredOptions = options.filter((option) =>
-    option.label.toLocaleLowerCase().includes(normalizedQuery),
+    `${option.label} ${option.searchText ?? ''}`.toLocaleLowerCase().includes(normalizedQuery),
   );
 
   const selectOption = (option: SearchableFilterOption) => {

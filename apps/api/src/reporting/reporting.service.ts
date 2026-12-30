@@ -160,6 +160,41 @@ export class ReportingService {
     };
   }
 
+  /** Administrative university-level counts exclude unsubmitted drafts. */
+  async universityStatistics() {
+    const submittedWhere = { reviewStatus: { not: 'DRAFT' as const } };
+    const [counts, notApplicableCount, noUniversityCount] = await Promise.all([
+      this.prisma.innovation.groupBy({
+        by: ['universityId'],
+        where: { ...submittedWhere, universityId: { not: null } },
+        _count: { _all: true },
+      }),
+      this.prisma.innovation.count({
+        where: { ...submittedWhere, universityNotApplicable: true },
+      }),
+      this.prisma.innovation.count({
+        where: { ...submittedWhere, universityId: null, universityNotApplicable: false },
+      }),
+    ]);
+    const universities = await this.prisma.university.findMany({
+      where: { id: { in: counts.map((item) => item.universityId).filter((id): id is string => id !== null) } },
+      select: { id: true, nameEn: true, type: true },
+    });
+
+    return {
+      byUniversity: counts
+        .map((item) => ({
+          universityId: item.universityId,
+          nameEn: universities.find((university) => university.id === item.universityId)?.nameEn ?? 'Unknown',
+          type: universities.find((university) => university.id === item.universityId)?.type ?? null,
+          count: item._count._all,
+        }))
+        .sort((left, right) => right.count - left.count || left.nameEn.localeCompare(right.nameEn)),
+      notApplicableCount,
+      noUniversityCount,
+    };
+  }
+
   /** SRS FR-C5.M1.04 — on-demand custom report as CSV. */
   async exportInnovationsCsv(filters: { ministryId?: string; categoryId?: string }): Promise<string> {
     const rows = await this.prisma.innovation.findMany({

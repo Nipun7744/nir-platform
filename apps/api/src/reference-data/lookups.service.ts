@@ -31,6 +31,23 @@ export class LookupsService {
     return this.prisma.region.create({ data: dto });
   }
 
+  findUniversities() {
+    return this.prisma.university.findMany({
+      where: { isActive: true },
+      orderBy: [{ type: 'asc' }, { nameEn: 'asc' }],
+      select: {
+        id: true,
+        ugcId: true,
+        type: true,
+        nameEn: true,
+        nameBn: true,
+        aliases: true,
+        marker: true,
+        notices: true,
+      },
+    });
+  }
+
   // Ministries
   findMinistries() {
     return this.prisma.ministry.findMany({ where: { isActive: true }, orderBy: { nameEn: 'asc' } });

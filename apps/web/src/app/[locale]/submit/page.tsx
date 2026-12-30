@@ -5,19 +5,20 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { AlertCircle, Lock } from 'lucide-react';
 import { useSubmissionSettings } from '@/hooks/use-settings';
 import { useRequireAuth } from '@/hooks/use-require-auth';
-import { useCategories, useRegions } from '@/hooks/use-content';
+import { useCategories, useRegions, useUniversities } from '@/hooks/use-content';
 import { useCreateInnovation } from '@/hooks/use-innovations';
 import { useCurrentUser } from '@/hooks/use-auth';
 import { useMinistryCycles } from '@/hooks/use-ministries';
 import { ApiError } from '@/lib/api-client';
 import { Role } from '@nir/shared';
-import { EMPTY_INNOVATION_FORM, InnovationFormFields } from '@/components/submit/innovation-form-fields';
+import { EMPTY_INNOVATION_FORM, InnovationFormFields, NOT_APPLICABLE_UNIVERSITY } from '@/components/submit/innovation-form-fields';
 
 export default function SubmitInnovationPage() {
   const user = useRequireAuth();
   const router = useRouter();
   const { data: categories } = useCategories();
   const { data: regions } = useRegions();
+  const { data: universities } = useUniversities();
   const { data: profile } = useCurrentUser() as { data: any };
   const isMinistryFocalPoint = Boolean(user?.roles.includes(Role.MINISTRY_FOCAL_POINT));
   const isAdmin = Boolean(user?.roles.some((r) => r === Role.PLATFORM_ADMIN || r === Role.SYSTEM_ADMIN));
@@ -58,6 +59,8 @@ export default function SubmitInnovationPage() {
     const { ministryCycleId, ...rest } = form;
     const payload: Record<string, unknown> = {
       ...rest,
+      universityId: form.universityId && form.universityId !== NOT_APPLICABLE_UNIVERSITY ? form.universityId : null,
+      universityNotApplicable: form.universityId === NOT_APPLICABLE_UNIVERSITY,
       technologyReadinessLevel: form.technologyReadinessLevel ? Number(form.technologyReadinessLevel) : undefined,
       fundingSource: form.fundingSource || undefined,
       regionId: form.regionId || undefined,
@@ -83,6 +86,7 @@ export default function SubmitInnovationPage() {
           form={form}
           setForm={setForm}
           categories={categories}
+          universities={universities}
           regions={regions}
           isMinistryFocalPoint={isMinistryFocalPoint}
           cycles={cycles}

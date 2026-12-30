@@ -5,7 +5,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Grid2X2, List, Search, SlidersHorizontal, X } from 'lucide-react';
 import clsx from 'clsx';
-import { useCategories, useRegions } from '@/hooks/use-content';
+import { useCategories, useRegions, useUniversities } from '@/hooks/use-content';
 import { useRepositorySearch, type SearchParams } from '@/hooks/use-repository-search';
 import { InnovationCard } from '@/components/ui/innovation-card';
 import { SearchableFilterDropdown, type SearchableFilterOption } from './searchable-filter-dropdown';
@@ -30,11 +30,13 @@ export function RepositoryBrowse() {
   const searchParams = useSearchParams();
   const { data: categories } = useCategories();
   const { data: regions } = useRegions();
+  const { data: universities } = useUniversities();
   const initialSort = searchParams.get('sort');
 
   const [q, setQ] = useState(searchParams.get('q') ?? '');
   const [categoryId, setCategoryId] = useState(searchParams.get('categoryId') ?? '');
   const [regionId, setRegionId] = useState(searchParams.get('regionId') ?? '');
+  const [universityId, setUniversityId] = useState(searchParams.get('universityId') ?? '');
   const [developmentStage, setDevelopmentStage] = useState(searchParams.get('developmentStage') ?? '');
   const [innovationType, setInnovationType] = useState(searchParams.get('innovationType') ?? '');
   const [sort, setSort] = useState<RepositorySort>(
@@ -54,12 +56,17 @@ export function RepositoryBrowse() {
       value: region.id,
       label: locale === 'bn' ? region.nameBn : region.nameEn,
     }));
+  const universityOptions: SearchableFilterOption[] = (universities ?? []).map((university) => ({
+    value: university.id,
+    label: `${locale === 'bn' && university.nameBn ? university.nameBn : university.nameEn} (${t(university.type === 'PUBLIC' ? 'publicUniversityType' : 'privateUniversityType')})`,
+    searchText: [university.nameEn, university.nameBn, ...university.aliases].filter(Boolean).join(' '),
+  }));
   const stageOptions = STAGES.map((stage) => ({ value: stage, label: readableLabel(stage) }));
   const typeOptions = TYPES.map((type) => ({ value: type, label: readableLabel(type) }));
 
   const params = useMemo(
-    () => ({ q, categoryId, regionId, developmentStage, innovationType, sort, page, pageSize: 9 }),
-    [q, categoryId, regionId, developmentStage, innovationType, sort, page],
+    () => ({ q, categoryId, regionId, universityId, developmentStage, innovationType, sort, page, pageSize: 9 }),
+    [q, categoryId, regionId, universityId, developmentStage, innovationType, sort, page],
   );
   const { data, isLoading, isFetching } = useRepositorySearch(params);
 
@@ -67,6 +74,7 @@ export function RepositoryBrowse() {
     setQ('');
     setCategoryId('');
     setRegionId('');
+    setUniversityId('');
     setDevelopmentStage('');
     setInnovationType('');
     setPage(1);
@@ -74,6 +82,7 @@ export function RepositoryBrowse() {
 
   const selectedCategory = categoryOptions.find((option) => option.value === categoryId);
   const selectedRegion = regionOptions.find((option) => option.value === regionId);
+  const selectedUniversity = universityOptions.find((option) => option.value === universityId);
   const activeFilters: ActiveFilter[] = [
     ...(q.trim()
       ? [{
@@ -101,6 +110,16 @@ export function RepositoryBrowse() {
           label: `${t('district')}: ${selectedRegion?.label ?? regionId}`,
           remove: () => {
             setRegionId('');
+            setPage(1);
+          },
+        }]
+      : []),
+    ...(universityId
+      ? [{
+          id: 'university',
+          label: `${t('university')}: ${selectedUniversity?.label ?? universityId}`,
+          remove: () => {
+            setUniversityId('');
             setPage(1);
           },
         }]
@@ -260,6 +279,19 @@ export function RepositoryBrowse() {
             options={regionOptions}
             onChange={(value) => {
               setRegionId(value);
+              setPage(1);
+            }}
+          />
+          <SearchableFilterDropdown
+            id="repository-university-filter"
+            label={t('university')}
+            placeholder={t('allUniversities')}
+            searchPlaceholder={t('searchUniversities')}
+            noResults={t('noMatchingOptions')}
+            value={universityId}
+            options={universityOptions}
+            onChange={(value) => {
+              setUniversityId(value);
               setPage(1);
             }}
           />

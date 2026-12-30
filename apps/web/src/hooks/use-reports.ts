@@ -14,3 +14,10 @@ export function useFundUtilization() {
 export function useServiceAnalytics() {
   return useQuery({ queryKey: ['service-analytics'], queryFn: () => api.get('/reporting/service-analytics') });
 }
+
+export function useUniversityStatistics() {
+  return useQuery({
+    queryKey: ['university-statistics'],
+    queryFn: () => api.get('/reporting/university-statistics'),
+  });
+}

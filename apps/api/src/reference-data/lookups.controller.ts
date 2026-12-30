@@ -41,6 +41,12 @@ export class LookupsController {
     return this.lookups.findRegions();
   }
 
+  @Public()
+  @Get('universities')
+  findUniversities() {
+    return this.lookups.findUniversities();
+  }
+
   @Post('regions')
   @Roles(Role.PLATFORM_ADMIN)
   createRegion(@Body() dto: CreateRegionDto) {

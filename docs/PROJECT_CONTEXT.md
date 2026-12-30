@@ -48,7 +48,7 @@ supersedes it as the maintained reference going forward).
 | 6 | Mentorship & Expert Guidance | `mentorship` | `/dashboard/mentor` |
 | 7 | Innovation Management (internal pipeline) | `pipeline` | `/dashboard/pipeline` |
 | 8 | Ministry Submission & Annual Reporting | `ministries` | `/dashboard/ministry` |
-| — | Reference data (FR-C4.M2.11) | `reference-data` | admin categories tab in `/dashboard/admin` |
+| — | Reference data (FR-C4.M2.11) | `reference-data` | admin categories tab in `/dashboard/admin`; public UGC university lookup |
 
 Role-based dashboards cover 10 of the 12 originally-scoped SRS user classes — **Public Viewer**
 needs no account (all public browsing routes are unauthenticated), and **Stakeholder/Partner**
@@ -341,6 +341,12 @@ since each was an explicit scope call:
   submission, innovator/team, evaluation, attachment, and workflow fields; private attachment links
   use an admin-role-gated download route. Formula-like user text is sanitized and downloads are
   audit-logged as `INNOVATION_SUBMISSIONS_EXPORTED`.
+- **UGC university affiliation (2026-12-30)** — the shared create/edit submission form stores an
+  optional `University` master-list relation or an explicit no-affiliation choice. Its searchable,
+  grouped dropdown uses all 61 public and 116 private entries on UGC's official lists as updated
+  2026-12-30, includes common aliases, and retains official notice metadata without excluding listed
+  institutions. Public innovation details, repository filters, admin submission exports, and
+  authorized university-wise reporting use the same IDs and master list.
 - **Admin "Submit & publish" (added 2026-11-04)** — a Platform/System Admin can add an
   innovation and publish it directly, skipping the review pipeline entirely. Entry point: "Add
   innovation" on `/dashboard/admin/repository` (or "My innovations", now also in the admin

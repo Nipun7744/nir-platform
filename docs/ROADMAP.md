@@ -5,6 +5,12 @@
 
 ## Completed
 
+- **UGC university affiliation (2026-12-30)** — the shared innovation form now saves an optional
+  university ID or explicit no-affiliation choice from the current official UGC public/private
+  lists (61 public, 116 private). Search supports aliases; official UGC notices stay available and
+  are surfaced for the selected institution. Repository filtering/details, admin Excel/CSV exports,
+  and authorized dashboard statistics use the same reference records. Added migration 31 and an
+  idempotent university-only seed/refresh workflow.
 - **Homepage “National Innovation Map” (2026-12-27)** — interactive Bangladesh district map with
   64 GeoJSON boundaries, live published counts by assigned region, searchable district selection,
   keyboard/touch interactions, zoom, selected-district details and direct repository filtering.
@@ -106,7 +112,7 @@
   Stakeholder/Partner need none).
 - Bilingual (EN/BN) UI via `next-intl`, font-swap approach (Bricolage Grotesque/Instrument Sans
   for EN, Hind Siliguri for BN).
-- Prisma schema covering all SRS domains (53 models, 32 enums as of 2026-12-03), 30 migrations applied.
+- Prisma schema covering all SRS domains (54 models, 33 enums as of 2026-12-30), 31 migrations applied.
 - Seed script with demo accounts for every role.
 - Preliminary Reviewer / Authenticity Reviewer review stages added and review-comment history
   (`ReviewComment`) added, separate from the SRS's originally simpler single-review flow.

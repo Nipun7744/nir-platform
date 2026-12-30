@@ -1,0 +1,2553 @@
+{
+  "sourceUpdatedAt": "2026-12-30T11:59:10+06:00",
+  "sources": {
+    "PUBLIC": "https://www.ugc.gov.bd/universities/public-universities",
+    "PRIVATE": "https://www.ugc.gov.bd/universities/private-universities"
+  },
+  "universities": [
+    {
+      "ugcId": 333,
+      "type": "PRIVATE",
+      "nameEn": "Ahsania Mission University of Science and Technology",
+      "nameBn": null,
+      "slug": "ahsania-mission-university-of-science-and-technology",
+      "website": "www.amust.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "AMUST",
+        "amust"
+      ]
+    },
+    {
+      "ugcId": 245,
+      "type": "PRIVATE",
+      "nameEn": "Ahsanullah University of Science and Technology",
+      "nameBn": null,
+      "slug": "ahsanullah-university-of-science-and-technology",
+      "website": "www.aust.edu",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "AUST",
+        "aust"
+      ]
+    },
+    {
+      "ugcId": 354,
+      "type": "PRIVATE",
+      "nameEn": "America Bangladesh University",
+      "nameBn": null,
+      "slug": "america-bangladesh-university",
+      "website": null,
+      "marker": "***",
+      "notices": [
+        {
+          "id": 56,
+          "title": "University closed",
+          "description": "সাময়িক অনুমতিপত্রের শর্তাবলী প্রতিপালন এবং গুণগত মানসম্পন্ন শিক্ষা নিশ্চিতকরণে ব্যর্থ হওয়ায় সরকার ২২/১০/২০০৬ তারিখে এস.আর.ও জারির মাধ্যমে আমেরিকা বাংলাদেশ ইউনিভার্সিটি বন্ধ ঘোষণা করে। উক্ত বন্ধ আদেশের বিরুদ্ধে আদালত ২০/১১/২০১৩ তারিখে রায় প্রদান করে। বর্তমানে এ বিশ্ববিদ্যালয়টির অনুমোদিত কোনো ক্যাম্পাস ও ঠিকানা নেই। বিশ্ববিদ্যালয়টির বোর্ড অব ট্রাস্টিজ নিয়ে আদালতে একাধিক মামলা চলমান। বিশ্ববিদ্যালয়টিতে বর্তমানে বৈধ কোন কর্তৃপক্ষ নেই। বিওটি নিয়ে মামলা চলমান থাকা, মহামান্য রাষ্ট্রপতি কর্তৃক ভিসি, প্রো-ভিসি ও ট্রেজারার না থাকা এবং সাময়িক অনুমতির মেয়াদ উত্তীর্ণ হওয়ায় বেসরকারি বিশ্ববিদ্যালয় আইন ২০১০ এর ১২(১) ধারা অনুযায়ী বিশ্ববিদ্যালয়টির কার্যক্রমের আইনগত আর কোন ভিত্তি নেই।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 246,
+      "type": "PRIVATE",
+      "nameEn": "American International University-Bangladesh",
+      "nameBn": null,
+      "slug": "american-international-university-bangladesh",
+      "website": "www.aiub.ac.bd",
+      "marker": null,
+      "notices": [
+        {
+          "id": 23,
+          "title": "Department of Journalism and Mass Communication",
+          "description": "উল্লিখিত প্রোগ্রাম ০২টি (BA in Mass Communication & Media, BA in Advertising) আপডেট করে BA in Media & Mass Communication (i. Major in Electronic and Print Journalism, ii. Major in Advertising) নামকরণ করা হয়েছে।",
+          "note_type": "warning"
+        },
+        {
+          "id": 24,
+          "title": "Department of Business Administration",
+          "description": "উল্লিখিত সকল BBA প্রোগ্রাম আপডেট করে ১১/১১/২০১৯ তারিখে Bachelor of Business Administration (BBA) প্রোগ্রাম হিসেবে অনুমোদন দেয়া হয়।",
+          "note_type": "warning"
+        },
+        {
+          "id": 25,
+          "title": "Department of Business Administration",
+          "description": "উল্লিখিত প্রোগ্রাম দুটিকে আপডেট করে ১১/১১/২০১৯ তারিখে Master of Business Administration (MBA) প্রোগ্রাম হিসেবে অনুমোদন দেয়া হয়।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "AIUB",
+        "aiub"
+      ]
+    },
+    {
+      "ugcId": 331,
+      "type": "PRIVATE",
+      "nameEn": "Anwer Khan Modern University",
+      "nameBn": null,
+      "slug": "anwer-khan-modern-university",
+      "website": "www.akmu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "akmu"
+      ]
+    },
+    {
+      "ugcId": 288,
+      "type": "PRIVATE",
+      "nameEn": "ASA University Bangladesh",
+      "nameBn": null,
+      "slug": "asa-university-bangladesh",
+      "website": "www.asaub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "asaub"
+      ]
+    },
+    {
+      "ugcId": 251,
+      "type": "PRIVATE",
+      "nameEn": "Asian University of Bangladesh",
+      "nameBn": null,
+      "slug": "asian-university-of-bangladesh",
+      "website": "www.aub.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "aub"
+      ]
+    },
+    {
+      "ugcId": 286,
+      "type": "PRIVATE",
+      "nameEn": "Atish Dipankar University of Science & Technology",
+      "nameBn": null,
+      "slug": "atish-dipankar-university-of-science-technology",
+      "website": "www.adust.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "ADUST",
+        "adust"
+      ]
+    },
+    {
+      "ugcId": 335,
+      "type": "PRIVATE",
+      "nameEn": "Bandarban University",
+      "nameBn": null,
+      "slug": "bandarban-university",
+      "website": "www.bubban.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "bubban"
+      ]
+    },
+    {
+      "ugcId": 320,
+      "type": "PRIVATE",
+      "nameEn": "Bangladesh Army International University of Science & Technology(BAIUST) ,Comilla",
+      "nameBn": null,
+      "slug": "bangladesh-army-international-university-of-science-technologybaiust-comilla",
+      "website": "www.baiust.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BAIUST",
+        "baiust"
+      ]
+    },
+    {
+      "ugcId": 319,
+      "type": "PRIVATE",
+      "nameEn": "Bangladesh Army University of Engineering and Technology (BAUET), Qadirabad",
+      "nameBn": null,
+      "slug": "bangladesh-army-university-of-engineering-and-technology-bauet-qadirabad",
+      "website": "www.bauet.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BAUET",
+        "bauet"
+      ]
+    },
+    {
+      "ugcId": 318,
+      "type": "PRIVATE",
+      "nameEn": "Bangladesh Army University of Science and Technology (BAUST), Saidpur",
+      "nameBn": null,
+      "slug": "bangladesh-army-university-of-science-and-technology-baust-saidpur",
+      "website": "www.baust.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BAUST",
+        "baust"
+      ]
+    },
+    {
+      "ugcId": 345,
+      "type": "PRIVATE",
+      "nameEn": "Bangladesh Army University of Science and Technology, Khulna",
+      "nameBn": null,
+      "slug": "bangladesh-army-university-of-science-and-technology-khulna",
+      "website": "www.baustkhulna.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BAUST Khulna",
+        "baustkhulna"
+      ]
+    },
+    {
+      "ugcId": 287,
+      "type": "PRIVATE",
+      "nameEn": "Bangladesh Islami University",
+      "nameBn": null,
+      "slug": "bangladesh-islami-university",
+      "website": "www.biu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BIU",
+        "biu"
+      ]
+    },
+    {
+      "ugcId": 255,
+      "type": "PRIVATE",
+      "nameEn": "Bangladesh University",
+      "nameBn": null,
+      "slug": "bangladesh-university",
+      "website": "www.bu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BU",
+        "bu"
+      ]
+    },
+    {
+      "ugcId": 280,
+      "type": "PRIVATE",
+      "nameEn": "Bangladesh University of Business & Technology (BUBT)",
+      "nameBn": null,
+      "slug": "bangladesh-university-of-business-technology-bubt",
+      "website": "www.bubt.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BUBT",
+        "bubt"
+      ]
+    },
+    {
+      "ugcId": 305,
+      "type": "PRIVATE",
+      "nameEn": "Bangladesh University of Health Sciences",
+      "nameBn": null,
+      "slug": "bangladesh-university-of-health-sciences",
+      "website": "www.buhs.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BUHS",
+        "buhs"
+      ]
+    },
+    {
+      "ugcId": 257,
+      "type": "PRIVATE",
+      "nameEn": "BGC Trust University Bangladesh",
+      "nameBn": null,
+      "slug": "bgc-trust-university-bangladesh",
+      "website": "www.bgctub.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "bgctub"
+      ]
+    },
+    {
+      "ugcId": 293,
+      "type": "PRIVATE",
+      "nameEn": "BGMEA University of Fashion & Technology(BUFT)",
+      "nameBn": null,
+      "slug": "bgmea-university-of-fashion-technologybuft",
+      "website": "www.buft.edu.bd",
+      "marker": "(2)",
+      "notices": [
+        {
+          "id": 49,
+          "title": "Programs approved",
+          "description": "BGMEA University of Fashion & Technology (BUFT) এর পরিচালিত Bachelor of Appreal Merchandising and Management এবং Bachelor of Arts (B.A) in Fashion Studies প্রোগ্রাম দুটি ১০-০৩-২০২০ তারিখ থেকে কমিশন কর্তৃক অনুমোদিত বলে গন্য হবে।",
+          "note_type": "approval"
+        }
+      ],
+      "aliases": [
+        "BUFT",
+        "buft"
+      ]
+    },
+    {
+      "ugcId": 254,
+      "type": "PRIVATE",
+      "nameEn": "BRAC University",
+      "nameBn": null,
+      "slug": "brac-university",
+      "website": "www.bracu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BRACU",
+        "bracu"
+      ]
+    },
+    {
+      "ugcId": 312,
+      "type": "PRIVATE",
+      "nameEn": "Brahmaputra International University",
+      "nameBn": null,
+      "slug": "brahmaputra-international-university",
+      "website": "www.sfmu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "sfmu"
+      ]
+    },
+    {
+      "ugcId": 303,
+      "type": "PRIVATE",
+      "nameEn": "Britannia University",
+      "nameBn": null,
+      "slug": "britannia-university",
+      "website": "www.britannia.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "britannia"
+      ]
+    },
+    {
+      "ugcId": 322,
+      "type": "PRIVATE",
+      "nameEn": "Canadian University of Bangladesh",
+      "nameBn": null,
+      "slug": "canadian-university-of-bangladesh",
+      "website": "www.cub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CUB",
+        "cub"
+      ]
+    },
+    {
+      "ugcId": 317,
+      "type": "PRIVATE",
+      "nameEn": "CCN University of Science & Technology",
+      "nameBn": null,
+      "slug": "ccn-university-of-science-technology",
+      "website": "www.ccnust.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "ccnust"
+      ]
+    },
+    {
+      "ugcId": 327,
+      "type": "PRIVATE",
+      "nameEn": "Central University of Science and Technology",
+      "nameBn": null,
+      "slug": "central-university-of-science-and-technology",
+      "website": "www.cust.edu.bd",
+      "marker": "**",
+      "notices": [],
+      "aliases": [
+        "CUST",
+        "cust"
+      ]
+    },
+    {
+      "ugcId": 242,
+      "type": "PRIVATE",
+      "nameEn": "Central Women's University",
+      "nameBn": null,
+      "slug": "central-womens-university",
+      "website": "www.cwu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "cwu"
+      ]
+    },
+    {
+      "ugcId": 344,
+      "type": "PRIVATE",
+      "nameEn": "Chattogram BGMEA University of Fashion and Technology",
+      "nameBn": null,
+      "slug": "chattogram-bgmea-university-of-fashion-and-technology",
+      "website": "www.cbuft.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CBUFT",
+        "cbuft"
+      ]
+    },
+    {
+      "ugcId": 306,
+      "type": "PRIVATE",
+      "nameEn": "Chittagong Independent University",
+      "nameBn": null,
+      "slug": "chittagong-independent-university",
+      "website": "www.ciu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CIU",
+        "ciu"
+      ]
+    },
+    {
+      "ugcId": 265,
+      "type": "PRIVATE",
+      "nameEn": "City University",
+      "nameBn": null,
+      "slug": "city-university",
+      "website": "www.cityuniversity.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "cityuniversity"
+      ]
+    },
+    {
+      "ugcId": 313,
+      "type": "PRIVATE",
+      "nameEn": "Cox's Bazar International University",
+      "nameBn": null,
+      "slug": "coxs-bazar-international-university",
+      "website": "www.cbiu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "cbiu"
+      ]
+    },
+    {
+      "ugcId": 262,
+      "type": "PRIVATE",
+      "nameEn": "Daffodil International University",
+      "nameBn": null,
+      "slug": "daffodil-international-university",
+      "website": "www.daffodilvarsity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "DIU",
+        "daffodilvarsity"
+      ]
+    },
+    {
+      "ugcId": 252,
+      "type": "PRIVATE",
+      "nameEn": "Dhaka International University",
+      "nameBn": null,
+      "slug": "dhaka-international-university",
+      "website": "www.diu.ac",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "diu"
+      ]
+    },
+    {
+      "ugcId": 343,
+      "type": "PRIVATE",
+      "nameEn": "Dr. Momtaz Begum University of Science and Technology (MUST)",
+      "nameBn": null,
+      "slug": "dr-momtaz-begum-university-of-science-and-technology-must",
+      "website": "www.must.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "MUST",
+        "must"
+      ]
+    },
+    {
+      "ugcId": 289,
+      "type": "PRIVATE",
+      "nameEn": "East Delta University",
+      "nameBn": null,
+      "slug": "east-delta-university",
+      "website": "www.eastdelta.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "eastdelta"
+      ]
+    },
+    {
+      "ugcId": 247,
+      "type": "PRIVATE",
+      "nameEn": "East West University",
+      "nameBn": null,
+      "slug": "east-west-university",
+      "website": "www.ewubd.edu",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "ewubd"
+      ]
+    },
+    {
+      "ugcId": 274,
+      "type": "PRIVATE",
+      "nameEn": "Eastern University",
+      "nameBn": null,
+      "slug": "eastern-university",
+      "website": "www.easternuni.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "easternuni"
+      ]
+    },
+    {
+      "ugcId": 290,
+      "type": "PRIVATE",
+      "nameEn": "European University of Bangladesh",
+      "nameBn": null,
+      "slug": "european-university-of-bangladesh",
+      "website": null,
+      "marker": "***",
+      "notices": [
+        {
+          "id": 51,
+          "title": "Board of Trustees dispute",
+          "description": "১) বিশ্ববিদ্যালয়ের বোর্ড অফ ট্রাস্টিজ (বিওটি) এর মালিকানা সংক্রান্ত দ্বন্দ্ব ও মামলা চলমান থাকা।",
+          "note_type": "warning"
+        },
+        {
+          "id": 52,
+          "title": "Excess admission",
+          "description": "২) বিশ্ববিদ্যালয় কমিশন অনুমোদিত আসন সংখ্যার অতিরিক্ত আসনে শিক্ষার্থী ভর্তি করা।",
+          "note_type": "warning"
+        },
+        {
+          "id": 53,
+          "title": "Campus land shortfall",
+          "description": "৩) শিক্ষা মন্ত্রণালয়ের ও কমিশনের নির্দেশনা এবং বেসরকারি বিশ্ববিদ্যালয় আইন ২০১০ এর ১১ ধারা অনুযায়ী ১২ (বারো) বছর অতিক্রান্ত হওয়ার পরও নির্ধারিত পরিমাণের কম জমিতে নির্মিত ক্যাম্পাসে শিক্ষা কার্যক্রম পরিচালনা করা।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 298,
+      "type": "PRIVATE",
+      "nameEn": "Exim Bank Agricultural University, Bangladesh",
+      "nameBn": null,
+      "slug": "exim-bank-agricultural-university-bangladesh",
+      "website": "www.ebaub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "EBAUB",
+        "ebaub"
+      ]
+    },
+    {
+      "ugcId": 310,
+      "type": "PRIVATE",
+      "nameEn": "Fareast International University",
+      "nameBn": null,
+      "slug": "fareast-international-university",
+      "website": "www.fiu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "fiu"
+      ]
+    },
+    {
+      "ugcId": 302,
+      "type": "PRIVATE",
+      "nameEn": "Feni University",
+      "nameBn": null,
+      "slug": "feni-university",
+      "website": "www.feniuniversity.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "feniuniversity"
+      ]
+    },
+    {
+      "ugcId": 295,
+      "type": "PRIVATE",
+      "nameEn": "First Capital University of Bangladesh",
+      "nameBn": null,
+      "slug": "first-capital-university-of-bangladesh",
+      "website": "www.fcub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "fcub"
+      ]
+    },
+    {
+      "ugcId": 315,
+      "type": "PRIVATE",
+      "nameEn": "German University Bangladesh",
+      "nameBn": null,
+      "slug": "german-university-bangladesh",
+      "website": "www.gub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "GUB",
+        "gub"
+      ]
+    },
+    {
+      "ugcId": 316,
+      "type": "PRIVATE",
+      "nameEn": "Global University Bangladesh",
+      "nameBn": null,
+      "slug": "global-university-bangladesh",
+      "website": "www.globaluniversity.edu.bd",
+      "marker": null,
+      "notices": [
+        {
+          "id": 57,
+          "title": "Admission suspended",
+          "description": "কমিশন কর্তৃক পরবর্তী নির্দেশনা না দেওয়া পর্যন্ত গ্লোবাল ইউনিভার্সিটি বাংলাদেশ এর সকল প্রোগ্রামে আগামী জানুয়ারি ২০২৬ তারিখ হতে নতুন শিক্ষার্থী ভর্তি সম্পূর্ণরূপে বন্ধ রাখার জন্য নির্দেশ প্রদান করা হলো। তবে উক্ত তারিখের পূর্বে চলমান কোর্সে ভর্তিকৃত শিক্ষার্থীদের শিক্ষা কার্যকর্ম চলমান থাকবে।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "globaluniversity"
+      ]
+    },
+    {
+      "ugcId": 249,
+      "type": "PRIVATE",
+      "nameEn": "Gono Bishwabidyalay",
+      "nameBn": null,
+      "slug": "gono-bishwabidyalay",
+      "website": "www.gonouniversity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "gonouniversity"
+      ]
+    },
+    {
+      "ugcId": 350,
+      "type": "PRIVATE",
+      "nameEn": "Grameen University",
+      "nameBn": null,
+      "slug": "grameen-university",
+      "website": null,
+      "marker": null,
+      "notices": [],
+      "aliases": []
+    },
+    {
+      "ugcId": 269,
+      "type": "PRIVATE",
+      "nameEn": "Green University of Bangladesh",
+      "nameBn": null,
+      "slug": "green-university-of-bangladesh",
+      "website": "www.green.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "GUB",
+        "green"
+      ]
+    },
+    {
+      "ugcId": 292,
+      "type": "PRIVATE",
+      "nameEn": "Hamdard University Bangladesh",
+      "nameBn": null,
+      "slug": "hamdard-university-bangladesh",
+      "website": "www.hamdarduniversity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "hamdarduniversity"
+      ]
+    },
+    {
+      "ugcId": 351,
+      "type": "PRIVATE",
+      "nameEn": "IBAIS University",
+      "nameBn": null,
+      "slug": "ibais-university",
+      "website": null,
+      "marker": "***",
+      "notices": [
+        {
+          "id": 54,
+          "title": "Approved address",
+          "description": "ইবাইস ইউনিভার্সিটির বাড়ি নম্বর-২১/এ, সড়ক নম্বর-১৬ (পুরাতন-২৭), ধানমন্ডি, ঢাকা-১২০৯ ঠিকানাটি মহামান্য হাইকোর্ট ডিভিশনের ১ বছরের স্থগিতাদেশ থাকার জন্য (রিট পিটিশন নং ১২০১৭/২০১৬) কমিশনের ওয়েবসাইটে আপলোড করা হয়েছিল। বর্তমানে উক্ত স্থগিতাদেশ এর কার্যকারিতা ভ্যাকেট হয়ে যাওয়ায় ইবাইস ইউনিভার্সিটির উক্ত ঠিকানা কমিশনের ওয়েবসাইট থেকে delete করা হলো। বর্তমানে বিশ্ববিদ্যালয়ের অনুমোদিত কোন ঠিকানা নেই।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 241,
+      "type": "PRIVATE",
+      "nameEn": "Independent University, Bangladesh",
+      "nameBn": null,
+      "slug": "independent-university-bangladesh",
+      "website": "www.iub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "IUB",
+        "iub"
+      ]
+    },
+    {
+      "ugcId": 347,
+      "type": "PRIVATE",
+      "nameEn": "International Islami University of Science and Technology Bangladesh (IIUSTB)",
+      "nameBn": null,
+      "slug": "international-islami-university-of-science-and-technology-bangladesh-iiustb",
+      "website": "www.iiustb.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "IIUSTB",
+        "iiustb"
+      ]
+    },
+    {
+      "ugcId": 244,
+      "type": "PRIVATE",
+      "nameEn": "International Islamic University Chittagong",
+      "nameBn": null,
+      "slug": "international-islamic-university-chittagong",
+      "website": "www.iiuc.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "IIUC",
+        "iiuc"
+      ]
+    },
+    {
+      "ugcId": 338,
+      "type": "PRIVATE",
+      "nameEn": "International Standard University",
+      "nameBn": null,
+      "slug": "international-standard-university",
+      "website": "www.isu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "isu"
+      ]
+    },
+    {
+      "ugcId": 243,
+      "type": "PRIVATE",
+      "nameEn": "International University of Business Agriculture & Technology",
+      "nameBn": null,
+      "slug": "international-university-of-business-agriculture-technology",
+      "website": "www.iubat.edu",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "IUBAT",
+        "iubat"
+      ]
+    },
+    {
+      "ugcId": 296,
+      "type": "PRIVATE",
+      "nameEn": "Ishakha International University, Bangladesh",
+      "nameBn": null,
+      "slug": "ishakha-international-university-bangladesh",
+      "website": "www.ishakha.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "ishakha"
+      ]
+    },
+    {
+      "ugcId": 349,
+      "type": "PRIVATE",
+      "nameEn": "Justice Abu Zafar Siddiquie Science and Technology University, Kustia",
+      "nameBn": null,
+      "slug": "justice-abu-zafar-siddiquie-science-and-technology-university-kustia",
+      "website": null,
+      "marker": null,
+      "notices": [
+        {
+          "id": 62,
+          "title": "Academic status",
+          "description": "Academic program has not started yet.",
+          "note_type": "information"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 334,
+      "type": "PRIVATE",
+      "nameEn": "Khulna Khan Bahadur Ahsanullah University",
+      "nameBn": null,
+      "slug": "khulna-khan-bahadur-ahsanullah-university",
+      "website": "www.kkbau.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "kkbau"
+      ]
+    },
+    {
+      "ugcId": 300,
+      "type": "PRIVATE",
+      "nameEn": "Khwaja Yunus Ali University",
+      "nameBn": null,
+      "slug": "khwaja-yunus-ali-university",
+      "website": "www.kyau.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "kyau"
+      ]
+    },
+    {
+      "ugcId": 348,
+      "type": "PRIVATE",
+      "nameEn": "Lalon University of Science and Arts",
+      "nameBn": null,
+      "slug": "lalon-university-of-science-and-arts",
+      "website": "https://lusa.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "LUSA",
+        "lusa"
+      ]
+    },
+    {
+      "ugcId": 256,
+      "type": "PRIVATE",
+      "nameEn": "Leading University",
+      "nameBn": null,
+      "slug": "leading-university",
+      "website": "www.lus.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "lus"
+      ]
+    },
+    {
+      "ugcId": 253,
+      "type": "PRIVATE",
+      "nameEn": "Manarat International University",
+      "nameBn": null,
+      "slug": "manarat-international-university",
+      "website": "www.manarat.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "manarat"
+      ]
+    },
+    {
+      "ugcId": 275,
+      "type": "PRIVATE",
+      "nameEn": "Metropolitan University",
+      "nameBn": null,
+      "slug": "metropolitan-university",
+      "website": "www.metrouni.edu.bd",
+      "marker": null,
+      "notices": [
+        {
+          "id": 33,
+          "title": "Department of Data Science",
+          "description": "The Program has been suspended since 10-02-2026",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "metrouni"
+      ]
+    },
+    {
+      "ugcId": 341,
+      "type": "PRIVATE",
+      "nameEn": "Microland University of Science and Technology",
+      "nameBn": null,
+      "slug": "microland-university-of-science-and-technology",
+      "website": null,
+      "marker": null,
+      "notices": [
+        {
+          "id": 61,
+          "title": "Academic status",
+          "description": "Academic programs have not yet started.",
+          "note_type": "information"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 323,
+      "type": "PRIVATE",
+      "nameEn": "N.P.I University of Bangladesh",
+      "nameBn": null,
+      "slug": "npi-university-of-bangladesh",
+      "website": "www.npiub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "NPIUB",
+        "npiub"
+      ]
+    },
+    {
+      "ugcId": 309,
+      "type": "PRIVATE",
+      "nameEn": "North Bengal International University",
+      "nameBn": null,
+      "slug": "north-bengal-international-university",
+      "website": "www.nbiu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "nbiu"
+      ]
+    },
+    {
+      "ugcId": 294,
+      "type": "PRIVATE",
+      "nameEn": "North East University Bangladesh",
+      "nameBn": null,
+      "slug": "north-east-university-bangladesh",
+      "website": "www.neub.edu.bd",
+      "marker": null,
+      "notices": [
+        {
+          "id": 34,
+          "title": "Department of Law & Justice",
+          "description": "৩১ ডিসেম্বর ২০২২ তারিখ থেকে বন্ধ করা হলো।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "neub"
+      ]
+    },
+    {
+      "ugcId": 239,
+      "type": "PRIVATE",
+      "nameEn": "North South University",
+      "nameBn": null,
+      "slug": "north-south-university",
+      "website": "www.northsouth.edu",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "NSU",
+        "northsouth"
+      ]
+    },
+    {
+      "ugcId": 299,
+      "type": "PRIVATE",
+      "nameEn": "North Western University",
+      "nameBn": null,
+      "slug": "north-western-university",
+      "website": "www.nwu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "nwu"
+      ]
+    },
+    {
+      "ugcId": 267,
+      "type": "PRIVATE",
+      "nameEn": "Northern University Bangladesh",
+      "nameBn": null,
+      "slug": "northern-university-bangladesh",
+      "website": "www.nub.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "nub"
+      ]
+    },
+    {
+      "ugcId": 324,
+      "type": "PRIVATE",
+      "nameEn": "Northern University of Business & Technology, Khulna",
+      "nameBn": null,
+      "slug": "northern-university-of-business-technology-khulna",
+      "website": "www.nubtkhulna.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "nubtkhulna"
+      ]
+    },
+    {
+      "ugcId": 307,
+      "type": "PRIVATE",
+      "nameEn": "Notre Dame University Bangladesh",
+      "nameBn": null,
+      "slug": "notre-dame-university-bangladesh",
+      "website": "www.ndub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "NDUB",
+        "ndub"
+      ]
+    },
+    {
+      "ugcId": 304,
+      "type": "PRIVATE",
+      "nameEn": "Port City International University",
+      "nameBn": null,
+      "slug": "port-city-international-university",
+      "website": "www.portcity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "portcity"
+      ]
+    },
+    {
+      "ugcId": 260,
+      "type": "PRIVATE",
+      "nameEn": "Premier University",
+      "nameBn": null,
+      "slug": "premier-university",
+      "website": "www.puc.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "puc"
+      ]
+    },
+    {
+      "ugcId": 281,
+      "type": "PRIVATE",
+      "nameEn": "Presidency University",
+      "nameBn": null,
+      "slug": "presidency-university",
+      "website": "www.presidency.edu.bd, www.pu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "presidency"
+      ]
+    },
+    {
+      "ugcId": 266,
+      "type": "PRIVATE",
+      "nameEn": "Prime University",
+      "nameBn": null,
+      "slug": "prime-university",
+      "website": "www.primeuniversity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "primeuniversity"
+      ]
+    },
+    {
+      "ugcId": 283,
+      "type": "PRIVATE",
+      "nameEn": "Primeasia University",
+      "nameBn": null,
+      "slug": "primeasia-university",
+      "website": "www.primeasia.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "primeasia"
+      ]
+    },
+    {
+      "ugcId": 270,
+      "type": "PRIVATE",
+      "nameEn": "Pundra University of Science & Technology",
+      "nameBn": null,
+      "slug": "pundra-university-of-science-technology",
+      "website": "www.pundrauniversity.ac.bd",
+      "marker": null,
+      "notices": [
+        {
+          "id": 26,
+          "title": "Department of Business Administration",
+          "description": "উল্লিখিত প্রোগ্রাম দুটি (BBA (Hons.) in Management, BBA (Hons.) in Accounting) আপডেট করে Bachelor of Business Administration (BBA) (4 Years) (Revised) করা হয়েছে।",
+          "note_type": "warning"
+        },
+        {
+          "id": 27,
+          "title": "Department of Information Technology and Networks",
+          "description": "B.Sc in Civil Engineering program has been approved instead of this program.So the Approval of this program has been cancelled.",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "pundrauniversity"
+      ]
+    },
+    {
+      "ugcId": 353,
+      "type": "PRIVATE",
+      "nameEn": "Queens University",
+      "nameBn": null,
+      "slug": "queens-university",
+      "website": null,
+      "marker": "**",
+      "notices": [
+        {
+          "id": 50,
+          "title": "Ministry approval condition",
+          "description": "The Ministry of Education approved the Queens University on 6/9/2015 to fulfillment of all conditions within one year. The deadline of compliance has been expired.",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 314,
+      "type": "PRIVATE",
+      "nameEn": "R. P. Shaha University",
+      "nameBn": null,
+      "slug": "r-p-shaha-university",
+      "website": "www.rpsu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "rpsu"
+      ]
+    },
+    {
+      "ugcId": 342,
+      "type": "PRIVATE",
+      "nameEn": "R.T.M Al-Kabir Technical University",
+      "nameBn": null,
+      "slug": "rtm-al-kabir-technical-university",
+      "website": "www.rtm-aktu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "rtm-aktu"
+      ]
+    },
+    {
+      "ugcId": 325,
+      "type": "PRIVATE",
+      "nameEn": "Rabindra Maitree University, Kushtia",
+      "nameBn": null,
+      "slug": "rabindra-maitree-university-kushtia",
+      "website": null,
+      "marker": null,
+      "notices": [],
+      "aliases": []
+    },
+    {
+      "ugcId": 311,
+      "type": "PRIVATE",
+      "nameEn": "Rajshahi Science & Technology University (RSTU), Natore",
+      "nameBn": null,
+      "slug": "rajshahi-science-technology-university-rstu-natore",
+      "website": "www.rstu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "RSTU",
+        "rstu"
+      ]
+    },
+    {
+      "ugcId": 284,
+      "type": "PRIVATE",
+      "nameEn": "Royal University of Dhaka",
+      "nameBn": null,
+      "slug": "royal-university-of-dhaka",
+      "website": "www.royal.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "royal"
+      ]
+    },
+    {
+      "ugcId": 330,
+      "type": "PRIVATE",
+      "nameEn": "Rupayan A.K.M Shamsuzzoha University",
+      "nameBn": null,
+      "slug": "rupayan-akm-shamsuzzoha-university",
+      "website": null,
+      "marker": null,
+      "notices": [
+        {
+          "id": 59,
+          "title": "Academic status",
+          "description": "Academic programs have not yet started.",
+          "note_type": "information"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 336,
+      "type": "PRIVATE",
+      "nameEn": "Shah Makhdum Management University, Rajshahi",
+      "nameBn": null,
+      "slug": "shah-makhdum-management-university-rajshahi",
+      "website": null,
+      "marker": null,
+      "notices": [
+        {
+          "id": 60,
+          "title": "Academic status",
+          "description": "Academic programs have not yet started.",
+          "note_type": "information"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 272,
+      "type": "PRIVATE",
+      "nameEn": "Shanto-Mariam University of Creative Technology",
+      "nameBn": null,
+      "slug": "shanto-mariam-university-of-creative-technology",
+      "website": "www.smuct.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "smuct"
+      ]
+    },
+    {
+      "ugcId": 301,
+      "type": "PRIVATE",
+      "nameEn": "Sonargaon University",
+      "nameBn": null,
+      "slug": "sonargaon-university",
+      "website": "www.su.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "su"
+      ]
+    },
+    {
+      "ugcId": 261,
+      "type": "PRIVATE",
+      "nameEn": "Southeast University",
+      "nameBn": null,
+      "slug": "southeast-university",
+      "website": "www.seu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "seu"
+      ]
+    },
+    {
+      "ugcId": 268,
+      "type": "PRIVATE",
+      "nameEn": "Southern University Bangladesh",
+      "nameBn": null,
+      "slug": "southern-university-bangladesh",
+      "website": "www.southern.edu.bd",
+      "marker": "(1)",
+      "notices": [
+        {
+          "id": 47,
+          "title": "তারকা চিহ্ন প্রত্যাহার",
+          "description": "শিক্ষা মন্ত্রণালয়ের নির্দেশনা অনুযায়ী তারকা চিহ্ন প্রত্যাহার করা হয়েছে।",
+          "note_type": "information"
+        },
+        {
+          "id": 48,
+          "title": "Remark (1)",
+          "description": "সাউদার্ণ ইউনিভার্সিটি বাংলাদেশঃ শিক্ষা মন্ত্রণালয়ের ২৮/০৭/২০১৯ এবং ০২/০৯/২০১৯ তারিখের পত্রের নির্দেশনা অনুযায়ী সাউদার্ণ ইউনিভার্সিটি বাংলাদেশ কর্তৃক দায়েরকৃত ১৮৭৮৪/২০১৭ নং রিট মামলায় মহামান্য আদালতের স্থগিতাদেশ থাকায় বিশ্ববিদ্যালয়টির স্বাভাবিক ছাত্র-ছাত্রী ভর্তি কার্যক্রম বন্ধ রাখা সংক্রান্ত কমিশনের ১৩/১২/২০১৭ তারিখের আদেশটি ০৯/০৯/২০১৯ তারিখ প্রত্যাহার করা হয়েছে। উল্লেখ্য, এই বিশ্ববিদ্যালয়ের নামে একাধিক মামলা মহামান্য আদালতে বিচারাধীন রয়েছে।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "southern"
+      ]
+    },
+    {
+      "ugcId": 263,
+      "type": "PRIVATE",
+      "nameEn": "Stamford University Bangladesh",
+      "nameBn": null,
+      "slug": "stamford-university-bangladesh",
+      "website": "www.stamforduniversity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "Stamford",
+        "SUB",
+        "stamforduniversity"
+      ]
+    },
+    {
+      "ugcId": 264,
+      "type": "PRIVATE",
+      "nameEn": "State University of Bangladesh (SUB)",
+      "nameBn": null,
+      "slug": "state-university-of-bangladesh-sub",
+      "website": "https://www.sub.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "SUB",
+        "sub"
+      ]
+    },
+    {
+      "ugcId": 258,
+      "type": "PRIVATE",
+      "nameEn": "Sylhet International University",
+      "nameBn": null,
+      "slug": "sylhet-international-university",
+      "website": "www.siu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "siu"
+      ]
+    },
+    {
+      "ugcId": 328,
+      "type": "PRIVATE",
+      "nameEn": "Tagore University of Creative Arts, Uttara, Dhaka, Bangladesh",
+      "nameBn": null,
+      "slug": "tagore-university-of-creative-arts-uttara-dhaka-bangladesh",
+      "website": "www.tuca.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "tuca"
+      ]
+    },
+    {
+      "ugcId": 346,
+      "type": "PRIVATE",
+      "nameEn": "Teesta University, Rangpur",
+      "nameBn": null,
+      "slug": "teesta-university-rangpur",
+      "website": "www.teestauniversity.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "teestauniversity"
+      ]
+    },
+    {
+      "ugcId": 273,
+      "type": "PRIVATE",
+      "nameEn": "The Millennium University",
+      "nameBn": null,
+      "slug": "the-millennium-university",
+      "website": "www.themillenniumuniversity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "themillenniumuniversity"
+      ]
+    },
+    {
+      "ugcId": 250,
+      "type": "PRIVATE",
+      "nameEn": "The People's University of Bangladesh",
+      "nameBn": null,
+      "slug": "the-peoples-university-of-bangladesh",
+      "website": "www.pub.ac.bd",
+      "marker": "*",
+      "notices": [
+        {
+          "id": 45,
+          "title": "Governance",
+          "description": "দি পিপল'স ইউনিভার্সিটি অব বাংলাদেশ-এর প্রতিষ্ঠাকালীন সময় হতে অদ্যাবধি আচার্য নিয়োগকৃত ট্রেজারার নিয়োজিত নাই। সেই সাথে প্রো-ভিসি নিয়োজিত নেই।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "pub"
+      ]
+    },
+    {
+      "ugcId": 352,
+      "type": "PRIVATE",
+      "nameEn": "The University of Comilla",
+      "nameBn": null,
+      "slug": "the-university-of-comilla",
+      "website": null,
+      "marker": "***",
+      "notices": [
+        {
+          "id": 40,
+          "title": "Department of Business",
+          "description": "মহামান্য সুপ্রিম কোর্টের আপিল বিভাগের আদেশ বলে উপরোক্ত ঠিকানা ও প্রোগ্রামসমূহ আপলোড করা হলো। বে: বিশ্ব: আইনানুযায়ী পরবর্তী নির্দেশনা চেয়ে শিক্ষা মন্ত্রণালয়ে পত্র প্রেরণ করা হয়েছে। কমিশন থেকে শিক্ষা কার্যক্রম পুনরায় শুরুর অনুমতি অদ্যাবধি প্রদান করা হয়নি।",
+          "note_type": "warning"
+        },
+        {
+          "id": 55,
+          "title": "Academic activities",
+          "description": "After shut down in 2006, the university has not been given permission to commence academic activities again.",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "ugcId": 308,
+      "type": "PRIVATE",
+      "nameEn": "Times University, Bangladesh",
+      "nameBn": null,
+      "slug": "times-university-bangladesh",
+      "website": "http://www.timesuniversitybd.com",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "timesuniversitybd"
+      ]
+    },
+    {
+      "ugcId": 337,
+      "type": "PRIVATE",
+      "nameEn": "Trust University, Barishal",
+      "nameBn": null,
+      "slug": "trust-university-barishal",
+      "website": "www.trustuniversity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "trustuniversity"
+      ]
+    },
+    {
+      "ugcId": 277,
+      "type": "PRIVATE",
+      "nameEn": "United International University",
+      "nameBn": null,
+      "slug": "united-international-university",
+      "website": "www.uiu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "UIU",
+        "uiu"
+      ]
+    },
+    {
+      "ugcId": 248,
+      "type": "PRIVATE",
+      "nameEn": "University of Asia Pacific",
+      "nameBn": null,
+      "slug": "university-of-asia-pacific",
+      "website": "www.uap-bd.edu",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "UAP",
+        "uap-bd"
+      ]
+    },
+    {
+      "ugcId": 339,
+      "type": "PRIVATE",
+      "nameEn": "University of Brahmanbaria",
+      "nameBn": null,
+      "slug": "university-of-brahmanbaria",
+      "website": "www.uob.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "uob"
+      ]
+    },
+    {
+      "ugcId": 326,
+      "type": "PRIVATE",
+      "nameEn": "University of Creative Technology, Chittagong",
+      "nameBn": null,
+      "slug": "university-of-creative-technology-chittagong",
+      "website": "www.uctc.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "uctc"
+      ]
+    },
+    {
+      "ugcId": 259,
+      "type": "PRIVATE",
+      "nameEn": "University of Development Alternative",
+      "nameBn": null,
+      "slug": "university-of-development-alternative",
+      "website": "www.uoda.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "uoda"
+      ]
+    },
+    {
+      "ugcId": 329,
+      "type": "PRIVATE",
+      "nameEn": "University of Global Village",
+      "nameBn": null,
+      "slug": "university-of-global-village",
+      "website": "www.ugv.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "UGV",
+        "ugv"
+      ]
+    },
+    {
+      "ugcId": 282,
+      "type": "PRIVATE",
+      "nameEn": "University of Information Technology & Sciences",
+      "nameBn": null,
+      "slug": "university-of-information-technology-sciences",
+      "website": "www.uits.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "uits"
+      ]
+    },
+    {
+      "ugcId": 285,
+      "type": "PRIVATE",
+      "nameEn": "University of Liberal Arts Bangladesh",
+      "nameBn": null,
+      "slug": "university-of-liberal-arts-bangladesh",
+      "website": "www.ulab.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "ULAB",
+        "ulab"
+      ]
+    },
+    {
+      "ugcId": 321,
+      "type": "PRIVATE",
+      "nameEn": "University of Scholars",
+      "nameBn": null,
+      "slug": "university-of-scholars",
+      "website": "www.ius.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "UoS",
+        "ius"
+      ]
+    },
+    {
+      "ugcId": 240,
+      "type": "PRIVATE",
+      "nameEn": "University of Science & Technology Chittagong",
+      "nameBn": null,
+      "slug": "university-of-science-technology-chittagong",
+      "website": "www.ustc.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "USTC",
+        "ustc"
+      ]
+    },
+    {
+      "ugcId": 340,
+      "type": "PRIVATE",
+      "nameEn": "University of Skill Enrichment and Technology",
+      "nameBn": null,
+      "slug": "university-of-skill-enrichment-and-technology",
+      "website": "www.uset.ac.bd",
+      "marker": null,
+      "notices": [
+        {
+          "id": 58,
+          "title": "Admission suspended",
+          "description": "কমিশন কর্তৃক পরবর্তী নির্দেশনা না দেওয়া পর্যন্ত ইউনিভার্সিটি অব স্কিল এনরিচমেণ্ট এন্ড টেকনোলজি এর সকল প্রোগ্রামে আগামী জানুয়ারি ২০২৬ তারিখ হতে নতুন শিক্ষার্থী ভর্তি সম্পূর্ণরূপে বন্ধ রাখার জন্য নির্দেশ প্রদান করা হলো। তবে উক্ত তারিখের পূর্বে চলমান কোর্সে ভর্তিকৃত শিক্ষার্থীদের শিক্ষা কার্যকর্ম চলমান থাকবে।",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "uset"
+      ]
+    },
+    {
+      "ugcId": 278,
+      "type": "PRIVATE",
+      "nameEn": "University of South Asia",
+      "nameBn": null,
+      "slug": "university-of-south-asia",
+      "website": "www.southasiauni.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "southasiauni"
+      ]
+    },
+    {
+      "ugcId": 276,
+      "type": "PRIVATE",
+      "nameEn": "Uttara University",
+      "nameBn": null,
+      "slug": "uttara-university",
+      "website": "www.uttarauniversity.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "uttarauniversity"
+      ]
+    },
+    {
+      "ugcId": 291,
+      "type": "PRIVATE",
+      "nameEn": "Varendra University",
+      "nameBn": null,
+      "slug": "varendra-university",
+      "website": "www.vu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "vu"
+      ]
+    },
+    {
+      "ugcId": 279,
+      "type": "PRIVATE",
+      "nameEn": "Victoria University of Bangladesh",
+      "nameBn": null,
+      "slug": "victoria-university-of-bangladesh",
+      "website": "www.vub.edu.bd",
+      "marker": "*",
+      "notices": [
+        {
+          "id": 46,
+          "title": "Campus",
+          "description": "Unapproved Building/Campus run by the Victoria University of Bangladesh.",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "vub"
+      ]
+    },
+    {
+      "ugcId": 271,
+      "type": "PRIVATE",
+      "nameEn": "World University of Bangladesh",
+      "nameBn": null,
+      "slug": "world-university-of-bangladesh",
+      "website": "www.wub.edu.bd",
+      "marker": null,
+      "notices": [
+        {
+          "id": 28,
+          "title": "Department of Education",
+          "description": "The approval of this program was cancelled on 07-12-2021.",
+          "note_type": "warning"
+        }
+      ],
+      "aliases": [
+        "WUB",
+        "wub"
+      ]
+    },
+    {
+      "ugcId": 297,
+      "type": "PRIVATE",
+      "nameEn": "Z.H Sikder University of Science & Technology",
+      "nameBn": null,
+      "slug": "zh-sikder-university-of-science-technology",
+      "website": "www. zhsust.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "zhsust"
+      ]
+    },
+    {
+      "ugcId": 332,
+      "type": "PRIVATE",
+      "nameEn": "ZNRF University of Management Sciences",
+      "nameBn": null,
+      "slug": "znrf-university-of-management-sciences",
+      "website": "www.zums.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "ZUMS",
+        "zums"
+      ]
+    },
+    {
+      "ugcId": 225,
+      "type": "PUBLIC",
+      "nameEn": "Aviation And Aerospace University, Bangladesh",
+      "nameBn": null,
+      "slug": "aviation-and-aerospace-university-bangladesh",
+      "website": "www.aaub.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "AAUB",
+        "aaub"
+      ]
+    },
+    {
+      "ugcId": 182,
+      "type": "PUBLIC",
+      "nameEn": "Bangladesh Agricultural University",
+      "nameBn": null,
+      "slug": "bangladesh-agricultural-university",
+      "website": "www.bau.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BAU",
+        "bau"
+      ]
+    },
+    {
+      "ugcId": 215,
+      "type": "PUBLIC",
+      "nameEn": "Bangladesh Maritime University",
+      "nameBn": null,
+      "slug": "bangladesh-maritime-university",
+      "website": "https://bmu.edu.bd/",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BMU",
+        "bmu"
+      ]
+    },
+    {
+      "ugcId": 191,
+      "type": "PUBLIC",
+      "nameEn": "Bangladesh Medical University",
+      "nameBn": null,
+      "slug": "bangladesh-medical-university",
+      "website": "www.bsmmu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BMU",
+        "BSMMU",
+        "bsmmu"
+      ]
+    },
+    {
+      "ugcId": 190,
+      "type": "PUBLIC",
+      "nameEn": "Bangladesh Open University",
+      "nameBn": null,
+      "slug": "bangladesh-open-university",
+      "website": "www.bou.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BOU",
+        "bou"
+      ]
+    },
+    {
+      "ugcId": 183,
+      "type": "PUBLIC",
+      "nameEn": "Bangladesh University of Engineering & Technology",
+      "nameBn": null,
+      "slug": "bangladesh-university-of-engineering-technology",
+      "website": "www.buet.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BUET",
+        "buet"
+      ]
+    },
+    {
+      "ugcId": 210,
+      "type": "PUBLIC",
+      "nameEn": "Bangladesh University of Professionals",
+      "nameBn": null,
+      "slug": "bangladesh-university-of-professionals",
+      "website": "www.bup.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BUP",
+        "bup"
+      ]
+    },
+    {
+      "ugcId": 212,
+      "type": "PUBLIC",
+      "nameEn": "Bangladesh University of Textiles",
+      "nameBn": null,
+      "slug": "bangladesh-university-of-textiles",
+      "website": "www.butex.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BUTEX",
+        "butex"
+      ]
+    },
+    {
+      "ugcId": 209,
+      "type": "PUBLIC",
+      "nameEn": "Begum Rokeya University, Rangpur",
+      "nameBn": null,
+      "slug": "begum-rokeya-university-rangpur",
+      "website": "www.brur.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BRUR",
+        "brur"
+      ]
+    },
+    {
+      "ugcId": 235,
+      "type": "PUBLIC",
+      "nameEn": "Bogra Science and Technology University",
+      "nameBn": null,
+      "slug": "bogra-science-and-technology-university",
+      "website": "bstu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BSTU",
+        "bstu"
+      ]
+    },
+    {
+      "ugcId": 226,
+      "type": "PUBLIC",
+      "nameEn": "Chandpur Science and Technology University",
+      "nameBn": null,
+      "slug": "chandpur-science-and-technology-university",
+      "website": "www.cstu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CSTU",
+        "cstu"
+      ]
+    },
+    {
+      "ugcId": 217,
+      "type": "PUBLIC",
+      "nameEn": "Chittagong Medical University",
+      "nameBn": null,
+      "slug": "chittagong-medical-university",
+      "website": "www.cmu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CMU",
+        "cmu"
+      ]
+    },
+    {
+      "ugcId": 197,
+      "type": "PUBLIC",
+      "nameEn": "Chittagong University of Engineering & Technology (CUET)",
+      "nameBn": null,
+      "slug": "chittagong-university-of-engineering-technology-cuet",
+      "website": "www.cuet.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CUET",
+        "cuet"
+      ]
+    },
+    {
+      "ugcId": 205,
+      "type": "PUBLIC",
+      "nameEn": "Chittagong Veterinary and Animal Sciences University",
+      "nameBn": null,
+      "slug": "chittagong-veterinary-and-animal-sciences-university",
+      "website": "www.cvasu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CVASU",
+        "cvasu"
+      ]
+    },
+    {
+      "ugcId": 203,
+      "type": "PUBLIC",
+      "nameEn": "Comilla University",
+      "nameBn": null,
+      "slug": "comilla-university",
+      "website": "www.cou.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CoU",
+        "cou"
+      ]
+    },
+    {
+      "ugcId": 236,
+      "type": "PUBLIC",
+      "nameEn": "Dhaka Central University",
+      "nameBn": null,
+      "slug": "dhaka-central-university",
+      "website": "https://dcu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "DCU",
+        "dcu"
+      ]
+    },
+    {
+      "ugcId": 200,
+      "type": "PUBLIC",
+      "nameEn": "Dhaka University of Engineering & Technology (DUET)",
+      "nameBn": null,
+      "slug": "dhaka-university-of-engineering-technology-duet",
+      "website": "www.duet.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "DUET",
+        "duet"
+      ]
+    },
+    {
+      "ugcId": 192,
+      "type": "PUBLIC",
+      "nameEn": "Gazipur Agricultural University",
+      "nameBn": null,
+      "slug": "gazipur-agricultural-university",
+      "website": "https://gau.edu.bd/",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "GAU",
+        "gau"
+      ]
+    },
+    {
+      "ugcId": 211,
+      "type": "PUBLIC",
+      "nameEn": "Gopalganj Science & Technology University",
+      "nameBn": null,
+      "slug": "gopalganj-science-technology-university",
+      "website": "www.bsmrstu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "GSTU",
+        "BSMRSTU",
+        "bsmrstu"
+      ]
+    },
+    {
+      "ugcId": 193,
+      "type": "PUBLIC",
+      "nameEn": "Hajee Mohammad Danesh Science & Technology University",
+      "nameBn": null,
+      "slug": "hajee-mohammad-danesh-science-technology-university",
+      "website": "www.hstu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "HSTU",
+        "hstu"
+      ]
+    },
+    {
+      "ugcId": 228,
+      "type": "PUBLIC",
+      "nameEn": "Hobiganj Agricultural University",
+      "nameBn": null,
+      "slug": "hobiganj-agricultural-university",
+      "website": "www.hau.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "HAU",
+        "hau"
+      ]
+    },
+    {
+      "ugcId": 216,
+      "type": "PUBLIC",
+      "nameEn": "Islamic Arabic University",
+      "nameBn": null,
+      "slug": "islamic-arabic-university",
+      "website": "www.iau.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "IAU",
+        "iau"
+      ]
+    },
+    {
+      "ugcId": 186,
+      "type": "PUBLIC",
+      "nameEn": "Islamic University, Bangladesh",
+      "nameBn": null,
+      "slug": "islamic-university-bangladesh",
+      "website": "www.iu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "IU",
+        "iu"
+      ]
+    },
+    {
+      "ugcId": 202,
+      "type": "PUBLIC",
+      "nameEn": "Jagannath University",
+      "nameBn": null,
+      "slug": "jagannath-university",
+      "website": "www.jnu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "JnU",
+        "JNU",
+        "jnu"
+      ]
+    },
+    {
+      "ugcId": 185,
+      "type": "PUBLIC",
+      "nameEn": "Jahangirnagar University",
+      "nameBn": null,
+      "slug": "jahangirnagar-university",
+      "website": "www.juniv.edu",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "JU",
+        "juniv"
+      ]
+    },
+    {
+      "ugcId": 223,
+      "type": "PUBLIC",
+      "nameEn": "Jamalpur Science and Technology University",
+      "nameBn": null,
+      "slug": "jamalpur-science-and-technology-university",
+      "website": "https://bsfmstu.ac.bd/",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "JSTU",
+        "bsfmstu"
+      ]
+    },
+    {
+      "ugcId": 204,
+      "type": "PUBLIC",
+      "nameEn": "Jatiya Kabi Kazi Nazrul Islam University",
+      "nameBn": null,
+      "slug": "jatiya-kabi-kazi-nazrul-islam-university",
+      "website": "www.jkkniu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "JKKNIU",
+        "jkkniu"
+      ]
+    },
+    {
+      "ugcId": 207,
+      "type": "PUBLIC",
+      "nameEn": "Jessore University of Science & Technology",
+      "nameBn": null,
+      "slug": "jessore-university-of-science-technology",
+      "website": "www.just.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "JUST",
+        "just"
+      ]
+    },
+    {
+      "ugcId": 222,
+      "type": "PUBLIC",
+      "nameEn": "Khulna Agricultural University",
+      "nameBn": null,
+      "slug": "khulna-agricultural-university",
+      "website": "www.kau.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "KAU",
+        "kau"
+      ]
+    },
+    {
+      "ugcId": 229,
+      "type": "PUBLIC",
+      "nameEn": "Khulna Medical University, Khulna",
+      "nameBn": null,
+      "slug": "khulna-medical-university-khulna",
+      "website": "www.shmu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "shmu"
+      ]
+    },
+    {
+      "ugcId": 188,
+      "type": "PUBLIC",
+      "nameEn": "Khulna University",
+      "nameBn": null,
+      "slug": "khulna-university",
+      "website": "www.ku.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "KU",
+        "ku"
+      ]
+    },
+    {
+      "ugcId": 199,
+      "type": "PUBLIC",
+      "nameEn": "Khulna University of Engineering & Technology (KUET)",
+      "nameBn": null,
+      "slug": "khulna-university-of-engineering-technology-kuet",
+      "website": "www.kuet.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "KUET",
+        "kuet"
+      ]
+    },
+    {
+      "ugcId": 227,
+      "type": "PUBLIC",
+      "nameEn": "Kishoreganj University",
+      "nameBn": null,
+      "slug": "kishoreganj-university",
+      "website": "bsmru.ac.bd.",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "bsmru"
+      ]
+    },
+    {
+      "ugcId": 230,
+      "type": "PUBLIC",
+      "nameEn": "Kurigram Agricultural University",
+      "nameBn": null,
+      "slug": "kurigram-agricultural-university",
+      "website": "www.kuriau.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "kuriau"
+      ]
+    },
+    {
+      "ugcId": 238,
+      "type": "PUBLIC",
+      "nameEn": "Lakshmipur Science & Technology University",
+      "nameBn": null,
+      "slug": "lakshmipur-science-technology-university",
+      "website": null,
+      "marker": null,
+      "notices": [],
+      "aliases": []
+    },
+    {
+      "ugcId": 194,
+      "type": "PUBLIC",
+      "nameEn": "Mawlana Bhashani Science & Technology University",
+      "nameBn": null,
+      "slug": "mawlana-bhashani-science-technology-university",
+      "website": "www.mbstu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "MBSTU",
+        "mbstu"
+      ]
+    },
+    {
+      "ugcId": 234,
+      "type": "PUBLIC",
+      "nameEn": "Meherpur University",
+      "nameBn": null,
+      "slug": "meherpur-university",
+      "website": null,
+      "marker": null,
+      "notices": [],
+      "aliases": []
+    },
+    {
+      "ugcId": 233,
+      "type": "PUBLIC",
+      "nameEn": "Naogaon University",
+      "nameBn": null,
+      "slug": "naogaon-university",
+      "website": null,
+      "marker": null,
+      "notices": [],
+      "aliases": []
+    },
+    {
+      "ugcId": 360,
+      "type": "PUBLIC",
+      "nameEn": "Narayanganj Science and Technology University",
+      "nameBn": null,
+      "slug": "narayanganj-science-and-technology-university",
+      "website": null,
+      "marker": null,
+      "notices": [],
+      "aliases": []
+    },
+    {
+      "ugcId": 189,
+      "type": "PUBLIC",
+      "nameEn": "National University",
+      "nameBn": null,
+      "slug": "national-university",
+      "website": "www.nu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "NU",
+        "nu"
+      ]
+    },
+    {
+      "ugcId": 221,
+      "type": "PUBLIC",
+      "nameEn": "Netrokona University",
+      "nameBn": null,
+      "slug": "netrokona-university",
+      "website": "https://www.shu.edu.bd/",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "shu"
+      ]
+    },
+    {
+      "ugcId": 201,
+      "type": "PUBLIC",
+      "nameEn": "Noakhali Science & Technology University",
+      "nameBn": null,
+      "slug": "noakhali-science-technology-university",
+      "website": "www.nstu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "NSTU",
+        "nstu"
+      ]
+    },
+    {
+      "ugcId": 208,
+      "type": "PUBLIC",
+      "nameEn": "Pabna University of Science and Technology",
+      "nameBn": null,
+      "slug": "pabna-university-of-science-and-technology",
+      "website": "www.pust.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "PUST",
+        "pust"
+      ]
+    },
+    {
+      "ugcId": 195,
+      "type": "PUBLIC",
+      "nameEn": "Patuakhali Science And Technology University",
+      "nameBn": null,
+      "slug": "patuakhali-science-and-technology-university",
+      "website": "www.pstu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "PSTU",
+        "pstu"
+      ]
+    },
+    {
+      "ugcId": 232,
+      "type": "PUBLIC",
+      "nameEn": "Pirojpur Science & Technology University",
+      "nameBn": null,
+      "slug": "pirojpur-science-technology-university",
+      "website": "www.prstu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "PSTU",
+        "prstu"
+      ]
+    },
+    {
+      "ugcId": 219,
+      "type": "PUBLIC",
+      "nameEn": "Rabindra University, Bangladesh",
+      "nameBn": null,
+      "slug": "rabindra-university-bangladesh",
+      "website": "www.rub.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "RUB",
+        "rub"
+      ]
+    },
+    {
+      "ugcId": 218,
+      "type": "PUBLIC",
+      "nameEn": "Rajshahi Medical University",
+      "nameBn": null,
+      "slug": "rajshahi-medical-university",
+      "website": "www.rmu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "RMU",
+        "rmu"
+      ]
+    },
+    {
+      "ugcId": 198,
+      "type": "PUBLIC",
+      "nameEn": "Rajshahi University of Engineering & Technology (RUET)",
+      "nameBn": null,
+      "slug": "rajshahi-university-of-engineering-technology-ruet",
+      "website": "www.ruet.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "RUET",
+        "ruet"
+      ]
+    },
+    {
+      "ugcId": 214,
+      "type": "PUBLIC",
+      "nameEn": "Rangamati Science and Technology University",
+      "nameBn": null,
+      "slug": "rangamati-science-and-technology-university",
+      "website": "www.rmstu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "RMSTU",
+        "rmstu"
+      ]
+    },
+    {
+      "ugcId": 187,
+      "type": "PUBLIC",
+      "nameEn": "Shahjalal University of Science & Technology",
+      "nameBn": null,
+      "slug": "shahjalal-university-of-science-technology",
+      "website": "www.sust.edu",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "SUST",
+        "sust"
+      ]
+    },
+    {
+      "ugcId": 359,
+      "type": "PUBLIC",
+      "nameEn": "Shariatpur Agricultural University",
+      "nameBn": "শরিয়তপুর কৃষি বিশ্ববিদ্যালয়",
+      "slug": "shariatpur-agricultural-university",
+      "website": null,
+      "marker": null,
+      "notices": [],
+      "aliases": []
+    },
+    {
+      "ugcId": 196,
+      "type": "PUBLIC",
+      "nameEn": "Sher-e-Bangla Agricultural University",
+      "nameBn": null,
+      "slug": "sher-e-bangla-agricultural-university",
+      "website": "www.sau.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "SAU",
+        "sau"
+      ]
+    },
+    {
+      "ugcId": 231,
+      "type": "PUBLIC",
+      "nameEn": "Sunamganj Science and Technology University",
+      "nameBn": null,
+      "slug": "sunamganj-science-and-technology-university",
+      "website": "www.sstu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "SSTU",
+        "sstu"
+      ]
+    },
+    {
+      "ugcId": 206,
+      "type": "PUBLIC",
+      "nameEn": "Sylhet Agricultural University",
+      "nameBn": null,
+      "slug": "sylhet-agricultural-university",
+      "website": "www.sau.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "sau"
+      ]
+    },
+    {
+      "ugcId": 224,
+      "type": "PUBLIC",
+      "nameEn": "Sylhet Medical University, Sylhet",
+      "nameBn": null,
+      "slug": "sylhet-medical-university-sylhet",
+      "website": "www.bsfmmu.edu.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "bsfmmu"
+      ]
+    },
+    {
+      "ugcId": 237,
+      "type": "PUBLIC",
+      "nameEn": "Thakurgaon University",
+      "nameBn": null,
+      "slug": "thakurgaon-university",
+      "website": null,
+      "marker": null,
+      "notices": [],
+      "aliases": []
+    },
+    {
+      "ugcId": 213,
+      "type": "PUBLIC",
+      "nameEn": "University of Barishal",
+      "nameBn": null,
+      "slug": "university-of-barishal",
+      "website": "www.bu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "BU",
+        "bu"
+      ]
+    },
+    {
+      "ugcId": 184,
+      "type": "PUBLIC",
+      "nameEn": "University of Chittagong",
+      "nameBn": null,
+      "slug": "university-of-chittagong",
+      "website": "www.cu.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "CU",
+        "cu"
+      ]
+    },
+    {
+      "ugcId": 180,
+      "type": "PUBLIC",
+      "nameEn": "University of Dhaka",
+      "nameBn": null,
+      "slug": "university-of-dhaka",
+      "website": "www.du.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "DU",
+        "du"
+      ]
+    },
+    {
+      "ugcId": 220,
+      "type": "PUBLIC",
+      "nameEn": "University of Frontier Technology, Bangladesh",
+      "nameBn": null,
+      "slug": "university-of-frontier-technology-bangladesh",
+      "website": "www.uftb.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "UFTB",
+        "uftb"
+      ]
+    },
+    {
+      "ugcId": 181,
+      "type": "PUBLIC",
+      "nameEn": "University of Rajshahi",
+      "nameBn": null,
+      "slug": "university-of-rajshahi",
+      "website": "www.ru.ac.bd",
+      "marker": null,
+      "notices": [],
+      "aliases": [
+        "RU",
+        "ru"
+      ]
+    }
+  ]
+}

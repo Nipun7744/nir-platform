@@ -16,6 +16,7 @@ export class SearchInnovationsDto {
   @IsOptional() @IsEnum(OrganizationType) organizationType?: OrganizationType;
   @IsOptional() @IsEnum(FundingSource) fundingSource?: FundingSource;
   @IsOptional() @IsString() regionId?: string;
+  @IsOptional() @IsString() universityId?: string;
   @IsOptional() @IsString() sdgTagId?: string;
   @IsOptional() @IsString() tagId?: string;
   @IsOptional() @IsEnum(SortOption) sort?: SortOption;

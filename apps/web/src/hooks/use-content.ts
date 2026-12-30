@@ -35,6 +35,7 @@ export interface InnovationCardDto {
   viewCount: number;
   publishedAt: string;
   category: { id: string; slug: string; nameEn: string; nameBn: string; icon: string };
+  university?: { id: string; nameEn: string; nameBn?: string | null; type: 'PUBLIC' | 'PRIVATE' } | null;
   region?: { nameEn: string; nameBn: string } | null;
   organization?: { name: string; type: string; logoUrl?: string } | null;
   attachments?: { url: string; kind: string }[];
@@ -219,6 +220,31 @@ export interface RegionDto {
 
 export function useRegions() {
   return useQuery({ queryKey: ['regions'], queryFn: () => api.get<RegionDto[]>('/regions') });
+}
+
+export interface UniversityNoticeDto {
+  title: string;
+  description: string;
+  note_type: string;
+}
+
+export interface UniversityDto {
+  id: string;
+  ugcId: number;
+  type: 'PUBLIC' | 'PRIVATE';
+  nameEn: string;
+  nameBn?: string | null;
+  aliases: string[];
+  marker?: string | null;
+  notices: UniversityNoticeDto[];
+}
+
+export function useUniversities() {
+  return useQuery({
+    queryKey: ['universities'],
+    queryFn: () => api.get<UniversityDto[]>('/universities'),
+    staleTime: 60 * 60 * 1000,
+  });
 }
 
 export interface MinistryDto {

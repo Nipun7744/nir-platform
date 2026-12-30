@@ -6,6 +6,47 @@
 
 ---
 
+## 2026-12-30 — Add UGC university affiliation
+
+**Done:**
+- Added an optional University / Academic Institution field to the shared create/edit innovation
+  form, including a searchable, keyboard-accessible dropdown grouped into Public/Private
+  Universities, common aliases, an explicit no-affiliation choice, and official notice details.
+- Snapshotted all 61 public and 116 private universities from the official UGC lists as updated
+  2026-12-30. Per the user's preference, every UGC-listed institution remains selectable; official
+  notice metadata is retained rather than inventing eligibility statuses.
+- Added the University master table, nullable Innovation relation, explicit no-affiliation flag,
+  public list endpoint, repository filter, innovation detail display, export columns, and
+  admin/policy university statistics (non-draft submissions only).
+- Added a standalone idempotent university-only seed and a dependency-free UGC snapshot refresh
+  script. Applied migration 31 and seeded the local master list without changing submission rows.
+
+**Files touched:** `apps/api/prisma/schema.prisma`, migration
+`20261230091315_university_affiliation`, `apps/api/prisma/data/ugc-universities.json`,
+`apps/api/prisma/sync-ugc-universities.mjs`, `apps/api/prisma/university-seed.ts`,
+`apps/api/prisma/seed-universities.ts`, `apps/api/prisma/seed.ts`,
+`apps/api/src/reference-data/lookups.controller.ts`, `lookups.service.ts`,
+`apps/api/src/innovations/dto/create-innovation.dto.ts`, `innovations.service.ts`,
+`submission-export.service.ts`, `apps/api/src/repository/dto/search-innovations.dto.ts`,
+`repository.service.ts`, `apps/api/src/reporting/reporting.controller.ts`,
+`reporting.service.ts`, `apps/api/test/university-data.test.js`, API package scripts;
+web submission/edit forms, university/repository/report hooks, repository browse/filter/detail,
+reports page, and English/Bangla messages; `docs/API.md`, `DATABASE.md`,
+`PROJECT_CONTEXT.md`, `UI_GUIDELINES.md`, `ROADMAP.md`, `ROLES.md`, `SETUP.md`, and this log.
+
+**Verified:** Prisma migration and university-only seed succeeded locally; API build passed; API
+unit suite passed (74/74); web TypeScript check passed; university-data integrity tests passed;
+`git diff --check` passed. Local smoke checks: `/api/v1/universities` returned 177 rows (61 public,
+116 private), repository university filtering returned 200, reporting statistics returned 401
+without authentication and succeeded for the seeded admin, and `/en/submit`, `/en/repository`,
+and `/en/dashboard/reports` returned 200.
+
+**Next step:** Deploy migration `20261230091315_university_affiliation`, then run
+`npm run prisma:seed-universities` from `apps/api` on the target environment. Refresh future UGC
+changes with `npm run prisma:sync-ugc-universities`, review the diff, and reseed.
+
+---
+
 ## 2026-12-30 — Recovered local web server from stale Next.js cache
 
 **Issue:**

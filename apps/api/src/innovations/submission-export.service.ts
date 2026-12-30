@@ -27,7 +27,7 @@ const headers = [
   'Serial Number', 'Unique Innovation ID', 'Innovation Title', 'Summary', 'Category', 'Innovation Type',
   'Problem Statement', 'Proposed Solution', 'Objectives', 'Key Features', 'Target Beneficiaries', 'Impact',
   'Region', 'IP Status', 'Technology Readiness Level (TRL)', 'Recognition Needed', 'Mentorship Needed',
-  'Funding Needed', 'Terms and Conditions Accepted',
+  'Funding Needed', 'Terms and Conditions Accepted', 'University / Academic Institution', 'University Type',
   'Innovator Name', 'Email Address', 'Mobile Number', 'Organization or Institution', 'Innovator Type',
   'Team Name', 'Team Member Names', 'Team Member Details',
   'Innovation Photographs', 'Supporting Documents', 'Research Papers', 'Prototype Documents',
@@ -96,6 +96,7 @@ export class SubmissionExportService {
       where,
       include: {
         category: true,
+        university: true,
         region: true,
         organization: true,
         team: {
@@ -225,6 +226,8 @@ export class SubmissionExportService {
         'Target Beneficiaries': innovation.targetBeneficiaries ?? '',
         'Impact': innovation.impact ?? '',
         'Region': innovation.region?.nameEn ?? '',
+        'University / Academic Institution': innovation.university?.nameEn ?? (innovation.universityNotApplicable ? 'Not Applicable / No University Affiliation' : ''),
+        'University Type': innovation.university ? human(innovation.university.type) : '',
         'IP Status': human(innovation.ipStatus),
         'Technology Readiness Level (TRL)': innovation.technologyReadinessLevel ?? '',
         'Recognition Needed': yesNo(innovation.recognitionNeeded),

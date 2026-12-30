@@ -8,7 +8,8 @@
 
 - **PostgreSQL 16**, accessed exclusively through **Prisma ORM**
   (`apps/api/src/prisma`, schema at `apps/api/prisma/schema.prisma`).
-- **53 models**, **32 enums** (recounted 2026-12-03 — `OtpCode`, `BulkMessage`,
+- **54 models**, **33 enums** (recounted 2026-12-30 — `University` and `UniversityType` were added
+  for university affiliations; `OtpCode`, `BulkMessage`,
   `BulkMessageRecipient` and their enums were added after the old 51/29 count), organized in the schema file by SRS component (see section
   headers/comments in `schema.prisma` itself).
 - IDs are `cuid()` strings everywhere. `Innovation` additionally carries a human-readable unique
@@ -30,6 +31,7 @@
 | Enum | Values |
 |---|---|
 | `Role` | 14 values — see [ROLES.md](ROLES.md) |
+| `UniversityType` | PUBLIC, PRIVATE — UGC university master list |
 | `MessageChannel` | EMAIL, SMS — bulk messages (2026-11-18) |
 | `BulkMessageStatus` | QUEUED, SENDING, COMPLETED, COMPLETED_WITH_ERRORS, FAILED |
 | `BulkRecipientStatus` | PENDING, SENT, FAILED, SKIPPED |
@@ -121,6 +123,10 @@ you change one, change both.
 `Category` (icon + bilingual name/description/examples, `slug`), `SdgTag` (UN SDG 1–17),
 `Tag` (`THEMATIC`/`TECHNOLOGY`, unique per `[type, nameEn]`), `Region` (self-referential
 `DIVISION`/`DISTRICT` hierarchy via `parentId`), `Ministry` (`code`, bilingual name).
+`University` is the UGC-sourced public/private master list: `ugcId` (unique official source ID),
+`slug`, English/Bangla names, `type`, search `aliases`, source website, official marker and
+`notices` JSON, `sourceUpdatedAt`, and `isActive`. The snapshot and refresh procedure are in
+`apps/api/prisma/data/ugc-universities.json` and `apps/api/prisma/sync-ugc-universities.mjs`.
 The idempotent seed creates eight Bangladesh division records and 64 child district records with
 stable `division-*` / `district-*` IDs. No schema migration is required for district-level mapping:
 `Innovation.regionId` already references `Region`, and the repository search filters by that ID.
@@ -155,12 +161,17 @@ Existing innovations assigned only to a division (or no region) are not inferred
   `reviewStatus`, `rejectedAtStage` (nullable `ReviewStage`; which stage's reviewer rejected it —
   see below), `authenticityReviewedById` (nullable plain user-id field; which Authenticity Reviewer
   shortlisted it — see below), `pipelineStage`, geo (`lat`/`lng`), links to
-  `Category`/`Region`/`Organization`/`Ministry`/`MinistrySubmissionCycle`; plus three independent
+  `Category`/`University`/`Region`/`Organization`/`Ministry`/`MinistrySubmissionCycle`; plus three independent
   "support requested" boolean flags set by the submitter on the submission form — `mentorshipNeeded`,
   `fundingNeeded` (migration `20260730044929_add_mentorship_funding_needed_flags`), and
   `recognitionNeeded` (migration `20260810093247_add_recognition_needed_flag`, added 2026-08-10) —
   each `@default(false)`, surfaced read-only as "Support requested" badges on the evaluator's
   innovation-detail view and the submitter's own manage-innovation page).
+- **University affiliation** (migration `20261230091315_university_affiliation`, 2026-12-30) —
+  optional `Innovation.universityId` → `University` relation plus `universityNotApplicable`
+  (`Boolean @default(false)`) to distinguish an explicit "Not Applicable / No University
+  Affiliation" choice from legacy or unanswered records. Existing innovations are not backfilled:
+  the foreign key is nullable and old rows remain unassigned.
 - **`Innovation` admin approval fields** (migration `20260811100354_add_admin_approval_fields`,
   added 2026-08-11) — one boolean + comment pair per support type requested above:
   `recognitionApproved`/`recognitionApprovalComment`, `mentorApproved`/`mentorApprovalComment`,
@@ -358,6 +369,9 @@ Applied so far (`apps/api/prisma/migrations/`, oldest first):
     `email` ("Email"/"ইমেইল", EMAIL if it looks like one, else SHORT_TEXT), `phone` ("Phone"/"ফোন",
     PHONE if it matches the phone rule, else SHORT_TEXT) — then **drops** `contactName`,
     `contactEmail`, `contactPhone`. Not purely additive: back up first. Hand-written SQL.
+31. `20261230091315_university_affiliation` — adds `UniversityType`, the `University` master
+    table and an optional indexed `Innovation.universityId` foreign key, plus the explicit
+    `universityNotApplicable` boolean. Additive; existing submissions are not rewritten.
 
 Note migrations 9 and 11 (`add_due_diligence_reviewer`, `rename_due_diligence_to_authenticity_reviewer`):
 a "Due Diligence Reviewer" role was added then renamed to "Authenticity Reviewer" within the same

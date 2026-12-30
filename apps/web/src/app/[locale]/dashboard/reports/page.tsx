@@ -1,14 +1,17 @@
 'use client';
 
 import { Download } from 'lucide-react';
-import { useKpis, useFundUtilization, useServiceAnalytics } from '@/hooks/use-reports';
+import { useTranslations } from 'next-intl';
+import { useKpis, useFundUtilization, useServiceAnalytics, useUniversityStatistics } from '@/hooks/use-reports';
 import { API_BASE_URL } from '@/lib/config';
 import { useAuthStore } from '@/store/auth-store';
 
 export default function ReportsPage() {
+  const t = useTranslations('reports');
   const { data: kpis } = useKpis() as { data: any };
   const { data: fund } = useFundUtilization() as { data: any };
   const { data: analytics } = useServiceAnalytics() as { data: any };
+  const { data: universityStatistics } = useUniversityStatistics() as { data: any };
 
   const downloadCsv = async () => {
     const accessToken = useAuthStore.getState().accessToken;
@@ -78,6 +81,54 @@ export default function ReportsPage() {
           </div>
         </div>
       </div>
+
+      <section className="mt-10">
+        <h2 className="font-display text-lg font-bold text-ink-900">{t('universityStatsTitle')}</h2>
+        <p className="mt-1 text-sm text-ink-500">{t('universityStatsDescription')}</p>
+        <div className="mt-3 overflow-x-auto rounded-xl border border-ink-100 bg-white shadow-card">
+          <table className="w-full min-w-[32rem] text-left text-sm">
+            <thead className="bg-ink-50 text-xs uppercase tracking-wide text-ink-500">
+              <tr>
+                <th scope="col" className="px-4 py-3">{t('universityName')}</th>
+                <th scope="col" className="px-4 py-3">{t('universityType')}</th>
+                <th scope="col" className="px-4 py-3 text-right">{t('universitySubmissionCount')}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-100">
+              {universityStatistics?.byUniversity.map((university: any) => (
+                <tr key={university.universityId}>
+                  <td className="px-4 py-3 text-ink-700">{university.nameEn}</td>
+                  <td className="px-4 py-3 text-ink-500">
+                    {university.type === 'PUBLIC'
+                      ? t('publicUniversity')
+                      : university.type === 'PRIVATE'
+                        ? t('privateUniversity')
+                        : '—'}
+                  </td>
+                  <td className="px-4 py-3 text-right font-semibold text-ink-800">{university.count}</td>
+                </tr>
+              ))}
+              {universityStatistics?.byUniversity.length === 0 && (
+                <tr><td className="px-4 py-4 text-ink-400" colSpan={3}>{t('noUniversitySubmissions')}</td></tr>
+              )}
+            </tbody>
+            {universityStatistics && (
+              <tfoot className="border-t border-ink-200 bg-ink-50 text-sm font-medium text-ink-600">
+                <tr>
+                  <th scope="row" className="px-4 py-3">{t('notApplicableUniversity')}</th>
+                  <td className="px-4 py-3">—</td>
+                  <td className="px-4 py-3 text-right">{universityStatistics.notApplicableCount}</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="px-4 py-3">{t('universityNotSpecified')}</th>
+                  <td className="px-4 py-3">—</td>
+                  <td className="px-4 py-3 text-right">{universityStatistics.noUniversityCount}</td>
+                </tr>
+              </tfoot>
+            )}
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

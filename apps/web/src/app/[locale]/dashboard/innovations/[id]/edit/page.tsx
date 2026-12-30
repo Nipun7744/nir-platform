@@ -5,14 +5,14 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { AlertCircle, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { useInnovation } from '@/hooks/use-repository-search';
 import { useUpdateInnovation } from '@/hooks/use-innovations';
-import { useCategories, useRegions } from '@/hooks/use-content';
+import { useCategories, useRegions, useUniversities } from '@/hooks/use-content';
 import { useCurrentUser } from '@/hooks/use-auth';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { useMinistryCycles } from '@/hooks/use-ministries';
 import { ApiError } from '@/lib/api-client';
 import { canEditInnovation } from '@/lib/innovation-permissions';
 import { Role } from '@nir/shared';
-import { EMPTY_INNOVATION_FORM, InnovationFormFields, type InnovationFormState } from '@/components/submit/innovation-form-fields';
+import { EMPTY_INNOVATION_FORM, InnovationFormFields, NOT_APPLICABLE_UNIVERSITY, type InnovationFormState } from '@/components/submit/innovation-form-fields';
 
 function toFormState(innovation: any): InnovationFormState {
   return {
@@ -26,6 +26,7 @@ function toFormState(innovation: any): InnovationFormState {
     impact: innovation.impact ?? '',
     innovationType: innovation.innovationType ?? 'PRODUCT',
     categoryId: innovation.categoryId ?? '',
+    universityId: innovation.universityNotApplicable ? NOT_APPLICABLE_UNIVERSITY : innovation.universityId ?? '',
     regionId: innovation.regionId ?? '',
     ipStatus: innovation.ipStatus ?? 'NONE',
     fundingSource: innovation.fundingSource ?? '',
@@ -44,6 +45,7 @@ export default function EditInnovationPage({ params }: { params: { id: string } 
   const { data: innovation, isLoading } = useInnovation(id) as { data: any; isLoading: boolean };
   const { data: categories } = useCategories();
   const { data: regions } = useRegions();
+  const { data: universities } = useUniversities();
   const { data: profile } = useCurrentUser() as { data: any };
   const isMinistryFocalPoint = Boolean(authUser?.roles.includes(Role.MINISTRY_FOCAL_POINT));
   const { data: cycles } = useMinistryCycles() as { data: any[] };
@@ -88,6 +90,8 @@ export default function EditInnovationPage({ params }: { params: { id: string } 
     const { ministryCycleId, ...rest } = form;
     const payload: Record<string, unknown> = {
       ...rest,
+      universityId: form.universityId && form.universityId !== NOT_APPLICABLE_UNIVERSITY ? form.universityId : null,
+      universityNotApplicable: form.universityId === NOT_APPLICABLE_UNIVERSITY,
       technologyReadinessLevel: form.technologyReadinessLevel ? Number(form.technologyReadinessLevel) : undefined,
       fundingSource: form.fundingSource || undefined,
       regionId: form.regionId || undefined,
@@ -119,6 +123,7 @@ export default function EditInnovationPage({ params }: { params: { id: string } 
           form={form}
           setForm={setForm}
           categories={categories}
+          universities={universities}
           regions={regions}
           isMinistryFocalPoint={isMinistryFocalPoint}
           cycles={cycles}

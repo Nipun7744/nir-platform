@@ -74,6 +74,12 @@ export class CreateInnovationDto {
   categoryId!: string;
 
   @IsOptional() @IsString()
+  universityId?: string | null;
+
+  @IsOptional() @IsBoolean()
+  universityNotApplicable?: boolean;
+
+  @IsOptional() @IsString()
   regionId?: string;
 
   @IsOptional() @IsString()

@@ -11,6 +11,7 @@ export interface SearchParams {
   innovationType?: string;
   organizationType?: string;
   regionId?: string;
+  universityId?: string;
   sort?: 'newest' | 'popular' | 'az';
   page?: number;
   pageSize?: number;

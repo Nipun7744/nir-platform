@@ -1,6 +1,7 @@
 import { PrismaClient, Role, OrganizationType, InnovationType, DevelopmentStage, ChallengeStatus, ResourceType, RegionType } from '@prisma/client';
 import * as argon2 from 'argon2';
 import { CATEGORY_SEEDS } from '@nir/shared';
+import { seedUniversities } from './university-seed';
 
 const prisma = new PrismaClient();
 
@@ -138,6 +139,9 @@ async function main() {
       create: { ...c, sortOrder: i },
     });
   }
+
+  console.log('Seeding UGC universities...');
+  await seedUniversities(prisma);
 
   console.log('Seeding SDG tags...');
   for (const [i, name] of SDG_SEEDS.entries()) {

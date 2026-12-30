@@ -31,6 +31,7 @@ import type { StatusAuditEvent } from './submission-status-tracker';
 
 const DETAIL_INCLUDE = {
   category: true,
+  university: true,
   region: true,
   organization: true,
   team: {
@@ -102,6 +103,19 @@ export class InnovationsService {
     return innovation;
   }
 
+  private async validateUniversitySelection(dto: {
+    universityId?: string | null;
+    universityNotApplicable?: boolean;
+  }) {
+    if (dto.universityNotApplicable && dto.universityId) {
+      throw new BadRequestException('Choose a university or Not Applicable, not both');
+    }
+    const universityId = dto.universityId?.trim();
+    if (universityId && !(await this.prisma.university.findFirst({ where: { id: universityId, isActive: true }, select: { id: true } }))) {
+      throw new BadRequestException('The selected university is not available');
+    }
+  }
+
   /**
    * Platform/System Admins can create innovations without an Innovator profile (they add an
    * innovation on someone's behalf and publish it directly — see `publishDirect`). No "Lead
@@ -118,16 +132,19 @@ export class InnovationsService {
     }
     // CreateInnovationDto has no challengeId (whitelisted out), so this is always a GENERAL draft.
     await this.assertChannelOpen({ challengeId: null }, roles);
+    await this.validateUniversitySelection(dto);
 
     const innovationCode = await this.idGenerator.nextInnovationCode();
     const baseSlug = slugify(dto.titleEn, { lower: true, strict: true });
     const slug = `${baseSlug}-${innovationCode.split('-').pop()}`;
 
-    const { tagIds, sdgTagIds, ...rest } = dto;
+    const { tagIds, sdgTagIds, universityId, universityNotApplicable, ...rest } = dto;
 
     const innovation = await this.prisma.innovation.create({
       data: {
         ...rest,
+        universityId: universityId?.trim() || null,
+        universityNotApplicable: universityNotApplicable ?? false,
         innovationCode,
         slug,
         submittedById: userId,
@@ -395,6 +412,7 @@ export class InnovationsService {
 
   async update(id: string, dto: UpdateInnovationDto, userId: string, roles: Role[]) {
     const innovation = await this.assertOwnerOrAdmin(id, userId, roles);
+    await this.validateUniversitySelection(dto);
     // Owners may only edit a DRAFT or REJECTED submission. Platform/System admins may edit any
     // innovation at any stage — including their own once published (2026-11-17); before this an
     // admin could fix someone else's published innovation but not one they submitted themselves.
@@ -403,12 +421,15 @@ export class InnovationsService {
       throw new BadRequestException('This innovation can no longer be edited once submitted for review');
     }
 
-    const { tagIds, sdgTagIds, ...rest } = dto;
+    const { tagIds, sdgTagIds, universityId, universityNotApplicable, ...rest } = dto;
 
     const updated = await this.prisma.innovation.update({
       where: { id },
       data: {
         ...rest,
+        ...(universityId !== undefined ? { universityId: universityId?.trim() || null } : {}),
+        ...(universityNotApplicable ? { universityId: null } : {}),
+        ...(universityNotApplicable !== undefined ? { universityNotApplicable } : {}),
         ...(tagIds
           ? { tags: { deleteMany: {}, create: tagIds.map((tagId) => ({ tagId })) } }
           : {}),

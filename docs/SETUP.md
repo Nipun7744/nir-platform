@@ -99,6 +99,14 @@ cd apps/web
 npm run dev
 ```
 
+**UGC university reference data (2026-12-30):** after applying migration
+`20261230091315_university_affiliation`, use `npm run prisma:seed-universities` from `apps/api` to
+upsert only the university master list (it does not touch innovation submissions). To refresh the
+checked-in snapshot first, run `npm run prisma:sync-ugc-universities`; it downloads both official
+UGC university pages, validates IDs/names, preserves curated aliases, and updates
+`prisma/data/ugc-universities.json`. Review the generated diff and verify any changed UGC notices
+before seeding. The full `prisma:seed` also upserts this list but seeds other demo/reference data.
+
 - Web: http://localhost:3000
 - API: http://localhost:4000/api/v1 (Swagger at `/api/docs`)
 - Postgres: `localhost:5433`
